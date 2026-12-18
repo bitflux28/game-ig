@@ -40,7 +40,10 @@ Run from `game/`, with the `GODOT` env var set to the Godot console exe:
 - A terminal on the PC desktop, the same Terminal class aimed at no device.
 - Each new device should teach one real idea, at the level of "how it works", never real product steps. Keep all vendors and addresses fictional.
 
-### 3. The whole city (the user asked for this earlier; it's the next milestone)
+### 3. The whole city: STARTED in M6 (see the M6 log in game/README.md)
+Done: the city map (M), Market Square as the second district (walk off the east end of Ropewalk or take Line 4), Dora and Georgie, the job "Closed forever", and four new devices. Next: interiors for the square (Kolm Kassi, Old PCs, the library), then Pihlaka or Telephone Hill. The user wants to see building, with fewer playtest runs: test once at the end of a chunk.
+
+The original note:
 A city map, then district by district (districts are in design/02). New districts mostly mean:
 - new Hackable devices (data in the scene, see "Devices and the phone terminal" in game/README.md)
 - jobs (data/jobs)

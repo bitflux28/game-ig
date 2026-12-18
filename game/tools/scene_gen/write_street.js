@@ -15,7 +15,7 @@ const V = (x, y) => `Vector2(${x}, ${y})`;
 const COL = (r, g, b, a = 1) => `Color(${r}, ${g}, ${b}, ${a})`;
 const GLOW = COL(1.18, 1.15, 1.03);
 
-nodes.push(`[node name="KaaruStreet" type="Node2D"]\nscript = ${res('Script', 'res://scripts/world/level.gd')}\ncamera_bounds = Rect2i(0, 0, 960, 270)\n`);
+nodes.push(`[node name="KaaruStreet" type="Node2D"]\nscript = ${res('Script', 'res://scripts/world/level.gd')}\ncamera_bounds = Rect2i(0, 0, 960, 270)\ndistrict = "kaaru"\n`);
 N('CanvasModulate', 'CanvasModulate', '.', { color: COL(0.85, 0.87, 0.97) });
 N('Ground', 'TileMapLayer', '.', { rendering_quadrant_size: 8 });
 
@@ -48,7 +48,7 @@ const decals = [
   ['SignMesi', 'sign_mesi', 170, 60, 0], ['NeonRaadio', 'sign_raadio_neon', 296, 59, 1], ['Archway', 'archway', 404, 66, 1],
   ['IntercomKoie9', 'intercom', 466, 76, 0], ['SignPagari', 'sign_pagari', 498, 60, 0], ['Posters', 'posters', 494, 69, 0],
   ['TagPagari', 'graffiti_tag', 540, 79, 0], ['SignApteek', 'sign_apteek', 712, 60, 0], ['PharmacyCross', 'pharmacy_cross', 795, 60, 1],
-  ['SignKiosk', 'sign_kiosk', 818, 60, 0], ['IntercomKoie21', 'intercom', 899, 76, 0], ['TagKoie21', 'graffiti_line', 910, 74, 0], ['ReliefTelefon', 'relief_telefon', 630, 4, 0],
+  ['SignKiosk', 'sign_kiosk', 818, 60, 0], ['IntercomKoie21', 'intercom', 899, 76, 0], ['SignToSquare', 'sign_to_square', 914, 40, 0], ['TagKoie21', 'graffiti_line', 910, 74, 0], ['ReliefTelefon', 'relief_telefon', 630, 4, 0],
   ['ChimneyMesi', 'chimney', 175, 3, 0], ['ChimneyApteek', 'chimney', 779, 2, 0], ['AntennaPood', 'tv_antenna', 54, 1, 0],
   ['AntennaPagari', 'tv_antenna', 513, 0, 0], ['DishRaadio', 'satellite_dish', 367, 10, 0], ['DishKoie21', 'satellite_dish', 895, 8, 0],
   ['VentKoie9', 'roof_vent', 448, 8, 0], ['VentPagari', 'roof_vent', 560, 10, 0],
@@ -151,7 +151,14 @@ const look = (name, x, y, w, h, lines, prompt, repeat) => {
   N('Shape', 'CollisionShape2D', 'Doors/' + name, { shape: rectShape(w, h) });
 };
 look('Smoker', 219, 106, 16, 10, ['The smoker from the third floor nods. Ari nods back.', 'Eleven years of this. Neither of them has ever said a word.'], -34, ['A nod.']);
-look('TramStop', 432, 127, 14, 8, ['Line 4: Kaaru \u2013 Market Square \u2013 Telephone Hill.', 'Ari hasn\'t ridden it to the end of the line in years.'], -40, ['Line 4. Next tram: whenever.']);
+N('TramStop', 'Area2D', 'Doors', { position: V(432, 127), script: res('Script', 'res://scripts/world/tram_stop.gd'), prompt_offset: V(0, -40),
+  sign_lines: LINES(['Line 4: Kaaru \u2013 Market Square \u2013 Telephone Hill.']), stops: LINES(['Market Square|res://scenes/world/turuplats.tscn|from_tram|7']) });
+N('Shape', 'CollisionShape2D', 'Doors/TramStop', { shape: rectShape(14, 8) });
+// the east end of Ropewalk runs on into Market Square (scenes/world/turuplats.tscn)
+N('ToSquare', 'Area2D', '.', { position: V(954, 152), script: res('Script', 'res://scripts/world/edge_exit.gd'), target_scene: '"res://scenes/world/turuplats.tscn"', target_spawn: '"from_koie"' });
+N('Shape', 'CollisionShape2D', 'ToSquare', { shape: rectShape(12, 112) });
+N('FromSquare', 'Marker2D', '.', { position: V(930, 112), script: res('Script', 'res://scripts/world/spawn_point.gd'), id: '"from_square"', facing: 2, face_left: 'true' });
+N('FromTram', 'Marker2D', '.', { position: V(432, 116), script: res('Script', 'res://scripts/world/spawn_point.gd'), id: '"from_tram"' });
 
 // ---------------------------------------------------------------- Paul at Ari's door (9-18)
 const SCHED = res('Script', 'res://scripts/world/scheduled.gd');

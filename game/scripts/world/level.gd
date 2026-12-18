@@ -8,9 +8,15 @@ extends Node2D
 ## - Puts Ari at the SpawnPoint named by SceneLoader.pending_spawn, if any.
 
 @export var camera_bounds := Rect2i(0, 0, 960, 270)
+## Which district this is, for the city map ("kaaru", "turuplats", ...).
+## Interiors leave it empty: the map then shows the street Ari came from.
+@export var district := ""
 
 
 func _ready() -> void:
+	if district != "":
+		GameState.set_flag("district", district)
+		GameState.set_flag("visited:" + district)
 	var player := get_tree().get_first_node_in_group("player") as Player
 	if player == null:
 		push_warning("%s: no player in this level." % name)
@@ -39,3 +45,14 @@ func _place_player(player: Player) -> void:
 			player.face(spawn.facing, spawn.face_left)
 			return
 	push_warning("%s: no SpawnPoint with id '%s'; Ari stays at the scene's start position." % [name, wanted])
+
+
+## M (gamepad Back) opens the city map whenever Ari is free to walk.
+func _unhandled_input(event: InputEvent) -> void:
+	if not event.is_action_pressed("map") or not UiStack.is_empty() or SceneLoader.is_busy():
+		return
+	var player := get_tree().get_first_node_in_group("player") as Player
+	if player != null and player.phone_out:
+		return
+	get_viewport().set_input_as_handled()
+	await CityMap.open(self)

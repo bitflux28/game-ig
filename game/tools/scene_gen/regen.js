@@ -16,6 +16,7 @@ if (!godot) { console.error('usage: node tools/scene_gen/regen.js "<Godot consol
 // [scene path relative to game/, generator, needs the ground bake]
 const SCENES = [
   ['scenes/world/kaaru_street.tscn', 'write_street.js', true],
+  ['scenes/world/turuplats.tscn', 'write_square.js', true],
   ['scenes/interiors/ari_apartment.tscn', 'write_rooms.js', false],
   ['scenes/interiors/pood.tscn', 'write_rooms.js', false],
   ['scenes/interiors/karro_raadio.tscn', 'write_rooms.js', false],
@@ -41,7 +42,8 @@ if (unknown.length && !process.argv.includes('--adopt')) {
 // 2. Generate into the live files.
 const gens = [...new Set(SCENES.map(s => s[1]))];
 for (const g of gens) {
-  const arg = g === 'write_street.js' ? path.join(GAME, 'scenes/world/kaaru_street.tscn') : GAME;
+  const single = SCENES.filter(s => s[1] === g);
+  const arg = g === 'write_rooms.js' ? GAME : path.join(GAME, single[0][0]);
   cp.execFileSync('node', [path.join(__dirname, g), arg], { stdio: 'inherit' });
 }
 // 3. Bake ground tiles into the street.

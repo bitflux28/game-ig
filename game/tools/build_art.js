@@ -945,4 +945,68 @@ C = new Canvas(192, 128); G = new Canvas(192, 128);
   rect(84, 120, 24, 8, '#3a3830'); hline(84, 107, 120, '#5a5850');
 }
 C.save('interiors/substation_base.png'); G.save('interiors/substation_glow.png'); G = null;
+
+// ================================================================ M6: MARKET SQUARE (Turuplats), the second district
+// more letters for the 3x5 sign font (only used by the new signs below)
+Object.assign(FONT, { U: ['101', '101', '101', '101', '111'], V: ['101', '101', '101', '101', '010'], W: ['101', '101', '111', '111', '101'], X: ['101', '101', '010', '101', '101'] });
+decal(27, 5, () => text('LIBRARY', 0, 0, '#c9c2b0'), 'sign_library.png');
+decal(15, 5, () => text('BANK', 0, 0, '#9ab8a8'), 'sign_bank.png');
+decal(27, 5, () => text('RECORDS', 0, 0, '#e7c48e'), 'sign_records.png');
+decal(31, 7, () => { rect(0, 0, 31, 7, '#2a3a8a'); text('ELEKTRA', 2, 1, '#e9e4d8'); }, 'sign_elektra.png');
+decal(31, 7, () => { rect(0, 0, 31, 7, '#1d2a3a'); text('OLD PCS', 2, 1, '#93b8ab'); }, 'sign_oldpcs.png');
+// the Three Cats bar ("Kolm Kassi"): neon, the S tube half dead
+decal(43, 7, () => { rect(0, 0, 43, 7, '#151214'); text('KOLM KASSI', 2, 1, '#e44f8b', 7, '#5a2440'); }, 'sign_kassi_neon.png');
+// a blue street-name plate at the east end of Ropewalk, pointing on to the square
+decal(41, 9, () => { rect(0, 0, 41, 9, '#1f3a6a'); hline(0, 40, 0, '#e9e4d8'); hline(0, 40, 8, '#e9e4d8'); vline(0, 0, 8, '#e9e4d8'); vline(40, 0, 8, '#e9e4d8'); text('TURUPLATS', 2, 2, '#e9e4d8'); }, 'sign_to_square.png');
+decal(41, 9, () => { rect(0, 0, 41, 9, '#1f3a6a'); hline(0, 40, 0, '#e9e4d8'); hline(0, 40, 8, '#e9e4d8'); vline(0, 0, 8, '#e9e4d8'); vline(40, 0, 8, '#e9e4d8'); text('KOIE', 12, 2, '#e9e4d8'); }, 'sign_to_koie.png');
+// the square's big public screen on a pole (50x44, origin at the foot): one frame per state. Hacked: "CLOSED FOREVER" over the bar's slot.
+const screen = (draw) => () => { rect(0, 0, 50, 24, '#2a2d33'); rect(1, 1, 48, 22, '#07090c'); draw(); rect(23, 24, 4, 19, '#3a3f44'); vline(23, 24, 42, '#4a4f57'); rect(19, 42, 12, 2, '#2a2d33'); hline(18, 32, 43, P.shadow); };
+decal(50, 44, screen(() => { text('KOLM KASSI', 5, 4, '#ff4a3a'); text('CLOSED', 13, 11, '#ff4a3a'); text('FOREVER', 11, 17, '#ff4a3a'); }), 'square_screen_hacked.png');
+decal(50, 44, screen(() => { text('KOLM KASSI', 5, 4, '#e44f8b'); hline(5, 43, 10, '#5a2440'); text('OPEN', 17, 12, '#f6c47c'); text('TONIGHT', 11, 17, '#f6c47c'); }), 'square_screen_fixed.png');
+// cellar steps down to Georgie's basement shop (22x16), a railing on the left
+decal(22, 16, () => { for (let k = 0; k < 5; k++) { rect(2, 1 + k * 3, 18, 3, k % 2 ? '#2a2d33' : '#33373d'); hline(2, 19, 1 + k * 3, '#454a52'); } rect(4, 14, 14, 2, '#0d0f14'); vline(1, 0, 15, P.metalD); vline(20, 0, 15, P.metalD); }, 'cellar_steps.png');
+// the library's print kiosk (9x14) beside its door
+C = new Canvas(9, 14); G = new Canvas(9, 14);
+rect(0, 0, 9, 14, '#2f4a6a'); rect(1, 1, 7, 5, '#11161d'); rect(2, 9, 5, 2, '#1d2532'); EMIT = 1; rect(2, 2, 5, 3, '#5ab0e0'); px(7, 12, '#7ad08f'); EMIT = 0;
+C.save('decals/print_kiosk.png'); G.save('decals/print_kiosk_glow.png'); G = null;
+// market stall (36x32): striped awning on poles, a table of crates. Origin: bottom centre.
+prop(36, 32, () => {
+  hline(2, 33, 31, P.shadowA); hline(3, 32, 30, P.shadowA);
+  vline(3, 6, 30, P.woodD); vline(32, 6, 30, P.woodD);
+  for (let x = 0; x < 36; x++) { const c = Math.floor(x / 4) % 2 ? '#e9e2c8' : '#a8302a'; vline(x, 0, 5, c); if (x % 4 < 2) px(x, 6, c); }
+  hline(0, 35, 0, '#c9c2b0');
+  rect(4, 19, 28, 4, P.wood); hline(4, 31, 19, P.woodHi); rect(5, 23, 26, 6, P.woodD);
+  for (const [x, c] of [[7, '#c9a24a'], [14, '#7a9a3a'], [21, '#a8402a'], [27, '#c9a24a']]) { rect(x, 15, 5, 4, P.wood); for (let i = 0; i < 4; i++) px(x + i + (i % 2), 15, c); px(x + 1, 16, c); px(x + 3, 16, c); }
+}, 'market_stall.png');
+// statue on a granite plinth (20x46): a worker holding a coil of cable up, green bronze
+prop(20, 46, () => {
+  ellipse(10, 44, 9, 2, P.shadowA);
+  rect(2, 30, 16, 14, '#4a4f57'); hline(2, 17, 30, '#5f686f'); rect(1, 42, 18, 3, '#3a3f44'); hline(4, 15, 36, '#3a3f44');
+  const b = '#3d6a5a', bd = '#2c4a40', bh = '#5a8a74';
+  rect(8, 12, 5, 10, b); vline(8, 12, 21, bd); rect(8, 22, 2, 8, bd); rect(11, 22, 2, 8, b);
+  ellipse(10, 9, 2, 2, b); px(11, 8, bh); line(12, 13, 15, 6, b); line(8, 13, 6, 18, bd);
+  ring(15, 4, 3, bh); ring(15, 4, 2, b);
+}, 'statue.png');
+// people: Dora (Kolm Kassi) and Georgie (Old PCs), 12x24, two frames
+{
+  const LEGS2 = ['..llllllll..', '..lll..lll..', '..lll..lll..', '..lll..lll..', '..lll..lll..', '..lll..lll..', '..lll..lll..', '..WWW..WWW..', '.oooooooooo.'];
+  const person = (pal, up, file, alt) => {
+    C = new Canvas(24, 24);
+    sprite(0, 0, up, pal); sprite(0, 15, LEGS2, pal);
+    const a = up.slice(); for (const [i, r] of Object.entries(alt)) a[i] = r;
+    sprite(12, 1, a, pal); sprite(12, 15, LEGS2, pal);
+    C.save('characters/' + file);
+  };
+  // Dora Wells: 46, black bob with a red streak, black shirt, bar towel on the shoulder
+  person({ h: '#141218', H: '#26222c', r: '#a8302a', s: '#d8b89f', e: '#2a1d18', c: '#1d1b22', C: '#2c2a33', t: '#e9e2c8', l: '#1d2532', W: '#2a2420', o: [0, 0, 0, 80] },
+    ['...hhhhhh...', '..hHHHHHrh..', '.hHHHHHHrHh.', '.hHssssssHh.', '.hHesssseHh.', '.hhssssssHh.', '.h.ssssss.h.',
+      '..cCCCCtCc..', '.cCCCCCttCc.', '.cCCCCCCtCc.', '.cCCCCCCCCc.', '.cCCCCCCCCc.', '.sCCCCCCCCs.', '..cCCCCCCc..', '..cccccccc..'],
+    'dora_sheet.png', { 4: '.hHssssssHh.', 5: '.hhesssseHh.', 12: '.sCCCCCCCs..' });
+  // Georgie Bell: 54, bald, grey stubble, beige anorak, a carrier bag of cables
+  person({ h: '#b8907a', H: '#c9a28a', g: '#8a8478', s: '#c49a7a', e: '#2a1d18', a: '#8a7a5a', A: '#a8966e', z: '#4a4038', b: '#c9c2b0', l: '#3a3530', W: '#2a2420', o: [0, 0, 0, 80] },
+    ['....hhhh....', '...hHHHHh...', '..hHHHHHHh..', '..sssssssss.', '..sesssessg.', '..sggssggsg.', '...gggggg...',
+      '..aAAzzAAa..', '.aAAAzzAAAa.', '.aAAAAAAAAa.', '.aAAAAAAAAa.', '.aAAAAAAAAa.', '.sAAAAAAAAsb', '..aAAAAAAa.b', '..aaaaaaaabb'],
+    'gosha_sheet.png', { 4: '..sssssssss.', 5: '..sesssessg.', 12: '.sAAAAAAAAs.' });
+}
+
 console.log('art built into', ROOT);

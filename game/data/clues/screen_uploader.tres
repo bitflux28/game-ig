@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ClueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/clue_data.gd" id="1_clue"]
+
+[resource]
+script = ExtResource("1_clue")
+id = "screen_uploader"
+title = "Who wrote CLOSED FOREVER"
+text = "The square screen's upload log: at 02:14 the Three Cats' slot was replaced by a guest on the free wifi, from a laptop that calls itself GEORGIE-T420."
+tags = PackedStringArray()

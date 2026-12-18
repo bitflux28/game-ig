@@ -398,13 +398,24 @@ func _connect(ssid: String) -> void:
 		println("connect: which network? (scan lists them)")
 		return
 	var player := get_tree().get_first_node_in_group("player") as Node2D
+	# A network can have several devices far apart (an access point across the
+	# square, a screen beside Ari): any one in range will do, the aimed one first.
+	var in_range: Array[Hackable] = []
+	var exists := false
 	for node in get_tree().get_nodes_in_group("hackable"):
 		var h := node as Hackable
 		if h == null or h.ssid != ssid:
 			continue
-		if player != null and h.global_position.distance_to(player.global_position) > h.reach * 1.4:
-			println("connect: %s is out of range." % ssid)
-			return
+		exists = true
+		if player == null or h.global_position.distance_to(player.global_position) <= h.reach * 1.4:
+			if h == target:
+				in_range.push_front(h)
+			else:
+				in_range.append(h)
+	if in_range.is_empty() and exists:
+		println("connect: %s is out of range." % ssid)
+		return
+	for h in in_range:
 		if h.network == "wpa2" and not GameState.has_clue(h.wifi_key_clue):
 			println("connect: %s wants a WPA2 key. Ari doesn't have it." % ssid)
 			return

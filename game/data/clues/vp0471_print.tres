@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ClueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/clue_data.gd" id="1_clue"]
+
+[resource]
+script = ExtResource("1_clue")
+id = "vp0471_print"
+title = "Someone else asked for VP-0471"
+text = "The library's print kiosk keeps every job for 30 days. One of them: a city archive request form for fire report VP-0471. Signed V. Sloane."
+tags = PackedStringArray()

@@ -20,6 +20,7 @@ extends SceneTree
 const TILESET_PATH := "res://assets/tiles/ground_tiles.tres"
 const TEXTURE_PATH := "res://assets/tiles/ground_tiles.png"
 const STREET_PATH := "res://scenes/world/kaaru_street.tscn"
+const SQUARE_PATH := "res://scenes/world/turuplats.tscn"
 
 ## Character -> atlas coordinates in ground_tiles.png (see tools/build_art.js).
 const LEGEND := {
@@ -58,17 +59,47 @@ const MAP := [
 	"{KKKKKKKKK[TTTTTTTTTTT{KKKKKKKKKKKKKKKK[TTTTTTT{KKKKKKKKKKKK",
 ]
 
+## Market Square (Turuplats), same rows as Köie Street; the open square is
+## cols 22-38, rows 3-6 (cobbles, gravel round the statue).
+const SQUARE_MAP := [
+	"                                                            ",
+	"                                                            ",
+	"                                                            ",
+	"                      ooooooooooooooooo                     ",
+	"                      oooooo:::::oooooo                     ",
+	"                      ooooooo:::ooooooo                     ",
+	"-----/-------------/--ooooooooooooooooo--------/----------/-",
+	"____________________________________________________________",
+	"111111111111111111111111111111111111111111111111111111111111",
+	"222222222222222222222222222222222222222222222222222222222222",
+	"333333333333333333333333333333333333333333333333333333333333",
+	"222222222222222222222222222222222222222222222222222222222222",
+	"=+==+===+====+==+===+===+==+====+==+===+====+==+===+===+==+=",
+	"^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+	"ccccccttttttttccccccccccccccccccttttttttttttcccccccccccccccc",
+	"{KKKKK[TTTTTTT{KKKKKKKKKKKKKKKKK[TTTTTTTTTTT{KKKKKKKKKKKKKKK",
+	"{KKKKK[TTTTTTT{KKKKKKKKKKKKKKKKK[TTTTTTTTTTT{KKKKKKKKKKKKKKK",
+]
+
 
 func _init() -> void:
 	var tileset := _build_tileset()
 	if tileset == null:
 		quit(1)
 		return
+	var ok := true
+	for job in [[STREET_PATH, MAP], [SQUARE_PATH, SQUARE_MAP]]:
+		if FileAccess.file_exists(job[0]):
+			ok = _paint(tileset, job[0], job[1]) == OK and ok
+	quit(0 if ok else 1)
+
+
+func _paint(tileset: TileSet, scene_path: String, map: Array) -> Error:
 	var ground := TileMapLayer.new()
 	ground.tile_set = tileset
 	var painted := 0
-	for y in MAP.size():
-		var row: String = MAP[y]
+	for y in map.size():
+		var row: String = map[y]
 		for x in mini(row.length(), 60):
 			var c := row[x]
 			if LEGEND.has(c):
@@ -78,15 +109,15 @@ func _init() -> void:
 				push_warning("bake_ground: unknown map character '%s' at %d,%d" % [c, x, y])
 	var data := var_to_str(ground.tile_map_data)
 	ground.free()
-	var err := _write_into_scene(data)
-	print("bake_ground: painted %d cells into %s (%s)" % [painted, STREET_PATH, error_string(err)])
-	quit(0 if err == OK else 1)
+	var err := _write_into_scene(scene_path, data)
+	print("bake_ground: painted %d cells into %s (%s)" % [painted, scene_path, error_string(err)])
+	return err
 
 
-func _write_into_scene(tile_data_text: String) -> Error:
-	var file := FileAccess.open(STREET_PATH, FileAccess.READ)
+func _write_into_scene(scene_path: String, tile_data_text: String) -> Error:
+	var file := FileAccess.open(scene_path, FileAccess.READ)
 	if file == null:
-		push_error("bake_ground: can't read %s" % STREET_PATH)
+		push_error("bake_ground: can't read %s" % scene_path)
 		return FileAccess.get_open_error()
 	var lines := file.get_as_text().split("\n")
 	file.close()
@@ -111,7 +142,7 @@ func _write_into_scene(tile_data_text: String) -> Error:
 			continue
 		out.append(line)
 	if not found:
-		push_error("bake_ground: no TileMapLayer named Ground under the root of %s" % STREET_PATH)
+		push_error("bake_ground: no TileMapLayer named Ground under the root of %s" % scene_path)
 		return ERR_DOES_NOT_EXIST
 	if not has_ext:
 		# Insert after the last ext_resource line.
@@ -120,7 +151,7 @@ func _write_into_scene(tile_data_text: String) -> Error:
 			if out[i].begins_with("[ext_resource"):
 				last = i
 		out.insert(last + 1, ext_line)
-	file = FileAccess.open(STREET_PATH, FileAccess.WRITE)
+	file = FileAccess.open(scene_path, FileAccess.WRITE)
 	if file == null:
 		return FileAccess.get_open_error()
 	file.store_string("\n".join(out))
