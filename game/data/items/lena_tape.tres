@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://assets/items/lena_tape.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_item")
+id = "lena_tape"
+display_name = "Lena's tape"
+description = "A cassette Lena made from the winter session. Lisa is on it, laughing, somewhere in the background."
+icon = ExtResource("2_icon")
+price_cents = 0
+key_item = true

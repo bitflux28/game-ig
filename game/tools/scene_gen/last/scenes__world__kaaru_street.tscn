@@ -79,7 +79,11 @@
 [ext_resource type="Shader" path="res://shaders/dither_fade.gdshader" id="77_dither_fade"]
 [ext_resource type="Texture2D" path="res://assets/props/linden_canopy.png" id="78_linden_canopy"]
 [ext_resource type="Script" path="res://scripts/world/overhead_fader.gd" id="79_overhead_fader"]
-[ext_resource type="Script" path="res://scripts/world/rain.gd" id="80_rain"]
+[ext_resource type="Script" path="res://scripts/world/collectible.gd" id="80_collectible"]
+[ext_resource type="Texture2D" path="res://assets/decals/phone_card_ground.png" id="81_phone_card_ground"]
+[ext_resource type="Texture2D" path="res://assets/decals/lisa_tag.png" id="82_lisa_tag"]
+[ext_resource type="Script" path="res://scripts/world/sound_emitter.gd" id="83_sound_emitter"]
+[ext_resource type="Script" path="res://scripts/world/rain.gd" id="84_rain"]
 [ext_resource type="TileSet" path="res://assets/tiles/ground_tiles.tres" id="ground_tileset"]
 
 [sub_resource type="CanvasItemMaterial" id="Mat_unshaded"]
@@ -139,6 +143,9 @@ size = Vector2(16, 270)
 
 [sub_resource type="RectangleShape2D" id="Rect_960x46"]
 size = Vector2(960, 46)
+
+[sub_resource type="RectangleShape2D" id="Rect_12x8"]
+size = Vector2(12, 8)
 
 [node name="KaaruStreet" type="Node2D"]
 script = ExtResource("1_level")
@@ -650,7 +657,7 @@ position = Vector2(0, -9)
 shape = SubResource("Rect_48x14")
 
 [node name="LindenTrunk" type="Sprite2D" parent="YSort"]
-position = Vector2(652, 100)
+position = Vector2(716, 100)
 texture = ExtResource("48_linden_trunk")
 centered = false
 offset = Vector2(-6, -28)
@@ -1107,7 +1114,7 @@ z_index = 10
 
 [node name="LindenCanopy" type="Sprite2D" parent="Overhead"]
 material = SubResource("Mat_canopy")
-position = Vector2(652, 62)
+position = Vector2(716, 62)
 texture = ExtResource("78_linden_canopy")
 
 [node name="OverheadFader" type="Area2D" parent="Overhead/LindenCanopy"]
@@ -1139,6 +1146,71 @@ shape = SubResource("Rect_16x270")
 position = Vector2(480, 247)
 shape = SubResource("Rect_960x46")
 
+[node name="PhoneCard0" type="Area2D" parent="."]
+position = Vector2(424, 124)
+script = ExtResource("80_collectible")
+kind = "card"
+index = 0
+lines = PackedStringArray("An old telephone card under the bench. 50 units. The picture on it is the radio tower on Telephone Hill.", "Georgie at Old PCs collects these.")
+prompt_offset = Vector2(0, -14)
+
+[node name="Shape" type="CollisionShape2D" parent="PhoneCard0"]
+shape = SubResource("Rect_12x8")
+
+[node name="Visual" type="Sprite2D" parent="PhoneCard0"]
+texture = ExtResource("81_phone_card_ground")
+position = Vector2(-4, -3)
+centered = false
+
+[node name="PhoneCard1" type="Area2D" parent="."]
+position = Vector2(150, 122)
+script = ExtResource("80_collectible")
+kind = "card"
+index = 1
+lines = PackedStringArray("A phone card in the gutter outside the grocery, nearly washed down the drain. The picture is the old Line 4 tram.", "Georgie at Old PCs collects these.")
+prompt_offset = Vector2(0, -14)
+
+[node name="Shape" type="CollisionShape2D" parent="PhoneCard1"]
+shape = SubResource("Rect_12x8")
+
+[node name="Visual" type="Sprite2D" parent="PhoneCard1"]
+texture = ExtResource("81_phone_card_ground")
+position = Vector2(-4, -3)
+centered = false
+
+[node name="LisaTagPaint0" type="Sprite2D" parent="."]
+position = Vector2(600, 70)
+texture = ExtResource("82_lisa_tag")
+centered = false
+modulate = Color(0.85, 0.9, 1, 0.85)
+
+[node name="LisaTag0" type="Area2D" parent="."]
+position = Vector2(612, 90)
+script = ExtResource("80_collectible")
+kind = "tag"
+index = 0
+lines = PackedStringArray("A small L in silver paint, low on the courtyard wall.", "Lisa painted this one the night Ari moved in. She said the building needed one.")
+prompt_offset = Vector2(0, -24)
+
+[node name="Shape" type="CollisionShape2D" parent="LisaTag0"]
+shape = SubResource("Rect_14x8")
+
+[node name="NeonBuzz" type="AudioStreamPlayer2D" parent="."]
+position = Vector2(310, 63)
+script = ExtResource("83_sound_emitter")
+sound = "neon_buzz"
+volume_db = -8
+max_distance = 180
+require_flag = ""
+
+[node name="PharmacyHum" type="AudioStreamPlayer2D" parent="."]
+position = Vector2(799, 64)
+script = ExtResource("83_sound_emitter")
+sound = "neon_buzz"
+volume_db = -14
+max_distance = 140
+require_flag = ""
+
 [node name="Rain" type="Node2D" parent="."]
 z_index = 50
-script = ExtResource("80_rain")
+script = ExtResource("84_rain")

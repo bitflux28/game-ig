@@ -42,7 +42,7 @@ func run(_player: Player) -> void:
 		"fixed":
 			await TextBox.say(["Done? Good. Go and get your money from her before she forgets."], "Edwin")
 		"paid":
-			await TextBox.say(["There's a radio on the bench if you're bored. Valve set. Nobody's collected it in a year."], "Edwin")
+			await _valve()
 
 
 func _lend_kit() -> void:
@@ -51,3 +51,31 @@ func _lend_kit() -> void:
 		"I want it back this time.",
 	], "Edwin")
 	GameState.add_item("repair_kit")
+
+
+## Side mission "The valve": the old radio on the bench needs an EL84.
+func _valve() -> void:
+	match Quests.side_state("valve"):
+		"":
+			Quests.start_side("valve")
+			await TextBox.say([
+				"Since you're here. See the radio on the bench? Valve set, from the sixties. A man brought it in a year ago and never came back for it.",
+				"It needs an EL84 output valve. I haven't got one. Ron at the scrap yard in Kolde keeps a box of old valves, if you're going that way.",
+				"I'd pay you twenty for the trouble. I'd like to hear it play.",
+			], "Edwin")
+		"active":
+			if GameState.has_item("valve"):
+				GameState.remove_item("valve")
+				Quests.finish_side("valve")
+				GameState.set_flag("edwin_radio_on")
+				GameState.earn(2000)
+				Audio.sfx("radio_on")
+				await TextBox.say([
+					"EL84. That's the one. Give it here.",
+					"(He fits it, and turns the radio on. It hums for a while, warming up. Then a station comes in, a man reading the shipping forecast.)",
+					"Listen to that. Twenty euros, as promised. I'll leave it on.",
+				], "Edwin")
+			else:
+				await TextBox.say(["Ron's scrap yard, in Kolde. Ask him for an EL84."], "Edwin")
+		_:
+			await TextBox.say(["The radio's still going. I don't think I'm going to give it back now."], "Edwin")

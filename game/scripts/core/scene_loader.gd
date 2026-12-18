@@ -64,3 +64,17 @@ func change_level(path: String, spawn_id := "", costs_time := true) -> void:
 	fade_in.tween_property(_curtain, "color:a", 0.0, FADE_TIME)
 	await fade_in.finished
 	_busy = false
+
+
+## Fades to black, runs `during` (e.g. moving the clock), and fades back.
+func fade_through(during: Callable) -> void:
+	_busy = true
+	var out := create_tween()
+	out.tween_property(_curtain, "color:a", 1.0, 0.8)
+	await out.finished
+	during.call()
+	await get_tree().create_timer(0.6).timeout
+	var back := create_tween()
+	back.tween_property(_curtain, "color:a", 0.0, 0.8)
+	await back.finished
+	_busy = false

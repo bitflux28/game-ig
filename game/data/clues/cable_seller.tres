@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ClueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/clue_data.gd" id="1_clue"]
+
+[resource]
+script = ExtResource("1_clue")
+id = "cable_seller"
+title = "Cable at three in the morning"
+text = "The weighbridge log: old lead-covered phone cable, sold for cash at 03:20 and 03:05, by someone who signs as \"R.\". The only place in the city with that much old phone cable is the exchange."
+answer_label = ""
+answer = ""
+tags = PackedStringArray()

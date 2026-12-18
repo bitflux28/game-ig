@@ -13,6 +13,7 @@
 [ext_resource type="Script" path="res://scripts/world/inspectable.gd" id="11_inspectable"]
 [ext_resource type="Script" path="res://scripts/world/door.gd" id="12_door"]
 [ext_resource type="Script" path="res://scripts/world/spawn_point.gd" id="13_spawn_point"]
+[ext_resource type="Script" path="res://scripts/world/sound_emitter.gd" id="14_sound_emitter"]
 
 [sub_resource type="CanvasItemMaterial" id="Mat_unshaded"]
 light_mode = 1
@@ -191,3 +192,11 @@ shape = SubResource("Rect_84x8")
 [node name="Doorway" type="CollisionShape2D" parent="Walls"]
 position = Vector2(96, 128)
 shape = SubResource("Rect_24x8")
+
+[node name="Fridge" type="AudioStreamPlayer2D" parent="."]
+position = Vector2(162, 52)
+script = ExtResource("14_sound_emitter")
+sound = "fridge_hum"
+volume_db = -12
+max_distance = 140
+require_flag = ""

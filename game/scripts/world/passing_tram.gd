@@ -27,7 +27,7 @@ func _process(delta: float) -> void:
 		if _wait <= 0.0:
 			_running = true
 			visible = true
-			Audio.sfx("tram_pass", -9.0, 0.05)
+			_sound().play()
 			flip_h = _dir < 0.0
 			for child in get_children():
 				if child is Sprite2D:
@@ -39,4 +39,21 @@ func _process(delta: float) -> void:
 		_running = false
 		visible = false
 		_dir = -_dir
+		_sound().stop()
 		_wait = randf_range(min_wait, max_wait)
+
+
+var _rumble: AudioStreamPlayer2D
+
+
+## The tram's own sound, which moves with it across the screen.
+func _sound() -> AudioStreamPlayer2D:
+	if _rumble == null:
+		_rumble = AudioStreamPlayer2D.new()
+		_rumble.stream = Audio.loop_stream("tram_rumble")
+		_rumble.bus = "SFX"
+		_rumble.max_distance = 420.0
+		_rumble.volume_db = -2.0
+		_rumble.position = Vector2(60, -14)
+		add_child(_rumble)
+	return _rumble

@@ -14,6 +14,8 @@ extends Node2D
 
 
 func _ready() -> void:
+	if district != "" and district != "pihlaka" and GameState.has_item("soup_jar"):
+		GameState.set_flag("jar_away")
 	if district != "":
 		GameState.set_flag("district", district)
 		GameState.set_flag("visited:" + district)

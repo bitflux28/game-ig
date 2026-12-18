@@ -84,12 +84,14 @@ K.hack('TimeServer', 'Hacks', 470, 76, { label: 'Depot time server', subtitle: '
   device_id: 'depot_ntp', ssid: 'DEPOT-OT', network: 'wpa2', wifi_key_clue: 'depot_wifi', ip: '10.20.0.1', ports: ['123/udp  ntp   stratum 2 (from the GPS on the roof)'] });
 K.hack('Weighbridge', 'Hacks', 800, 92, { label: 'Weighbridge, scrap yard', subtitle: 'Libra W-10 weighbridge terminal', box: K.R2(-6, -4, 12, 8),
   device_id: 'weighbridge', ssid: 'WEIGH-PRICE', network: 'open', ip: '10.70.0.2', ports: ['21/tcp   ftp   tickets/ (anonymous)'],
+  file_clues: { 'tickets.log': 'cable_seller' },
   files: { 'tickets.log': 'Nov 14 03:20   340 kg  cable, copper, LEAD JACKET (old telephone type)   cash   seller: "R."   van, no plates\nNov 14 09:02    12 kg  brass taps\nDec 02 11:40   1.2 t  car, red, no engine\nDec 16 03:05    40 kg  cable, copper, lead jacket   cash   seller: "R."' } });
 
 S.walls('Walls', [
   ['BehindWarehouse', 80, 44, 160, 88], ['BehindDepotFactory', 592, 44, 352, 88], ['YardBack', 288, 4, 256, 8], ['ScrapBack', 864, 4, 192, 8],
   ['BoundLeft', -8, 135, 16, 270], ['BoundRight', 968, 135, 16, 270], ['SouthRoofs', 480, 247, 960, 46],
 ]);
+require('./extras.js')({ node: S.node, res: S.res, rect: S.rect, V: S.V, lines: S.lines }, 'kolde');
 K.rain();
 fs.writeFileSync(out, S.text());
 console.log('wrote', out);

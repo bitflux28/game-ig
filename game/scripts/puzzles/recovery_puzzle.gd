@@ -16,6 +16,9 @@ extends CanvasLayer
 signal finished(solved: bool)
 
 ## Small images are drawn at 2x; screen-sized ones (wider than 160 px) at 1x.
+## Unfinished puzzles, by picture: [order, flipped]. Kept for the session.
+static var _progress := {}
+
 var _scale := 1
 
 var _texture: Texture2D
@@ -43,13 +46,23 @@ static func open(host: Node, texture: Texture2D, strips: int, order: Array, flip
 	puzzle._hint = hint
 	puzzle._scale = 1 if texture.get_width() > 160 else 2
 	puzzle._count = strips
-	for i in order:
-		puzzle._order.append(int(i))
-	for i in strips:
-		puzzle._flipped.append(flipped_strips.has(i))
+	# Leaving with Esc keeps the strips where the player put them (per picture)
+	var saved: Array = _progress.get(texture.resource_path, [])
+	if saved.size() == 2:
+		puzzle._order.assign(saved[0])
+		puzzle._flipped.assign(saved[1])
+	else:
+		for i in order:
+			puzzle._order.append(int(i))
+		for i in strips:
+			puzzle._flipped.append(flipped_strips.has(i))
 	host.get_tree().root.add_child(puzzle)
 	puzzle._build()
 	var solved: bool = await puzzle.finished
+	if solved:
+		_progress.erase(texture.resource_path)
+	else:
+		_progress[texture.resource_path] = [puzzle._order.duplicate(), puzzle._flipped.duplicate()]
 	puzzle.queue_free()
 	return solved
 

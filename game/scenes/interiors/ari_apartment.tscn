@@ -16,12 +16,15 @@
 [ext_resource type="Script" path="res://scripts/world/roof_photo.gd" id="14_roof_photo"]
 [ext_resource type="Script" path="res://scripts/world/shoebox.gd" id="15_shoebox"]
 [ext_resource type="Script" path="res://scripts/world/computer.gd" id="16_computer"]
-[ext_resource type="Script" path="res://scripts/world/pickup.gd" id="17_pickup"]
-[ext_resource type="Texture2D" path="res://assets/props/phone_floor.png" id="18_phone_floor"]
-[ext_resource type="Texture2D" path="res://assets/props/keys_counter.png" id="19_keys_counter"]
-[ext_resource type="Texture2D" path="res://assets/props/envelope.png" id="20_envelope"]
-[ext_resource type="Script" path="res://scripts/world/door.gd" id="21_door"]
-[ext_resource type="Script" path="res://scripts/world/spawn_point.gd" id="22_spawn_point"]
+[ext_resource type="Script" path="res://scripts/world/record_player.gd" id="17_record_player"]
+[ext_resource type="Script" path="res://scripts/world/bed.gd" id="18_bed"]
+[ext_resource type="Script" path="res://scripts/world/pickup.gd" id="19_pickup"]
+[ext_resource type="Texture2D" path="res://assets/props/phone_floor.png" id="20_phone_floor"]
+[ext_resource type="Texture2D" path="res://assets/props/keys_counter.png" id="21_keys_counter"]
+[ext_resource type="Texture2D" path="res://assets/props/envelope.png" id="22_envelope"]
+[ext_resource type="Script" path="res://scripts/world/door.gd" id="23_door"]
+[ext_resource type="Script" path="res://scripts/world/spawn_point.gd" id="24_spawn_point"]
+[ext_resource type="Script" path="res://scripts/world/sound_emitter.gd" id="25_sound_emitter"]
 
 [sub_resource type="CanvasItemMaterial" id="Mat_unshaded"]
 light_mode = 1
@@ -211,26 +214,23 @@ shape = SubResource("Rect_10x8")
 
 [node name="RecordPlayer" type="Area2D" parent="Things"]
 position = Vector2(73, 97)
-script = ExtResource("13_inspectable")
+script = ExtResource("17_record_player")
 prompt_offset = Vector2(0, -26)
-lines = PackedStringArray("The record player. Ari has been playing the same few albums for months.")
-repeat_lines = PackedStringArray("Not right now.")
 
 [node name="Shape" type="CollisionShape2D" parent="Things/RecordPlayer"]
 shape = SubResource("Rect_12x8")
 
 [node name="Bed" type="Area2D" parent="Things"]
 position = Vector2(35, 103)
-script = ExtResource("13_inspectable")
+script = ExtResource("18_bed")
 prompt_offset = Vector2(0, -26)
-lines = PackedStringArray("Ari isn't tired any more.")
 
 [node name="Shape" type="CollisionShape2D" parent="Things/Bed"]
 shape = SubResource("Rect_24x6")
 
 [node name="Phone" type="Area2D" parent="Things"]
 position = Vector2(58, 104)
-script = ExtResource("17_pickup")
+script = ExtResource("19_pickup")
 prompt_offset = Vector2(0, -16)
 lines = PackedStringArray("Ari's phone is on the floor next to the bed. 9% battery.")
 item_id = "phone"
@@ -240,7 +240,7 @@ shape = SubResource("Rect_10x8")
 
 [node name="Sprite" type="Sprite2D" parent="Things/Phone"]
 position = Vector2(-2, -4)
-texture = ExtResource("18_phone_floor")
+texture = ExtResource("20_phone_floor")
 centered = false
 
 [node name="Glow" type="PointLight2D" parent="Things/Phone"]
@@ -251,7 +251,7 @@ texture = ExtResource("10_light_32")
 
 [node name="Keys" type="Area2D" parent="Things"]
 position = Vector2(124, 60)
-script = ExtResource("17_pickup")
+script = ExtResource("19_pickup")
 prompt_offset = Vector2(0, -32)
 lines = PackedStringArray("Ari's keys.")
 item_id = "keys"
@@ -261,12 +261,12 @@ shape = SubResource("Rect_10x8")
 
 [node name="Sprite" type="Sprite2D" parent="Things/Keys"]
 position = Vector2(-2, -24)
-texture = ExtResource("19_keys_counter")
+texture = ExtResource("21_keys_counter")
 centered = false
 
 [node name="Envelope" type="Area2D" parent="Things"]
 position = Vector2(103, 112)
-script = ExtResource("17_pickup")
+script = ExtResource("19_pickup")
 prompt_offset = Vector2(0, -14)
 lines = PackedStringArray("An envelope that someone pushed under the door.", "A note from Paul, the caretaker: \"Rent is late. Please come and see me. P. Ingram.\"")
 item_id = "rent_letter"
@@ -276,12 +276,12 @@ shape = SubResource("Rect_12x8")
 
 [node name="Sprite" type="Sprite2D" parent="Things/Envelope"]
 position = Vector2(-3, -3)
-texture = ExtResource("20_envelope")
+texture = ExtResource("22_envelope")
 centered = false
 
 [node name="Exit" type="Area2D" parent="."]
 position = Vector2(130, 118)
-script = ExtResource("21_door")
+script = ExtResource("23_door")
 prompt_offset = Vector2(0, -32)
 target_scene = "res://scenes/world/kaaru_street.tscn"
 target_spawn = "from_apartment"
@@ -293,7 +293,7 @@ shape = SubResource("Rect_24x10")
 
 [node name="FromStreet" type="Marker2D" parent="."]
 position = Vector2(130, 112)
-script = ExtResource("22_spawn_point")
+script = ExtResource("24_spawn_point")
 id = "from_street"
 facing = 1
 
@@ -338,3 +338,11 @@ shape = SubResource("Rect_18x8")
 [node name="Doorway" type="CollisionShape2D" parent="Walls"]
 position = Vector2(130, 128)
 shape = SubResource("Rect_24x8")
+
+[node name="Fridge" type="AudioStreamPlayer2D" parent="."]
+position = Vector2(150, 60)
+script = ExtResource("25_sound_emitter")
+sound = "fridge_hum"
+volume_db = -12
+max_distance = 140
+require_flag = ""

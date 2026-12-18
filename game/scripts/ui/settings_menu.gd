@@ -52,6 +52,8 @@ func _build() -> void:
 		{"label": func() -> String: return "Text speed     " + ("Fast" if Audio.settings["fast_text"] else "Normal"),
 			"act": func() -> void: Audio.set_fast_text(not Audio.settings["fast_text"]),
 			"adjust": func(_d: int) -> void: Audio.set_fast_text(not Audio.settings["fast_text"])},
+		{"label": func() -> String: return "Story tab      " + ("On" if Audio.settings.get("tracker", true) else "Off"),
+			"act": func() -> void: _toggle("tracker"), "adjust": func(_d: int) -> void: _toggle("tracker")},
 		{"label": "Back", "act": func() -> void: _close()},
 	])
 
@@ -63,6 +65,11 @@ func _bar(bus_name: String) -> String:
 
 func _step(bus_name: String, dir: int) -> void:
 	Audio.set_volume(bus_name, snappedf(float(Audio.settings[bus_name]) + dir * 0.1, 0.1))
+
+
+func _toggle(key: String) -> void:
+	Audio.settings[key] = not Audio.settings.get(key, true)
+	Audio.save_settings()
 
 
 func _close() -> void:

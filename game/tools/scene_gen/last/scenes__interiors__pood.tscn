@@ -20,6 +20,9 @@
 [ext_resource type="Script" path="res://scripts/world/inspectable.gd" id="18_inspectable"]
 [ext_resource type="Script" path="res://scripts/world/door.gd" id="19_door"]
 [ext_resource type="Script" path="res://scripts/world/spawn_point.gd" id="20_spawn_point"]
+[ext_resource type="Script" path="res://scripts/world/collectible.gd" id="21_collectible"]
+[ext_resource type="Texture2D" path="res://assets/decals/phone_card_ground.png" id="22_phone_card_ground"]
+[ext_resource type="Script" path="res://scripts/world/sound_emitter.gd" id="23_sound_emitter"]
 
 [sub_resource type="CanvasItemMaterial" id="Mat_unshaded"]
 light_mode = 1
@@ -285,3 +288,27 @@ shape = SubResource("Rect_20x8")
 [node name="Doorway" type="CollisionShape2D" parent="Walls"]
 position = Vector2(160, 128)
 shape = SubResource("Rect_24x8")
+
+[node name="PhoneCard7" type="Area2D" parent="."]
+position = Vector2(100, 108)
+script = ExtResource("21_collectible")
+kind = "card"
+index = 7
+lines = PackedStringArray("A phone card in the tray by the till, with the coins nobody wanted. The picture is a lighthouse.", "Georgie at Old PCs collects these.")
+prompt_offset = Vector2(0, -14)
+
+[node name="Shape" type="CollisionShape2D" parent="PhoneCard7"]
+shape = SubResource("Rect_12x8")
+
+[node name="Visual" type="Sprite2D" parent="PhoneCard7"]
+texture = ExtResource("22_phone_card_ground")
+position = Vector2(-4, -3)
+centered = false
+
+[node name="Fridges" type="AudioStreamPlayer2D" parent="."]
+position = Vector2(44, 56)
+script = ExtResource("23_sound_emitter")
+sound = "fridge_hum"
+volume_db = -8
+max_distance = 160
+require_flag = ""

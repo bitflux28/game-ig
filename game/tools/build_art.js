@@ -1287,4 +1287,22 @@ prop(40, 16, () => { hline(1, 38, 15, P.shadowA); rect(0, 2, 6, 13, '#e9c25a'); 
 C = new Canvas(24, 6); for (const ox of [0, 12]) { ellipse(ox + 6, 3, 5, 2, '#d8d4cc'); px(ox + 6 + (ox ? 2 : -2), 2, '#5ad8ff'); } C.save('props/robot.png');
 decal(30, 14, () => { rect(0, 0, 30, 14, '#0f1820'); hline(0, 29, 0, '#5a86b8'); text('LOBBY', 2, 2, '#5ad8ff'); text('0300', 2, 8, '#ff6a4a'); }, 'alarm_panel.png');
 
+
+// ================================================================ M10: side missions and things to find
+icon('valve.png', () => { rect(4, 9, 4, 3, '#2a2d33'); for (const x of [4, 6]) px(x, 11, '#c9c2b0'); ellipse(6, 5, 3, 4, '#a8b4bc'); ellipse(6, 5, 2, 3, '#6a747b'); vline(6, 3, 7, '#f6c47c'); px(5, 2, '#e9e4d8'); });
+icon('memory_card.png', () => { rect(3, 2, 6, 8, '#2a3a5a'); rect(3, 2, 2, 2, '#00000000'); px(3, 2, '#00000000'); rect(4, 4, 4, 3, '#e9e4d8'); for (let x = 4; x < 9; x++) px(x, 9, '#c9a24a'); });
+icon('lena_tape.png', () => { rect(1, 3, 10, 7, '#2a2d33'); rect(2, 4, 8, 3, '#e9e2c8'); ellipse(4, 7, 1, 1, '#8a8478'); ellipse(8, 7, 1, 1, '#8a8478'); hline(3, 8, 5, '#a8302a'); });
+icon('phone_card.png', () => { rect(1, 3, 10, 7, '#3a6aa0'); rect(2, 4, 4, 3, '#e9c25a'); hline(7, 9, 5, '#e9e4d8'); hline(7, 9, 7, '#e9e4d8'); rect(2, 8, 8, 1, '#2a4a7a'); });
+decal(8, 6, () => { rect(0, 1, 8, 4, '#3a6aa0'); rect(1, 2, 3, 2, '#e9c25a'); EMIT = 0; px(7, 1, '#ffffff'); }, 'phone_card_ground.png');
+decal(8, 9, () => { vline(2, 0, 7, '#c9d4e0'); hline(2, 6, 7, '#c9d4e0'); px(1, 8, '#8a949b'); px(6, 8, '#8a949b'); px(3, 0, '#e9e4d8'); }, 'lisa_tag.png');
+// Lena Shaw, busking: dark curly hair, a long green coat, a guitar across her
+{
+  const LEGS = ['..llllllll..', '..lll..lll..', '..lll..lll..', '..lll..lll..', '..lll..lll..', '..lll..lll..', '..lll..lll..', '..WWW..WWW..', '.oooooooooo.'];
+  const pal = { h: '#1d1612', H: '#2a201a', s: '#b8876a', e: '#1d1210', c: '#2f5a3a', C: '#3a6a4a', g: '#a8743a', G: '#c98a4a', k: '#2a1d18', l: '#1d2532', W: '#1d1b22', o: [0, 0, 0, 80] };
+  const up = ['..hhhhhhh...', '.hHhHHhHhh..', '.hHssssHhh..', '.hsesseshh..', '..ssssss.h..', '...ssss.....', '..cCCCCCc...', '.cCgGGgCCc..', '.cgGkkGgCc..', '.cgGkkGgCc..', '.cCgGGgCCc..', '.sCCggCCCs..', '..cCCgCCc...', '..cCCCCCc...', '..ccccccc...'];
+  C = new Canvas(24, 24); sprite(0, 0, up, pal); sprite(0, 15, LEGS, pal);
+  const alt = up.slice(); alt[7] = '.cCgGGgCCcs.'; alt[8] = '.cgGkkGgCs..';
+  sprite(12, 1, alt, pal); sprite(12, 15, LEGS, pal); C.save('characters/lena_sheet.png');
+}
+
 console.log('art built into', ROOT);

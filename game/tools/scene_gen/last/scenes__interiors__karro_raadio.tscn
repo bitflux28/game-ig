@@ -17,6 +17,7 @@
 [ext_resource type="Script" path="res://scripts/world/inspectable.gd" id="15_inspectable"]
 [ext_resource type="Script" path="res://scripts/world/door.gd" id="16_door"]
 [ext_resource type="Script" path="res://scripts/world/spawn_point.gd" id="17_spawn_point"]
+[ext_resource type="Script" path="res://scripts/world/sound_emitter.gd" id="18_sound_emitter"]
 
 [sub_resource type="CanvasItemMaterial" id="Mat_unshaded"]
 light_mode = 1
@@ -255,3 +256,11 @@ shape = SubResource("Rect_84x8")
 [node name="Doorway" type="CollisionShape2D" parent="Walls"]
 position = Vector2(96, 128)
 shape = SubResource("Rect_24x8")
+
+[node name="Radio" type="AudioStreamPlayer2D" parent="."]
+position = Vector2(124, 56)
+script = ExtResource("18_sound_emitter")
+sound = "radio_music"
+volume_db = -4
+max_distance = 200
+require_flag = "edwin_radio_on"

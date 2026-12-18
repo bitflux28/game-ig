@@ -51,7 +51,7 @@ The game is now called Redial (the user hasn't confirmed the name). It has a tit
 - the stairwell of Ari's building (Paul currently stands on the street)
 - time-of-day lighting (it's always night now)
 - save/load: done in M9 (one slot)
-- known issues: Ellen has no collision; Esc during the Recovery puzzle resets the scramble; the tree covers Ari at the exchange door
+- known issues from M8 fixed in M10 (Ellen collision, Recovery Esc, the linden)
 
 ## Working conventions that matter
 - All art comes from code: `game/tools/build_art.js` (Node). Edit the generator, not the PNGs. Run `node tools/build_art.js` from `game/`.
@@ -60,3 +60,6 @@ The game is now called Redial (the user hasn't confirmed the name). It has a tit
 - In JS scripts that edit files, never use `String.replace` with replacement text containing a dollar sign: `$'`, `$&` and similar are special patterns. Use `split/join` or slice. This has corrupted files twice.
 - After adding new `class_name` scripts, run `godot --headless --path game --import` once, to refresh the class cache.
 - Never claim untested code works. Keep a dev log per milestone. Explain renames. Push back when something is a bad idea (the user asked for that).
+
+## M10 (2026-12-18): story tab, journal, 8 side missions, collectibles, sound
+See the README dev log. Quests are flags (scripts/core/quests.gd). New placements live in tools/scene_gen/extras.js. Not yet played through by hand or listened to. Ideas next: interiors (the Three Cats bar, Georgie's shop), Chapter Two, a sound pass by ear.

@@ -22,6 +22,8 @@ TextBox="*res://scripts/ui/text_box.gd"
 Hud="*res://scripts/ui/hud.gd"
 Audio="*res://scripts/core/audio.gd"
 SaveGame="*res://scripts/core/save_game.gd"
+Quests="*res://scripts/core/quests.gd"
+Tracker="*res://scripts/ui/tracker.gd"
 DebugOverlay="*res://scenes/ui/debug_overlay.tscn"
 
 [display]
@@ -108,6 +110,11 @@ map={
 "deadzone": 0.5,
 "events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":77,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
 , Object(InputEventJoypadButton,"resource_local_to_scene":false,"resource_name":"","device":-1,"button_index":4,"pressure":0.0,"pressed":true,"script":null)
+]
+}
+journal={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":74,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
 ]
 }
 debug_overlay={

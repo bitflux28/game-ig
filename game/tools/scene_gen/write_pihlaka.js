@@ -104,7 +104,7 @@ const person = (name, sheet, x, y, from, to, script, talkW) => {
 };
 person('Martha', 'martha_sheet', 192, 104, 8, 16, 'martha');
 person('Hale', 'hale_sheet', 284, 104, 9, 18, 'hale');
-person('Reed', 'reed_sheet', 846, 112, 9, 12, 'reed');
+person('Reed', 'reed_sheet', 846, 112, 8, 20, 'reed');
 // city life (M8): Line 4 trams turning at the end of the line, people on the far pavement
 S.node('Tram4', 'Sprite2D', 'YSort', { position: V(-200, 160), texture: S.res('Texture2D', 'res://assets/props/tram_line4.png'), centered: 'false', offset: V(0, -30), script: S.res('Script', 'res://scripts/world/passing_tram.gd'), start_delay: 8 });
 S.node('Glow', 'Sprite2D', 'YSort/Tram4', { texture: S.res('Texture2D', 'res://assets/props/tram_line4_glow.png'), centered: 'false', offset: V(0, -30), modulate: GLOW, material: 'SubResource("Mat_unshaded")' });
@@ -162,6 +162,7 @@ S.walls('Walls', [
   ['PlayLeft', 396, 48, 8, 96], ['PlayRight', 580, 48, 8, 96], ['PlayBack', 488, 40, 176, 12],
   ['BoundLeft', -8, 135, 16, 270], ['BoundRight', 968, 135, 16, 270], ['SouthRoofs', 480, 247, 960, 46],
 ]);
+require('./extras.js')({ node: S.node, res: S.res, rect: S.rect, V: S.V, lines: S.lines }, 'pihlaka');
 S.node('Rain', 'Node2D', '.', { z_index: 50, script: S.res('Script', 'res://scripts/world/rain.gd') });
 
 fs.writeFileSync(out, S.text());

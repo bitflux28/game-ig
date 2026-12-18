@@ -27,6 +27,10 @@ func run(_player: Player) -> void:
 		else:
 			await TextBox.say(["Yes. I probably should. I probably won't, though."], "Georgie")
 		return
+	if JobData.state_of("closed_forever") == "paid":
+		var took: bool = await _cards()
+		if took:
+			return
 	match JobData.state_of("closed_forever"):
 		"paid":
 			if GameState.get_flag("told_dora_georgie"):
@@ -35,3 +39,32 @@ func run(_player: Player) -> void:
 				await TextBox.say(["The screen's back to normal, then. Good. Good."], "Georgie")
 		_:
 			await TextBox.say(["Hard drives are two euros each. All wiped. I don't look at them."], "Georgie")
+
+
+## Side mission "Phone cards": Georgie buys each card Ari brings, and pays a
+## bit extra for the full set. Returns true if this took the conversation.
+func _cards() -> bool:
+	var found := Quests.card_count()
+	var sold := int(GameState.get_flag("cards_sold", 0))
+	if found == 0 and Quests.side_state("cards") == "":
+		Quests.start_side("cards")
+		await TextBox.say([
+			"Do you ever see old phone cards about? The ones for payphones. I collect them. There were only eight designs ever made here.",
+			"People drop them, they end up in all sorts of places. I'll give you three euros for any you find.",
+		], "Georgie")
+		return true
+	if found > sold:
+		var n := found - sold
+		GameState.set_flag("cards_sold", found)
+		GameState.earn(300 * n)
+		if found >= Quests.CARDS:
+			GameState.earn(1000)
+			Quests.finish_side("cards")
+			await TextBox.say([
+				"That's all eight. All eight! Do you know how long I've been looking for the tower one?",
+				"Here, three each, and ten more for the set. I'm going to put them in a frame.",
+			], "Georgie")
+		else:
+			await TextBox.say(["Oh, %d more. That's %d euros. You've found %d of the eight now." % [n, 3 * n, found]], "Georgie")
+		return true
+	return false

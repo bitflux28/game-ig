@@ -13,12 +13,23 @@ extends Node
 const DIR := "res://assets/audio/"
 const SETTINGS_PATH := "user://settings.cfg"
 const BUSES := ["Music", "SFX", "Ambience"]
-const LOOPING := ["title_theme", "rain_out", "rain_in"]
+const LOOPING := ["title_theme", "rain_out", "rain_in", "record_album", "lena_song", "radio_music",
+	"city_bed", "square_bed", "hill_bed", "estate_bed", "yard_bed", "harbour_bed", "cafe_bed", "shop_bed", "flat_bed", "hum_bed",
+	"neon_buzz", "tower_hum", "machine_thump", "halyards", "screen_hum", "fridge_hum", "coffee_machine", "tram_rumble"]
+## The sound of each place under the rain (scene file name -> bed).
+const BEDS := {"kaaru_street": "city_bed", "turuplats": "square_bed", "telefonimagi": "hill_bed", "pihlaka": "estate_bed",
+	"kolde": "yard_bed", "the_quay": "harbour_bed", "cafe_mesi": "cafe_bed", "karro_raadio": "shop_bed", "pood": "shop_bed",
+	"ari_apartment": "flat_bed", "mum_flat": "flat_bed", "substation": "hum_bed"}
+## Music that belongs to a room (the record player) stops when Ari leaves it.
+const ROOM_MUSIC := ["record_album", "lena_song"]
 
-var settings := {"Music": 0.7, "SFX": 0.8, "Ambience": 0.7, "fullscreen": false, "fast_text": false}
+var settings := {"Music": 0.7, "SFX": 0.8, "Ambience": 0.7, "fullscreen": false, "fast_text": false, "tracker": true}
 
 var _music: AudioStreamPlayer
 var _ambience: AudioStreamPlayer
+var _bed: AudioStreamPlayer
+var _bed_name := ""
+var _thunder_in := 60.0
 var _sfx: Array[AudioStreamPlayer] = []
 var _next_sfx := 0
 var _music_name := ""
@@ -38,6 +49,7 @@ func _ready() -> void:
 			AudioServer.set_bus_send(i, "Master")
 	_music = _player("Music")
 	_ambience = _player("Ambience")
+	_bed = _player("Ambience")
 	for i in 8:
 		_sfx.append(_player("SFX"))
 	_load_settings()
@@ -72,8 +84,18 @@ func blip() -> void:
 		sfx("text_blip", -6.0, 0.08)
 
 
+## Footsteps that match the ground: wet stone outside, gravel in the
+## Kolde yards and on the hill's paths, floorboards indoors.
 func step() -> void:
-	sfx("step1" if randf() < 0.5 else "step2", -10.0, 0.12)
+	var n := "1" if randf() < 0.5 else "2"
+	var kind := "wood"
+	if _outdoors():
+		kind = "wet"
+		var player := get_tree().get_first_node_in_group("player") as Node2D
+		var scene := get_tree().current_scene.scene_file_path
+		if player != null and player.global_position.y < 96.0 and (scene.ends_with("kolde.tscn") or scene.ends_with("telefonimagi.tscn")):
+			kind = "gravel"
+	sfx("step_%s%s" % [kind, n], -9.0, 0.1)
 
 
 func music(track: String, fade := 1.0) -> void:
@@ -95,14 +117,39 @@ func set_ambience(track: String, fade := 1.0) -> void:
 	await _crossfade(_ambience, _stream(track) if track != "" else null, fade)
 
 
-## Rain outside on the streets, muffled rain indoors, nothing on the menus.
+## Rain outside on the streets, muffled rain indoors, and under it the
+## sound of the place (BEDS). Nothing extra on the menus.
 func ambience_for_scene() -> void:
 	var scene := get_tree().current_scene
 	if scene == null or not scene is Level:
 		return
-	set_ambience("rain_out" if scene.scene_file_path.contains("/world/") else "rain_in")
-	if _music_name == "title_theme":
+	set_ambience("rain_out" if _outdoors() else "rain_in")
+	var bed: String = BEDS.get(scene.scene_file_path.get_file().get_basename(), "")
+	if bed != _bed_name:
+		_bed_name = bed
+		_crossfade(_bed, _stream(bed) if bed != "" else null, 1.5)
+	if _music_name == "title_theme" or _music_name in ROOM_MUSIC:
 		stop_music(2.0)
+
+
+func _outdoors() -> bool:
+	var scene := get_tree().current_scene
+	return scene != null and scene.scene_file_path.contains("/world/")
+
+
+## A looping stream for a SoundEmitter in the world.
+func loop_stream(sound: String) -> AudioStream:
+	return _stream(sound)
+
+
+func _process(delta: float) -> void:
+	# distant thunder now and then, outside
+	if not _outdoors() or get_tree().paused:
+		return
+	_thunder_in -= delta
+	if _thunder_in <= 0.0:
+		_thunder_in = randf_range(50.0, 140.0)
+		sfx("thunder", randf_range(-14.0, -6.0), 0.15)
 
 
 # ---------------------------------------------------------------- settings
@@ -176,7 +223,7 @@ func _stream(sound: String) -> AudioStream:
 		stream = stream.duplicate() as AudioStreamWAV
 		stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
 		stream.loop_begin = 0
-		stream.loop_end = stream.data.size() / 2  # 16-bit mono: two bytes a sample
+		stream.loop_end = stream.data.size() / (4 if stream.stereo else 2)  # 16-bit: two bytes a sample per channel
 	_cache[sound] = stream
 	return stream
 

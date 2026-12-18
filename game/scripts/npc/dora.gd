@@ -47,6 +47,10 @@ func run(_player: Player) -> void:
 			JobData.advance_to(JOB, "paid")
 			await TextBox.say(["Here's your thirty. Come in some evening, will you? Sit down for once."], "Dora")
 		"paid":
+			if Quests.side_state("quiz") != "done":
+				var took: bool = await _quiz()
+				if took:
+					return
 			if GameState.get_flag("lisa_message") and not GameState.get_flag("dora_on_lisa"):
 				GameState.set_flag("dora_on_lisa")
 				await TextBox.say([
@@ -60,3 +64,32 @@ func run(_player: Player) -> void:
 				await TextBox.say(["Georgie walked past twice this morning, very slowly, looking in. I waved at him. He didn't wave back."], "Dora")
 			else:
 				await TextBox.say(["Still says OPEN. I keep checking it from the window anyway."], "Dora")
+
+
+## Side mission "Quiz night": four questions about the city.
+func _quiz() -> bool:
+	if Quests.side_state("quiz") == "":
+		Quests.start_side("quiz")
+		await TextBox.say([
+			"I'm starting a quiz night. Questions about the city. I'm trying them out on people. Do you want a go? There's twenty-five in it if you get them all.",
+			"Have a walk round first if you like. Come back when you're ready.",
+		], "Dora")
+		return true
+	var pick: int = await TextBox.choose(["Ask me.", "Not yet."], "Ready for the quiz?", "Dora", 1)
+	if pick != 0:
+		return false
+	var questions := [
+		["The statue on this square. What year is on the plaque?", ["1958", "1964", "1971"], 1],
+		["Where does tram Line 2 end?", ["Kolde", "Pihlaka", "The Quay"], 2],
+		["What's written over the old substation door on Ropewalk?", ["POWER", "TELEPHONE", "KEEP OUT"], 1],
+		["How many floors do the big blocks in Pihlaka have?", ["Five", "Nine", "Twelve"], 1],
+	]
+	for q in questions:
+		var a: int = await TextBox.choose(q[1], q[0], "Dora", -1)
+		if a != int(q[2]):
+			await TextBox.say(["No, sorry. Go and have a look around and try again."], "Dora")
+			return true
+	Quests.finish_side("quiz")
+	GameState.earn(2500)
+	await TextBox.say(["All four! You've been paying attention. Here's your twenty-five. I might make them harder."], "Dora")
+	return true

@@ -22,9 +22,19 @@ func run(_player: Player) -> void:
 			"You came up the stairs, did you? The lift's not stopping on five. Mrs Hale is doing something about it, she says.",
 		], "Mum")
 		GameState.add_item("soup_jar")
+		Quests.start_side("jar")
 		await TextBox.say(["Take a jar home with you. And bring the jar back, I'm running out of them."], "Mum")
 		return
-	if GameState.get_flag("lisa_message") and not GameState.get_flag("mum_on_lisa"):
+	if Quests.side_state("jar") == "active" and GameState.has_item("soup_jar") and GameState.get_flag("jar_away"):
+		GameState.remove_item("soup_jar")
+		Quests.finish_side("jar")
+		GameState.earn(1000)
+		await TextBox.say([
+			"You brought the jar back! I'm going to tell everyone at work.",
+			"Here, take ten euros for the tram. Don't argue with me, I've already put it in your pocket.",
+		], "Mum")
+		return
+	if GameState.get_flag("lisa_message") and not GameState.get_flag("mum_told_phone"):
 		await _anne()
 		return
 	var options := ["About the lift.", "Did anyone ask after me?", "I should go."]
@@ -48,7 +58,6 @@ func run(_player: Player) -> void:
 ## After the message from Lisa's number. Mum doesn't know Ari was at the
 ## exchange that night. She knows Lisa's mother.
 func _anne() -> void:
-	GameState.set_flag("mum_on_lisa")
 	await TextBox.say([
 		"You're quiet today. Quieter, I mean.",
 		"I saw Anne at work this week. Anne Hart. Lisa's mum. She's on my shift again since they moved the rotas.",
@@ -56,6 +65,8 @@ func _anne() -> void:
 	], "Mum")
 	var pick: int = await TextBox.choose(["How is she?", "I don't want to talk about it."], "", "Mum", 1)
 	if pick == 0:
+		GameState.set_flag("mum_on_lisa")
+		GameState.set_flag("mum_told_phone")
 		await TextBox.say([
 			"She's all right. She works. She doesn't take her holidays. She gave Lisa's phone to old Mr Reed after the funeral, did you know that? She couldn't have it in the house.",
 			"I don't know why I'm telling you this. Eat your soup.",

@@ -91,6 +91,7 @@ S.walls('Walls', [
   ['BehindWest', 200, 44, 400, 88], ['BehindEast', 760, 44, 400, 88], ['PlazaBack', 480, 20, 160, 40],
   ['BoundLeft', -8, 135, 16, 270], ['BoundRight', 968, 135, 16, 270], ['QuayEdge', 480, 252, 960, 40],
 ]);
+require('./extras.js')({ node: S.node, res: S.res, rect: S.rect, V: S.V, lines: S.lines }, 'the_quay');
 K.rain();
 fs.writeFileSync(out, S.text());
 console.log('wrote', out);

@@ -181,6 +181,7 @@ S.walls('Walls', [
   ['PlazaLeft', 348, 48, 8, 96], ['PlazaRight', 628, 48, 8, 96], ['PlazaBack', 488, 40, 272, 12],
   ['BoundLeft', -8, 135, 16, 270], ['BoundRight', 968, 135, 16, 270], ['SouthRoofs', 480, 247, 960, 46],
 ]);
+require('./extras.js')({ node: S.node, res: S.res, rect: S.rect, V: S.V, lines: S.lines }, 'turuplats');
 S.node('Rain', 'Node2D', '.', { z_index: 50, script: S.res('Script', 'res://scripts/world/rain.gd') });
 
 fs.writeFileSync(out, S.text());

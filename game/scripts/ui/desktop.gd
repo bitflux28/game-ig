@@ -206,6 +206,8 @@ func _show() -> void:
 			_title.text = "Files"
 			for folder in FILES:
 				_rows.append({"text": folder + "/", "detail": "%d files" % FILES[folder].size(), "act": _open_folder.bind(folder)})
+			if GameState.has_item("memory_card") and not GameState.get_flag("lena_card_recovered"):
+				_rows.append({"text": "memory card (E:)", "detail": "Lena's card, in the card reader. Most of it is damaged.", "act": _recover_card})
 		"folder":
 			_title.text = "Files / " + _arg
 			for file in FILES[_arg]:
@@ -352,3 +354,27 @@ func _voicemail() -> void:
 	GameState.set_flag("chapter1_done")
 	await ChapterEnd.show_card(self)
 	SaveGame.save_game()
+
+
+## Side mission "Winter session": three surviving pieces of one recording,
+## to be put back in order by the times in their headers.
+func _recover_card() -> void:
+	await TextBox.say([
+		"Most of the card can't be read. Three pieces of one audio file are still there, out of order.",
+		"Each piece has a header with the time it starts: piece A at 21:14:52, piece B at 21:13:07, piece C at 21:16:30.",
+	])
+	var first: int = await TextBox.choose(["Piece A", "Piece B", "Piece C"], "Which piece comes first?", "", -1)
+	var second: int = await TextBox.choose(["Piece A", "Piece B", "Piece C"], "And second?", "", -1)
+	if first != 1 or second != 0:
+		Audio.sfx("error")
+		await TextBox.say(["The file plays for a second, then turns to noise. Wrong order."])
+		return
+	GameState.set_flag("lena_card_recovered")
+	Audio.sfx("success")
+	await TextBox.say([
+		"B, A, C. The file plays.",
+		"Lena counting in. A guitar, slightly out of tune. The radiator in the exchange knocking along, out of time.",
+		"Halfway through, Daniel says something Ari can't make out, and Vera tells him to shut up.",
+		"At the end someone laughs, a big loud laugh. Lisa.",
+		"Ari saves a copy and takes the card back out.",
+	])

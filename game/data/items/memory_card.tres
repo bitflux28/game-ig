@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://assets/items/memory_card.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_item")
+id = "memory_card"
+display_name = "Lena's memory card"
+description = "An old memory card from Lena's recorder. Eight years old, with a crack in the case."
+icon = ExtResource("2_icon")
+price_cents = 0
+key_item = true

@@ -38,8 +38,10 @@ const GLOW = 'Color(1.18, 1.15, 1.03, 1)';
   S.node('Shape', 'CollisionShape2D', 'Things/Computer', { shape: S.rect(12, 8) });
   S.inspect('Kettle', 'Things', 135, 60, 10, 8, ['The kettle has been broken since March. Ari boils water in a pan now.'], { repeat: ['The broken kettle.'], prompt: [0, -26] });
   S.inspect('Fridge', 'Things', 150, 60, 10, 8, ['There\'s not much in the fridge. Some mustard and half a lemon.', 'The shop downstairs is open all night.'], { repeat: ['Still nearly empty.'], prompt: [0, -46] });
-  S.inspect('RecordPlayer', 'Things', 73, 97, 12, 8, ['The record player. Ari has been playing the same few albums for months.'], { repeat: ['Not right now.'], prompt: [0, -26] });
-  S.inspect('Bed', 'Things', 35, 103, 24, 6, ['Ari isn\'t tired any more.'], { prompt: [0, -26] });
+  S.node('RecordPlayer', 'Area2D', 'Things', { position: S.V(73, 97), script: S.res('Script', 'res://scripts/world/record_player.gd'), prompt_offset: S.V(0, -26) });
+  S.node('Shape', 'CollisionShape2D', 'Things/RecordPlayer', { shape: S.rect(12, 8) });
+  S.node('Bed', 'Area2D', 'Things', { position: S.V(35, 103), script: S.res('Script', 'res://scripts/world/bed.gd'), prompt_offset: S.V(0, -26) });
+  S.node('Shape', 'CollisionShape2D', 'Things/Bed', { shape: S.rect(24, 6) });
 
   // pickups (sprite as a child, so it goes with the pickup)
   const pickup = (name, x, y, w, h, item, lines, sprite, sx, sy, prompt, extra) => {
@@ -57,6 +59,7 @@ const GLOW = 'Color(1.18, 1.15, 1.03, 1)';
   S.spawn('FromStreet', '.', 130, 112, 'from_street', 1);
   S.walls('Walls', [['BackWall', 80, 25, 160, 50], ['Desk', 88, 56, 40, 12], ['Kitchen', 135.5, 53, 43, 6], ['Bed', 35, 84, 54, 28], ['Crate', 73, 86, 14, 12],
     ['SideLeft', 2, 64, 4, 128], ['SideRight', 158, 64, 4, 128], ['FrontLeft', 59, 122, 118, 8], ['FrontRight', 151, 122, 18, 8], ['Doorway', 130, 128, 24, 8]]);
+  require('./extras.js')({ node: S.node, res: S.res, rect: S.rect, V: S.V, lines: S.lines }, 'ari_apartment');
   fs.writeFileSync(path.join(game, 'scenes/interiors/ari_apartment.tscn'), S.text());
 }
 
@@ -104,6 +107,7 @@ const GLOW = 'Color(1.18, 1.15, 1.03, 1)';
   S.walls('Walls', [['BackWall', 96, 26, 192, 52], ['ShelfA', 52, 72.5, 64, 13], ['ShelfB', 52, 96.5, 64, 13], ['Counter', 160.5, 66.5, 57, 45],
     ['Newspapers', 109, 106, 18, 8], ['Baskets', 130, 106, 12, 8], ['SideLeft', 2, 64, 4, 128], ['SideRight', 190, 64, 4, 128],
     ['FrontLeft', 74, 122, 148, 8], ['FrontRight', 182, 122, 20, 8], ['Doorway', 160, 128, 24, 8]]);
+  require('./extras.js')({ node: S.node, res: S.res, rect: S.rect, V: S.V, lines: S.lines }, 'pood');
   fs.writeFileSync(path.join(game, 'scenes/interiors/pood.tscn'), S.text());
 }
 
@@ -142,6 +146,7 @@ const GLOW = 'Color(1.18, 1.15, 1.03, 1)';
   S.walls('Walls', [['BackWall', 96, 26, 192, 52], ['Counter', 148, 74, 56, 12], ['BehindRight', 183, 66, 14, 28], ['BehindLeft', 118, 62, 4, 12],
     ['CrateA', 19, 104, 18, 12], ['CrateB', 37, 106, 14, 8], ['SideLeft', 2, 64, 4, 128], ['SideRight', 190, 64, 4, 128],
     ['FrontLeft', 42, 122, 84, 8], ['FrontRight', 150, 122, 84, 8], ['Doorway', 96, 128, 24, 8]]);
+  require('./extras.js')({ node: S.node, res: S.res, rect: S.rect, V: S.V, lines: S.lines }, 'karro_raadio');
   fs.writeFileSync(path.join(game, 'scenes/interiors/karro_raadio.tscn'), S.text());
 }
 
@@ -162,6 +167,8 @@ const GLOW = 'Color(1.18, 1.15, 1.03, 1)';
   S.node('YSort', 'Node2D', '.', { y_sort_enabled: 'true' });
   S.instance('Player', 'YSort', 'res://scenes/actors/player.tscn', { position: S.V(32, 108) });
   S.node('Ellen', 'Sprite2D', 'YSort', { position: S.V(128, 64), texture: S.res('Texture2D', 'res://assets/characters/ulle_sheet.png'), centered: 'false', offset: S.V(-6, -23), hframes: 2, script: S.res('Script', 'res://scripts/npc/ambient_idle.gd') });
+  S.node('Body', 'StaticBody2D', 'YSort/Ellen');
+  S.node('Shape', 'CollisionShape2D', 'YSort/Ellen/Body', { position: S.V(0, -1), shape: S.rect(8, 3) });
   S.node('Counter', 'Sprite2D', 'YSort', { position: S.V(100, 78), texture: S.res('Texture2D', 'res://assets/interiors/cafe_counter.png'), centered: 'false', offset: S.V(0, -30) });
   S.node('Glow', 'Sprite2D', 'YSort/Counter', { modulate: GLOW, material: 'SubResource("Mat_unshaded")', texture: S.res('Texture2D', 'res://assets/interiors/cafe_counter_glow.png'), centered: 'false', offset: S.V(0, -30) });
 
@@ -184,6 +191,7 @@ const GLOW = 'Color(1.18, 1.15, 1.03, 1)';
   S.walls('Walls', [['BackWall', 96, 22, 192, 44], ['BackCounter', 95, 46, 70, 4], ['Counter', 132, 72, 64, 12], ['BehindLeft', 98, 62, 4, 20],
     ['TableA', 30, 72, 40, 12], ['TableB', 76, 102, 40, 12], ['SideLeft', 2, 64, 4, 128], ['SideRight', 190, 64, 4, 128],
     ['FrontLeft', 10, 122, 20, 8], ['FrontRight', 118, 122, 148, 8], ['Doorway', 32, 128, 24, 8]]);
+  require('./extras.js')({ node: S.node, res: S.res, rect: S.rect, V: S.V, lines: S.lines }, 'cafe_mesi');
   fs.writeFileSync(path.join(game, 'scenes/interiors/cafe_mesi.tscn'), S.text());
 }
 
@@ -242,6 +250,7 @@ const GLOW = 'Color(1.18, 1.15, 1.03, 1)';
   S.spawn('FromStreet', '.', 96, 112, 'from_street', 1);
   S.walls('Walls', [['BackWall', 96, 25, 192, 50], ['Counter', 42, 52, 72, 8], ['Fridge', 162, 52, 24, 8], ['Table', 100, 80, 44, 18],
     ['SideLeft', 2, 64, 4, 128], ['SideRight', 190, 64, 4, 128], ['FrontLeft', 42, 122, 84, 8], ['FrontRight', 150, 122, 84, 8], ['Doorway', 96, 128, 24, 8]]);
+  require('./extras.js')({ node: S.node, res: S.res, rect: S.rect, V: S.V, lines: S.lines }, 'mum_flat');
   fs.writeFileSync(path.join(game, 'scenes/interiors/mum_flat.tscn'), S.text());
 }
 console.log('rooms written');

@@ -20,9 +20,13 @@
 [ext_resource type="Script" path="res://scripts/world/inspectable.gd" id="18_inspectable"]
 [ext_resource type="Script" path="res://scripts/world/door.gd" id="19_door"]
 [ext_resource type="Script" path="res://scripts/world/spawn_point.gd" id="20_spawn_point"]
+[ext_resource type="Script" path="res://scripts/world/sound_emitter.gd" id="21_sound_emitter"]
 
 [sub_resource type="CanvasItemMaterial" id="Mat_unshaded"]
 light_mode = 1
+
+[sub_resource type="RectangleShape2D" id="Rect_8x3"]
+size = Vector2(8, 3)
 
 [sub_resource type="RectangleShape2D" id="Rect_24x10"]
 size = Vector2(24, 10)
@@ -134,6 +138,12 @@ centered = false
 offset = Vector2(-6, -23)
 hframes = 2
 script = ExtResource("11_ambient_idle")
+
+[node name="Body" type="StaticBody2D" parent="YSort/Ellen"]
+
+[node name="Shape" type="CollisionShape2D" parent="YSort/Ellen/Body"]
+position = Vector2(0, -1)
+shape = SubResource("Rect_8x3")
 
 [node name="Counter" type="Sprite2D" parent="YSort"]
 position = Vector2(100, 78)
@@ -267,3 +277,11 @@ shape = SubResource("Rect_148x8")
 [node name="Doorway" type="CollisionShape2D" parent="Walls"]
 position = Vector2(32, 128)
 shape = SubResource("Rect_24x8")
+
+[node name="CoffeeMachine" type="AudioStreamPlayer2D" parent="."]
+position = Vector2(100, 50)
+script = ExtResource("21_sound_emitter")
+sound = "coffee_machine"
+volume_db = -6
+max_distance = 160
+require_flag = ""

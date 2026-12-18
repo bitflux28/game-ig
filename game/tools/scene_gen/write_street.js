@@ -100,7 +100,7 @@ const props = [
   ['Bicycle', 'props/bicycle', 312, 110, [-12, -16], [20, 3], [0, -2]],
   ['TramStopSign', 'props/tram_stop_sign', 432, 123, [-5, -33], [4, 3], [0, -1]],
   ['CarParked', 'props/car_parked', 354, 205, [-25, -18], [48, 14], [0, -9]],
-  ['LindenTrunk', 'props/linden_trunk', 652, 100, [-6, -28], [4, 3], [0, -1]],
+  ['LindenTrunk', 'props/linden_trunk', 716, 100, [-6, -28], [4, 3], [0, -1]],
   ['GatePillarLeft', 'decals/gate_pillar', 592, 96, [0, -56], [6, 4], [3, -2]],
   ['GatePillarRight', 'decals/gate_pillar', 698, 96, [0, -56], [6, 4], [3, -2]],
   ['BikeShed', 'decals/bike_shed', 600, 82, [0, -30], [34, 22], [17, -11]],
@@ -217,7 +217,7 @@ N('SubstationLock', 'Node2D', 'Hacks', Object.assign({ position: V(661, 34), scr
 // ---------------------------------------------------------------- overhead
 subs.push(`[sub_resource type="ShaderMaterial" id="Mat_canopy"]\nshader = ${res('Shader', 'res://shaders/dither_fade.gdshader')}\nshader_parameter/fade = 0.0\n`);
 N('Overhead', 'Node2D', '.', { z_index: 10 });
-N('LindenCanopy', 'Sprite2D', 'Overhead', { material: 'SubResource("Mat_canopy")', position: V(652, 62), texture: res('Texture2D', 'res://assets/props/linden_canopy.png') });
+N('LindenCanopy', 'Sprite2D', 'Overhead', { material: 'SubResource("Mat_canopy")', position: V(716, 62), texture: res('Texture2D', 'res://assets/props/linden_canopy.png') });
 N('OverheadFader', 'Area2D', 'Overhead/LindenCanopy', { script: res('Script', 'res://scripts/world/overhead_fader.gd') });
 N('Shape', 'CollisionShape2D', 'Overhead/LindenCanopy/OverheadFader', { position: V(0, 24), shape: rectShape(64, 48) });
 
@@ -228,6 +228,7 @@ for (const [name, x, y, w, h] of [
   ['BoundLeft', -8, 135, 16, 270], ['BoundRight', 968, 135, 16, 270], ['SouthRoofs', 480, 247, 960, 46],
 ]) N(name, 'CollisionShape2D', 'Walls', { position: V(x, y), shape: rectShape(w, h) });
 
+require('./extras.js')({ node: N, res, rect: rectShape, V, lines: LINES }, 'kaaru_street');
 N('Rain', 'Node2D', '.', { z_index: 50, script: res('Script', 'res://scripts/world/rain.gd') });
 
 const text = `[gd_scene format=3]\n\n${ext.join('\n')}\n\n${subs.join('\n')}\n${nodes.join('\n')}`;

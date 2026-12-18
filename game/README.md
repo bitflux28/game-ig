@@ -246,6 +246,30 @@ Frames are rendered frames; presses count physics ticks (60/s). At 300 fps, 600 
 
 ---
 
+## Development log: Milestone 10 (2026-12-18), story tab, side missions, sound
+
+### What changed
+- **Story tab** (`scripts/ui/tracker.gd`, autoload "Tracker"), top left while walking: the current Chapter One objective and how many side missions are open. It flashes and chimes when the objective changes. Can be turned off in Settings. Notices moved to the top right.
+- **Journal** (J, `scripts/ui/journal.gd`): the story so far, side missions and paid jobs, and the collection counts.
+- **Quests** (`scripts/core/quests.gd`, autoload): the main story (10 steps) and side missions, all worked out from GameState flags, so saving needs nothing new. A side mission is flag `side:<id>` = active / done.
+- **Main story steps:** phone and keys, Edwin, the menu board, ask Mum (sets `mum_told_phone`), Mr Reed, the VP-0471 print job, Telephone Hill, the site camera, the payphone, the voicemail.
+- **Side missions:** The valve (Edwin, buy it from Ron), Rocky (Mrs Moss on the hill; the dog is under a wagon in Kolde), Winter session (Lena, a new busker on Market Square: recover her memory card on the PC by ordering three pieces, then she gives Ari a tape for the record player), Phone cards (8 hidden, Georgie buys them), Quiz night (Dora, four questions about the city), Lead cable (Ron, the weighbridge log and Gary), The jar (take Mum's soup jar back), Lisa's tags (6 silver L's, one per district).
+- **Bed** sleeps to 8:00 the next morning. **Record player** plays an album, or Lena's tape.
+- **Sound:** stereo rain; a bed of sound for each place (traffic, a crowd on the square, wind on the hill, a far dog in Pihlaka, machinery in Kolde, water and halyards on the Quay, café chatter, a shop clock, the flat's radiator); positional sounds (neon, the tower, the factory, the screen, fridges, the coffee machine, Edwin's radio once fixed); trams that rumble past from one side to the other; distant thunder; footsteps on wet stone, gravel or floorboards; new chimes for objectives, pickups and memories.
+- All new placements are in `tools/scene_gen/extras.js`, called by every scene generator.
+- **Fixed:** Ellen has collision; Esc in the Recovery puzzle keeps the strips where they were; the linden moved off the exchange door.
+- `tools/test/compile_all.tscn` loads every script and scene once (run it as the main scene) to catch parse errors.
+
+### Tested (one pass)
+- All six job regressions pass unchanged (€63.40, €48.40, €58.40, €53.40, €63.40, €53.40).
+- Screenshots: story tab, journal, Lena's first line, Rocky in Kolde, phone cards on the ground.
+- The exported exe starts and exits cleanly.
+
+### Not tested
+- Listening to any of the sound (test runs are muted).
+- Playing each side mission start to finish; the quiz; the card recovery; the bed; the record player.
+- Whether every card and tag is easy to reach where it was placed.
+
 ## Development log: Milestone 9 (2026-12-18), "Redial": a sad story, menus, sound, saving
 
 The user asked for a sad story, a menu, sound effects, "and things". Midway they said the text "looks too AI" (the example was the rent letter's "please" being "underlined twice").
@@ -594,7 +618,7 @@ Your two other requests decide it:
 - **Pixel font "Kaaru Pixel"**: proportional, 11 px cell, x-height 5. It has A–Z, a–z, digits, punctuation, €, and Estonian/Polish letters (ä ö ü õ š ž ś é, with capitals). It is built into a Godot FontFile by `tools/bake_font.gd` and set as the project theme, so every Label is crisp at 1:1. This fixes the blurry debug text.
 - **TextBox** (autoload): typewriter text with short pauses at punctuation, speaker name tags, mixed speakers, and choices with keyboard and gamepad. Chained calls don't flicker.
 - **GameState** (autoload): money (starts at 23,40 €), flags, and inventory with ItemData resources loaded from `data/items/`.
-- **Hud** (autoload): pickup notices, money when it changes, and the **Pockets** panel (Tab / I / Y). Nothing is on screen otherwise.
+- **Hud** (autoload): pickup notices, money when it changes, and the **Pockets** panel (Tab / I / Y). The story tab (Tracker) sits top left; J opens the journal.
 - **Inspectable, Pickup, ShopCounter**; Door gains locks (`required_item`) and closed-door lines. The E prompt hides while text is up.
 - **The flat:** the game starts with Ari asleep, and any key wakes Ari. There are 9 things to look at: window, photo, shoebox laptop, board, computer messages, kettle, fridge, records, bed. There are 3 pickups: phone, keys, rent envelope. The door won't open without the keys.
 - **POOD:** the 24-hour grocery interior with Nora behind the counter. Ari's first exchange with her is about a stripped screw. Coffee 1,80 € and rye bread 2,40 €, with "can't afford" handled. There are three more things to look at.

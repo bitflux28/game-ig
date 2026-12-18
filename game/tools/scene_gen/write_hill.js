@@ -42,10 +42,10 @@ K.prop('BusBench', 'props/bench', 908, 118, [-14, -12], [28, 7], [0, -5]);
 for (const [n, x, y] of [['BirchA', 40, 60], ['BirchB', 160, 84], ['BirchC', 70, 92], ['BirchD', 830, 70], ['BirchE', 900, 40], ['BirchF', 940, 84], ['BirchG', 860, 92]]) K.prop(n, 'props/birch', x, y, [-7, -42], [4, 3], [0, -1]);
 K.prop('CableDrum', 'props/cable_drum', 620, 86, [-10, -17], [16, 4], [0, -2]);
 K.person('Gary', 'gary_sheet', 690, 104, 0, 24, 'gary');
-K.person('DogLady', 'doglady_sheet', 842, 112, 9, 13, { speaker: 'Mrs Moss', lines: [
-  'Morning. Don\'t mind Rocky, he barks at the exchange every time we come past. I don\'t know what it is about it.', 'Come on, Rocky.'], repeat: ['Come on, Rocky, leave it.'] });
+K.person('DogLady', 'doglady_sheet', 842, 112, 8, 19, 'moss');
 K.prop('Terrier', 'characters/terrier_sheet', 856, 114, [-6, -9], null, null, { hframes: 2, script: S.res('Script', 'res://scripts/npc/ambient_idle.gd') });
-S.node('Scheduled', 'Node', 'YSort/Terrier', { script: S.res('Script', 'res://scripts/world/scheduled.gd'), from_hour: 9, to_hour: 13 });
+S.node('Scheduled', 'Node', 'YSort/Terrier', { script: S.res('Script', 'res://scripts/world/scheduled.gd'), from_hour: 8, to_hour: 19 });
+S.node('FlagVisible', 'Node', 'YSort/Terrier', { script: S.res('Script', 'res://scripts/world/flag_visible.gd'), require: S.lines([]), forbid: S.lines(['side:rocky=active']) });
 K.walkers([['walker_umbrella', 60, 900, 18], ['walker_hood', 200, 760, 26]]);
 K.tram('Tram4', 'line4', 160, 6);
 
@@ -88,6 +88,7 @@ S.walls('Walls', [
   ['BehindHutExchange', 376, 44, 368, 88], ['BehindAnnex', 720, 44, 160, 88], ['AlleyBack', 600, 22, 80, 44], ['YardBack', 96, 4, 192, 8],
   ['BoundLeft', -8, 135, 16, 270], ['BoundRight', 968, 135, 16, 270], ['SouthRoofs', 480, 247, 960, 46],
 ]);
+require('./extras.js')({ node: S.node, res: S.res, rect: S.rect, V: S.V, lines: S.lines }, 'telefonimagi');
 K.rain();
 fs.writeFileSync(out, S.text());
 console.log('wrote', out);

@@ -18,6 +18,10 @@ func _ready() -> void:
 
 func _apply() -> void:
 	var present := Clock.is_between(from_hour, to_hour)
+	# a FlagVisible on the same node can keep it hidden whatever the hour
+	for sibling in get_parent().get_children():
+		if sibling is FlagVisible and not (sibling as FlagVisible).is_on():
+			present = false
 	for node in [get_parent()] + also:
 		if node is CanvasItem:
 			(node as CanvasItem).visible = present

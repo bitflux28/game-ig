@@ -2,11 +2,11 @@ extends CanvasLayer
 ## Autoload "Hud": quiet on-screen information.
 ##
 ## - Money, top right: appears when it changes, then fades.
-## - Notices, top left: an item picked up, or "Noted: ..." for a new clue.
+## - Notices, top right under the money: an item picked up, "Noted: ..." for a new clue.
 ## - Pockets (Tab / I / gamepad Y): two pages, switched with left/right:
 ##   Pockets (items) and Notes (Knowledge). Up/down to read, Esc / B / Tab to close.
 ##   The header shows the day and time.
-## Nothing else is on screen during play (design: no objective markers).
+## - The story tab (scripts/ui/tracker.gd) sits above the notices.
 
 const NOTICE_TIME := 2.2
 const MONEY_TIME := 3.0
@@ -40,6 +40,11 @@ func _ready() -> void:
 	GameState.inventory_changed.connect(func() -> void:
 		if _panel.visible:
 			_refresh())
+
+
+## A line in the notice box (top left, under the story tab).
+func notice(text: String, icon: Texture2D = null) -> void:
+	_notice_queue.append([icon if icon != null else NOTE_ICON, text])
 
 
 func is_open() -> bool:
@@ -89,6 +94,9 @@ func _process(delta: float) -> void:
 		_notice_label.text = next[1]
 		_notice.visible = true
 		_notice.modulate.a = 1.0
+		# top right, under the money, so it never covers the story tab
+		_notice.reset_size()
+		_notice.position = Vector2(476.0 - _notice.size.x, 18.0)
 		_notice_left = NOTICE_TIME
 
 
@@ -160,7 +168,7 @@ func _build() -> void:
 	add_child(_money)
 
 	_notice = PanelContainer.new()
-	_notice.position = Vector2(8, 6)
+	_notice.position = Vector2(4, 62)
 	_notice.visible = false
 	add_child(_notice)
 	var notice_row := HBoxContainer.new()
