@@ -29,6 +29,10 @@ func status() -> String:
 	return "replaying a clip \u00b7 %d s" % ceili(left) if left > 0.0 else "live"
 
 
+func compromised() -> bool:
+	return seconds_left() > 0.0
+
+
 func shell_commands(_term: Terminal) -> PackedStringArray:
 	var s := PackedStringArray(["stream"])
 	s.append("record 30")

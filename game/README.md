@@ -238,6 +238,32 @@ Frames are rendered frames; presses count physics ticks (60/s). At 300 fps, 600 
 
 ---
 
+## Development log: hacking polish (after M5, 2026-12-18)
+
+### Done
+- **Lockout fix:** failed logins and the 60 s lockout now belong to the device. Before, closing and reopening the terminal reset them.
+- **Tab completion** works like a shell: it fills in the shared start and lists the options, and it completes arguments too (network names, host addresses, files, pages Ari has seen).
+- **Terminal output:** colored text (teal prompt, bright typed commands, amber "noted:" lines when Ari learns something), printed line by line. The output box is exactly 15 lines, so the top line is never cut in half.
+- **The phone view's** own panel and hint hide while the terminal is open.
+- **Hacks show in the world:** the phone view brackets devices Ari has a hold on in amber (logged in, a camera replaying, a light switched off), and the exchange door's card reader LED turns green once it's unlocked.
+- **Ari's PC:** files now open. `work/router_notes.txt` is a second way to learn the Lumetra factory login.
+- **Pavel:** if Ari unlocked the exchange on a live camera (`seen_at_exchange`), Pavel mentions a man from the city asking questions.
+- **Test tools:** typing now sends physical key codes (like a real keyboard); new steps `tn <text>` (type without Enter) and `k <Key>` (one named key, e.g. Tab); `RUN_TIMEOUT` env var for long runs.
+
+### Tested (scripted runs)
+- Typing W/A/S/D/Q/E/I as physical keys into the terminal: Ari doesn't move, no pockets open, the phone stays up, and every letter lands in the command line (`m6_keys`).
+- Tab-completed `connect` and `use`; three wrong logins, close, reopen: still locked out (`m6_tab_lock`).
+- Colored output (`m6_terminal`); amber brackets after camera replay plus unlock (`m6_owned`); green LED (`m6_led`).
+- Unlock without the replay sets `seen_at_exchange`; Pavel's new line plays (`m6_pavel_seen`). Streetlight `light off` run.
+
+### Not tested
+- **The PC route to router_notes.txt:** my test steps were wrong twice (landed in Messages), so it isn't confirmed. Next step: from the desktop home, press move_down twice (Files), interact (work/), move_down twice, interact.
+- **The camera replay running out after 60 s:** the long run finished, but nobody has looked at its screenshot yet (`captures/m6_replay_end.png`).
+- The line-by-line print speed (tests use instant output).
+- The full regressions (`tools/test/full_slice.json`, `buzz_me_in.json`) were NOT rerun after these changes. Run them first.
+
+---
+
 ## Development log: Milestone 5 (2026-12-18), "Hacking depth"
 
 ### Completed

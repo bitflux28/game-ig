@@ -45,6 +45,19 @@ const FILES := {
 	"music": ["three_albums.m3u"],
 	"old": ["roof_2016.jpg", "telephone_hill_night.mp4", "voicemail_19.m4a", "untitled (3).txt"],
 }
+## What a file says when opened, and the clue it teaches (if any).
+const FILE_TEXT := {
+	"invoice_karro_oct.txt": ["Invoice 0031. Kärro Radio. Recovered contacts from a dropped phone: €40.", "Paid in cash and a set of screwdrivers."],
+	"invoice_karro_nov.txt": ["Invoice 0034. Kärro Radio. Phone screen, battery, \"make it stop restarting\": €55.", "Unpaid. Noora says next week. Noora always says next week."],
+	"router_notes.txt": [
+		"Notes from setting up other people's things, for when they call again.",
+		"Valo light nodes: maintenance mode on from the factory. Nobody turns it off.",
+		"Lumetra (intercoms, door boxes): admin / lm-setup-0000. Same on every model. Told three caretakers to change it.",
+		"None of them did.",
+	],
+	"three_albums.m3u": ["Three albums, on repeat since March. Ari doesn't open the playlist. Ari knows it."],
+}
+const FILE_CLUES := {"router_notes.txt": "lumetra_default"}
 
 var _stack: Array[String] = ["home"]
 var _arg := ""  # the thread or folder the current screen shows
@@ -185,7 +198,7 @@ func _show() -> void:
 		"folder":
 			_title.text = "Files / " + _arg
 			for file in FILES[_arg]:
-				_rows.append({"text": file, "detail": "", "act": null})
+				_rows.append({"text": file, "detail": "", "act": _open_file.bind(file) if FILE_TEXT.has(file) else null})
 	_cursor = posmod(_cursor, maxi(_rows.size(), 1))
 	for child in _list.get_children():
 		child.queue_free()
@@ -271,6 +284,12 @@ func _take_job(job: JobData) -> void:
 
 
 # ---------------------------------------------------------------- files
+
+func _open_file(file: String) -> void:
+	await TextBox.say(FILE_TEXT[file])
+	if FILE_CLUES.has(file):
+		GameState.learn_clue(FILE_CLUES[file])
+
 
 func _open_folder(folder: String) -> void:
 	if folder == "old":

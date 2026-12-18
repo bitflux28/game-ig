@@ -63,6 +63,7 @@ const decals = [
 for (const [name, file, x, y, em] of decals) {
   const p = { position: V(x, y), texture: res('Texture2D', `res://assets/decals/${file}.png`), centered: 'false' };
   if (em) { p.modulate = GLOW; p.material = 'SubResource("Mat_unshaded")'; }
+  if (name === 'CardReaderGlow') Object.assign(p, { script: res('Script', 'res://scripts/world/flag_sprite.gd'), flag: '"substation_unlocked"', texture_on: res('Texture2D', 'res://assets/decals/card_reader_glow_open.png') });
   if (name === 'MenuBoard') Object.assign(p, { script: res('Script', 'res://scripts/world/flag_sprite.gd'), flag: '"job:menu_board"', value: '"fixed"', values_also: 'PackedStringArray("paid")', texture_on: res('Texture2D', 'res://assets/decals/menu_board_fixed.png') });
   N(name, 'Sprite2D', 'Decals', p);
 }

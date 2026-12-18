@@ -43,12 +43,14 @@ for (const st of steps) {
   else if (k === 'p') { args.push(`--press=${r[0]}@${f}`); f += GAP; }
   else if (k === 'w') f += +r[0];
   else if (k === 'hold') { args.push(`--hold=${r[0]}@${f}-${f + +r[1]}`); f += +r[1] + 10; }
+  else if (k === 'tn') { args.push(`--typen=${r.join(' ')}@${f}`); f += 40; }
+  else if (k === 'k') { args.push(`--key=${r[0]}@${f}`); f += 20; }
   else if (k === 't') { args.push(`--type=${r.join(' ')}@${f}`); f += 70; }
   else if (k === 'patch') { f += 20; for (const a of patch(r[0] || 'data/puzzles/patch_x2.json')) { args.push(`--press=${a}@${f}`); f += 8; } f += 110; }  // the board shows "solved" for 1.4 s
   else if (k === 'puzzle') { f += 20; for (const a of puzzle([3, 0, 5, 1, 4, 2], [1, 4])) { args.push(`--press=${a}@${f}`); f += 8; } f += 110; }
 }
 args.push(`--at=${f + 20}`);
 const all = ['--path', GAME, scene, '--', `--capture=${CAP}${name}.png`, '--fast-text', ...extra, ...args];
-const res = cp.spawnSync(GODOT, all, { encoding: 'utf8', timeout: 240000 });
+const res = cp.spawnSync(GODOT, all, { encoding: 'utf8', timeout: +(process.env.RUN_TIMEOUT || 240000) });  // RUN_TIMEOUT (ms) for long runs
 const out = (res.stdout + res.stderr).split('\n').filter(l => l.trim() && !/^Godot Engine|^OpenGL|^Vulkan|^WASAPI|^\s*$/.test(l));
 console.log(out.join('\n'));

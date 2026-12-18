@@ -36,6 +36,14 @@ func run(_player: Player) -> void:
 				await TextBox.say(["You're the one with the phone. Ask it where the wires go."], "Pavel")
 		"fixed":
 			await TextBox.say(["Nine rings nine. Four rings four. Mrs Lepp rang me to say so. Twice."], "Pavel")
+			if GameState.get_flag("seen_at_exchange") and not GameState.get_flag("pavel_on_seen"):
+				# the exchange door opened on a live camera: somebody noticed
+				GameState.set_flag("pavel_on_seen")
+				await TextBox.say([
+					"A man from the city came by this morning. Asked if anyone here had keys to the exchange.",
+					"I said the exchange has been dead since the nineties. True. He wrote it down.",
+					"Next time you don't go in somewhere, Ari, don't go in on camera.",
+				], "Pavel")
 			var job_data := load("res://data/jobs/buzz_me_in.tres") as JobData
 			GameState.earn(job_data.pay_cents)
 			JobData.advance_to(JOB, "paid")

@@ -13,6 +13,7 @@ extends CanvasLayer
 ##   --press=<action>@<frame>  tap an input action once at that frame (e.g. interact@20)
 ##   --give=<item> --clue=<id> --flag=<name>[=<value>] --money=<cents> --time=HH:MM   set up state for a test
 ##   --type=<text>@<frame>     type text as key presses, then Enter (terminal)
+##   --key=<name>@<frame>      press one named key (Tab, Escape, Up...)
 ##   --fast-text               text types instantly (so presses can be close together)
 ## It is an autoload so a capture survives level changes (e.g. going through a door).
 
@@ -57,6 +58,7 @@ func _ready() -> void:
 			Clock.set_time(Clock.day, hm[0].to_int() * 60 + (hm[1].to_int() if hm.size() > 1 else 0))
 		elif arg == "--fast-text":
 			TextBox.chars_per_second = 3000.0
+			Terminal.line_delay = 0.0
 		elif arg.begins_with("--at="):
 			_capture_at = arg.trim_prefix("--at=").to_int()
 		elif arg.begins_with("--frames="):
@@ -68,6 +70,12 @@ func _ready() -> void:
 				_holds.append([spec[0], span[0].to_int(), span[1].to_int()])
 			else:
 				push_error("--hold: expected <action>@<from>-<to>, got '%s'" % arg)
+		elif arg.begins_with("--key="):
+			var at := arg.rfind("@")
+			_types.append(["\u0001" + arg.substr(6, at - 6), arg.substr(at + 1).to_int()])
+		elif arg.begins_with("--typen="):  # type without Enter
+			var at := arg.rfind("@")
+			_types.append(["\u0002" + arg.substr(8, at - 8), arg.substr(at + 1).to_int()])
 		elif arg.begins_with("--type="):
 			var at := arg.rfind("@")
 			_types.append([arg.substr(7, at - 7), arg.substr(at + 1).to_int()])
@@ -128,13 +136,30 @@ func _physics_process(_delta: float) -> void:
 
 ## Types text as real key presses, then Enter (for the phone terminal).
 func _type_text(text: String) -> void:
+	if text.begins_with("\u0001"):  # --key=<name>: one named key, e.g. Tab
+		var named := OS.find_keycode_from_string(text.substr(1))
+		for pressed in [true, false]:
+			var k := InputEventKey.new()
+			k.pressed = pressed
+			k.keycode = named
+			k.physical_keycode = named
+			Input.parse_input_event(k)
+		print("debug: key %s at frame %d" % [text.substr(1), _frame])
+		return
+	var enter_after := not text.begins_with("\u0002")
+	text = text.trim_prefix("\u0002")
+	# a real keyboard: keycode AND physical keycode (game actions are bound to
+	# physical keys, so W/E/Q/I here would trigger them if anything leaked)
 	for ch in text:
-		var key := InputEventKey.new()
-		key.pressed = true
-		key.unicode = ch.unicode_at(0)
-		key.keycode = OS.find_keycode_from_string(ch.to_upper()) if ch != " " else KEY_SPACE
-		Input.parse_input_event(key)
-	for pressed in [true, false]:
+		var code := OS.find_keycode_from_string(ch.to_upper()) if ch != " " else KEY_SPACE
+		for pressed in [true, false]:
+			var key := InputEventKey.new()
+			key.pressed = pressed
+			key.unicode = ch.unicode_at(0) if pressed else 0
+			key.keycode = code
+			key.physical_keycode = code
+			Input.parse_input_event(key)
+	for pressed in ([true, false] if enter_after else []):
 		var enter := InputEventKey.new()
 		enter.keycode = KEY_ENTER
 		enter.pressed = pressed

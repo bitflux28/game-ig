@@ -39,6 +39,8 @@ extends Node2D
 @export var file_clues := {}
 
 var probed := false
+var failed_logins := 0
+var locked_until := 0.0  # seconds since start (Time.get_ticks_msec)
 var seen_links := {}
 
 
@@ -64,6 +66,12 @@ func my_ip() -> String:
 ## A live status line for the phone view (e.g. "replaying · 41 s"), or "".
 func status() -> String:
 	return ""
+
+
+## True once Ari has a hold on it (logged in, looping, switched): the phone
+## view brackets it in amber instead of teal.
+func compromised() -> bool:
+	return needs_login and bool(GameState.get_flag("netauth:" + device_id))
 
 
 ## Device commands the terminal offers when connected (for help and hints).

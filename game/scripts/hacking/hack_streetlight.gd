@@ -14,6 +14,10 @@ func status() -> String:
 	return "off" if _light != null and _light.switched_off else "on"
 
 
+func compromised() -> bool:
+	return _light != null and _light.switched_off
+
+
 func shell_commands(_term: Terminal) -> PackedStringArray:
 	return PackedStringArray(["light on" if _light != null and _light.switched_off else "light off", "light flicker"])
 

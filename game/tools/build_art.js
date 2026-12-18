@@ -891,6 +891,8 @@ C.save('decals/cctv.png'); G.save('decals/cctv_glow.png'); G = null;
 // keycard reader beside the substation door (5x8)
 C = new Canvas(5, 8); G = new Canvas(5, 8); rect(0, 0, 5, 8, '#3a3f44'); rect(1, 1, 3, 4, '#2a2d33'); EMIT = 1; px(2, 6, '#ff9a3a'); EMIT = 0;
 C.save('decals/card_reader.png'); G.save('decals/card_reader_glow.png'); G = null;
+// the same reader once the door controller has opened it: the LED goes green
+G = new Canvas(5, 8); EMIT = 1; px(2, 6, '#5ad88a'); EMIT = 0; G.save('decals/card_reader_glow_open.png'); G = null;
 // Pavel Ignatyev: grey cap, moustache, blue-grey overalls, tool belt
 {
   C = new Canvas(24, 24);

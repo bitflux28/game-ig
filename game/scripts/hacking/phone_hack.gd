@@ -10,6 +10,7 @@ extends CanvasLayer
 const TINT := Color(0.03, 0.06, 0.09, 0.38)
 const DIM := Color("#5f7f86")
 const LIVE := Color("#9fe7df")
+const OWNED := Color("#e0b25a")  # devices Ari already has a hold on
 const OFF := Color("#6a6660")
 
 var _open := false
@@ -167,9 +168,12 @@ func _pick(step: int) -> void:
 
 func _run() -> void:
 	if _targets.is_empty():
+		_set_chrome(false)
 		_busy = true
 		await Terminal.open(self, null)
 		_busy = false
+		_set_chrome(true)
+		_refresh()
 		return
 	var h := _targets[_target]
 	var list := h.actions()
@@ -178,11 +182,19 @@ func _run() -> void:
 	var a: Dictionary = list[posmod(_action, list.size())]
 	if not a["enabled"]:
 		return
+	_set_chrome(false)
 	_busy = true
 	await h.run(a["id"], _player)
 	_busy = false
+	_set_chrome(true)
 	if _open:
 		_refresh()
+
+
+## Hide the phone view's own panel and hint while a window (terminal) is up.
+func _set_chrome(on: bool) -> void:
+	_hint.visible = on and _open
+	_panel.visible = on and _open
 
 
 func _refresh() -> void:
@@ -191,7 +203,7 @@ func _refresh() -> void:
 		_panel.visible = false
 		_hint.text = "Nothing in reach.   E: terminal anyway   Q: phone down"
 		return
-	_hint.text = "Left/Right: device   Up/Down: action   E: do it   Q: phone down"
+	_hint.text = "Left/Right: device   E: terminal   Q: phone down"
 	var h := _targets[_target]
 	var list := h.actions()
 	_action = posmod(_action, maxi(list.size(), 1))
@@ -245,6 +257,8 @@ func _draw_overlay() -> void:
 		var r := _screen_box(h).grow(2)
 		var selected := i == _target
 		var c := LIVE if selected else DIM
+		if h.compromised():
+			c = OWNED if selected else Color(OWNED, 0.6)
 		var arm := 4 if selected else 3
 		for corner in [r.position, Vector2(r.end.x - 1, r.position.y), Vector2(r.position.x, r.end.y - 1), r.end - Vector2.ONE]:
 			var sx := 1 if corner.x == r.position.x else -1

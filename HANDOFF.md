@@ -17,6 +17,9 @@ The user asked for hacking like Watch Dogs 2 and then for "real hacking, not min
 - Patchboard is used only for physical rewiring.
 - The second job, "Buzz Me In", is done end to end.
 
+## Hacking polish (after M5): see "hacking polish" log in game/README.md
+Partly verified. FIRST, rerun both regressions (tools/test/full_slice.json, buzz_me_in.json) and check the two untested items listed there (PC router_notes route, captures/m6_replay_end.png).
+
 ## Next
 **The whole city:** a city map, then district by district (districts are in design/02). New districts mostly mean new Hackable devices (data in the scene), jobs (data/jobs) and people (Conversation scripts).
 Also open:

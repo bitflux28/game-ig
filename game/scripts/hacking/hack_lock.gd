@@ -14,6 +14,10 @@ func status() -> String:
 	return "unlocked" if GameState.get_flag(unlock_flag) else "locked"
 
 
+func compromised() -> bool:
+	return super() or bool(GameState.get_flag(unlock_flag))
+
+
 func shell_commands(term: Terminal) -> PackedStringArray:
 	return PackedStringArray(["doorlog", "unlock"]) if term.is_logged_in(self) else PackedStringArray()
 

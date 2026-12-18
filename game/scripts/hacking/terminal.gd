@@ -24,20 +24,27 @@ extends CanvasLayer
 
 signal closed
 
-const MAX_LINES := 15
+## Seconds between output lines (0 = instant; --fast-text sets it).
+static var line_delay := 0.018
+
+const OUT := "#c9d6cf"
+const PROMPT := "#6fd8cc"
+const TYPED := "#f1ece0"
+const NOTED := "#e0b25a"
+const DIM := "#7d8a86"
 const LOCKOUT_SECONDS := 60.0
 
 var target: Hackable  # the device Ari pointed the phone at (may be null)
 var connected: Hackable = null
-var _lines: PackedStringArray = []
+var _pending: Array[String] = []  # bbcode lines waiting to print
+var _since := 0.0
+var _first_line := true
 var _history: PackedStringArray = []
 var _history_at := 0
 var _suggest_at := -1
 var _busy := false
-var _fails := {}  # device id -> failed logins
-var _locked_until := {}  # device id -> seconds
 
-var _out: Label
+var _out: RichTextLabel
 var _prompt: Label
 var _line: LineEdit
 var _bar: Label
@@ -82,13 +89,17 @@ func _build() -> void:
 	_bar.position = Vector2(30, 17)
 	_bar.size = Vector2(420, 12)
 	add_child(_bar)
-	_out = Label.new()
-	_out.position = Vector2(30, 31)
-	_out.size = Vector2(420, 190)
-	_out.add_theme_color_override("font_color", Color("#c9d6cf"))
+	_out = RichTextLabel.new()
+	# exactly 15 lines of 12 px, so the top line is never cut in half
+	_out.position = Vector2(30, 33)
+	_out.size = Vector2(420, 180)
+	_out.bbcode_enabled = true
+	_out.scroll_active = false
+	_out.scroll_following = true
 	_out.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_out.clip_contents = true
+	_out.add_theme_color_override("default_color", Color(OUT))
 	add_child(_out)
+	GameState.clue_learned.connect(_on_clue_learned)
 	_prompt = Label.new()
 	_prompt.position = Vector2(30, 224)
 	_prompt.add_theme_color_override("font_color", Color("#6fd8cc"))
@@ -113,7 +124,7 @@ func _build() -> void:
 	_hints.theme_type_variation = "DimLabel"
 	_hints.position = Vector2(30, 239)
 	add_child(_hints)
-	println("ari's phone. type help.")
+	println("ari's phone. type help.", DIM)
 	if target != null:
 		println("aimed at: %s (%s). network: %s" % [target.label, target.subtitle, target.ssid if target.ssid != "" else "none seen"])
 	_update_prompt()
@@ -122,20 +133,39 @@ func _build() -> void:
 
 # ---------------------------------------------------------------- output
 
-func println(text: String) -> void:
+## Print text (one or more lines). Lines appear one after another, like a
+## real terminal receiving output, not all at once.
+func println(text: String, color := "") -> void:
 	for line in text.split("\n"):
-		_lines.append(line)
-	while _lines.size() > 60:
-		_lines.remove_at(0)
-	if _out != null:
-		_out.text = "\n".join(_lines)
-		# long lines wrap; show the newest MAX_LINES screen lines (after layout)
-		_scroll_to_end.call_deferred()
+		var safe := line.replace("[", "[lb]")
+		_pending.append("[color=%s]%s[/color]" % [color, safe] if color != "" else safe)
 
 
-func _scroll_to_end() -> void:
-	_out.max_lines_visible = MAX_LINES
-	_out.lines_skipped = maxi(0, _out.get_line_count() - MAX_LINES)
+func _echo(command: String) -> void:
+	_pending.append("[color=%s]%s[/color] [color=%s]%s[/color]" % [PROMPT, _prompt.text.replace("[", "[lb]"), TYPED, command.replace("[", "[lb]")])
+
+
+func _process(delta: float) -> void:
+	_since += delta
+	while not _pending.is_empty() and (line_delay <= 0.0 or _since >= line_delay):
+		_since = 0.0
+		_out.append_text(("" if _first_line else "\n") + _pending.pop_front())
+		_first_line = false
+		if line_delay > 0.0:
+			break
+	# keep the scrollback bounded
+	while _out.get_paragraph_count() > 120:
+		_out.remove_paragraph(0)
+
+
+## Waits until everything printed so far is on screen.
+func drained() -> void:
+	while not _pending.is_empty() and is_inside_tree():
+		await get_tree().process_frame
+
+
+func _on_clue_learned(clue: ClueData) -> void:
+	println("noted: " + clue.title, NOTED)
 
 
 func _update_prompt() -> void:
@@ -197,14 +227,41 @@ func _recall(step: int) -> void:
 func _complete() -> void:
 	var text := _line.text
 	var matches: Array = []
-	for s in suggestions() + _all_commands():
+	for s in suggestions() + _all_commands() + _arguments():
 		if s.begins_with(text) and not matches.has(s):
 			matches.append(s)
 	if matches.size() == 1:
-		_line.text = matches[0]
+		_line.text = matches[0] + ("" if matches[0].contains(" ") else " ")
 	elif matches.size() > 1:
+		# like a real shell: fill in what all matches share, list them
+		var common: String = matches[0]
+		for m in matches:
+			while not m.begins_with(common):
+				common = common.left(-1)
+		_line.text = common
 		println("  ".join(matches))
 	_line.caret_column = _line.text.length()
+
+
+## Whole commands with their arguments, for Tab: networks in range, hosts,
+## files, pages Ari has seen linked.
+func _arguments() -> PackedStringArray:
+	var out := PackedStringArray()
+	var player := get_tree().get_first_node_in_group("player") as Node2D
+	for node in get_tree().get_nodes_in_group("hackable"):
+		var h := node as Hackable
+		if h != null and h.ssid != "" and player != null and h.global_position.distance_to(player.global_position) <= h.reach * 1.4:
+			if not out.has("connect " + h.ssid):
+				out.append("connect " + h.ssid)
+	if connected != null:
+		for h in _hosts():
+			out.append("use " + h.ip)
+		if is_logged_in(connected):
+			for f in connected.files:
+				out.append("cat " + str(f))
+		for page in connected.seen_links:
+			out.append("http " + str(page))
+	return out
 
 
 func _on_submit(text: String) -> void:
@@ -217,9 +274,10 @@ func _on_submit(text: String) -> void:
 		return
 	_history.append(text)
 	_history_at = _history.size()
-	println("%s %s" % [_prompt.text, text])
+	_echo(text)
 	_busy = true
 	await run_command(text)
+	await drained()
 	_busy = false
 	if is_inside_tree():
 		_update_prompt()
@@ -232,6 +290,8 @@ func _focus_line() -> void:
 
 
 func _close() -> void:
+	if GameState.clue_learned.is_connected(_on_clue_learned):
+		GameState.clue_learned.disconnect(_on_clue_learned)
 	UiStack.pop(self)
 	closed.emit()
 
@@ -288,8 +348,9 @@ func run_command(text: String) -> void:
 			if connected != null and not connected.shell_commands(self).is_empty():
 				println("this device: " + ", ".join(connected.shell_commands(self)))
 		"clear":
-			_lines.clear()
-			_out.text = ""
+			_pending.clear()
+			_out.clear()
+			_first_line = true
 		"exit", "quit":
 			_close()
 		"scan":
@@ -441,9 +502,10 @@ func _login(argv: Array) -> void:
 	if is_logged_in(h):
 		println("login: already logged in.")
 		return
+	# the lockout belongs to the device, so closing the phone doesn't reset it
 	var now := Time.get_ticks_msec() / 1000.0
-	if _locked_until.get(h.device_id, 0.0) > now:
-		println("login: locked out. try again in %d s." % ceili(_locked_until[h.device_id] - now))
+	if h.locked_until > now:
+		println("login: locked out. try again in %d s." % ceili(h.locked_until - now))
 		return
 	if argv.size() < 3:
 		println("usage: login <user> <password>")
@@ -453,12 +515,12 @@ func _login(argv: Array) -> void:
 	if argv[1] == h.auth_user and argv[2] == h.auth_pass:
 		GameState.set_flag("netauth:" + h.device_id)
 		println("ok. logged in as %s." % h.auth_user)
-		_fails[h.device_id] = 0
+		h.failed_logins = 0
 		return
-	_fails[h.device_id] = int(_fails.get(h.device_id, 0)) + 1
-	if _fails[h.device_id] >= 3:
-		_locked_until[h.device_id] = now + LOCKOUT_SECONDS
-		_fails[h.device_id] = 0
+	h.failed_logins += 1
+	if h.failed_logins >= 3:
+		h.locked_until = now + LOCKOUT_SECONDS
+		h.failed_logins = 0
 		println("login failed. too many attempts: locked for %d s." % int(LOCKOUT_SECONDS))
 	else:
 		println("login failed.")
