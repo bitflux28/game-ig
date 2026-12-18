@@ -256,11 +256,13 @@ Frames are rendered frames; presses count physics ticks (60/s). At 300 fps, 600 
 - Colored output (`m6_terminal`); amber brackets after camera replay plus unlock (`m6_owned`); green LED (`m6_led`).
 - Unlock without the replay sets `seen_at_exchange`; Pavel's new line plays (`m6_pavel_seen`). Streetlight `light off` run.
 
+### Verified afterwards (2026-12-18, second session, Godot 4.7.2, Windows)
+- Both regressions rerun from a fresh clone: `full_slice.json` ends €63.40, `job:menu_board=paid`; `buzz_me_in.json` ends €48.40, `job:buzz_me_in=paid` (`regress_slice`, `regress_buzz`).
+- **The PC route works.** The game was fine; the test steps were wrong. Ari starts the flat asleep, so the first press only wakes Ari and every later press landed one screen early (in Messages). With a wake-up press first it learns `lumetra_default`. Saved as `tools/test/pc_route.json` (`m6_router_route`).
+- **The camera replay runs out.** `stream` right after `replay` says "replaying a clip · 59 s"; about 63 s later it says "status: live". Saved as `tools/test/replay_end.json` (needs `--give=phone` and `RUN_TIMEOUT=400000`), capture `m6_replay_end`.
+
 ### Not tested
-- **The PC route to router_notes.txt:** my test steps were wrong twice (landed in Messages), so it isn't confirmed. Next step: from the desktop home, press move_down twice (Files), interact (work/), move_down twice, interact.
-- **The camera replay running out after 60 s:** the long run finished, but nobody has looked at its screenshot yet (`captures/m6_replay_end.png`).
 - The line-by-line print speed (tests use instant output).
-- The full regressions (`tools/test/full_slice.json`, `buzz_me_in.json`) were NOT rerun after these changes. Run them first.
 
 ---
 

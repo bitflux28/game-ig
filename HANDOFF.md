@@ -18,11 +18,11 @@ The user asked for hacking like Watch Dogs 2 and then for "real hacking, not min
 - The second job, "Buzz Me In", is done end to end.
 
 ## Hacking polish (after M5): see "hacking polish" log in game/README.md
-Partly verified. FIRST, rerun both regressions (tools/test/full_slice.json, buzz_me_in.json) and check the two untested items listed there (PC router_notes route, captures/m6_replay_end.png).
+Verified (second session, 2026-12-18): both regressions pass, the PC route works (the old test forgot that Ari starts asleep; fixed steps in tools/test/pc_route.json), and the camera replay goes back to "status: live" (tools/test/replay_end.json, captures/m6_replay_end.png).
 
 ## What to do next, in order
 
-### 1. Verify the hacking polish (small, do first)
+### 1. Verify the hacking polish: DONE (2026-12-18, all four checks pass; see the README log)
 Run from `game/`, with the `GODOT` env var set to the Godot console exe:
 - `node tools/test/run.js res://scenes/interiors/ari_apartment.tscn regress_slice "$(cat tools/test/full_slice.json)" --dry`. Expect it to end with €63.40 and `job:menu_board=paid`.
 - `node tools/test/run.js res://scenes/world/kaaru_street.tscn regress_buzz "$(cat tools/test/buzz_me_in.json)" --give=phone --dry`. Expect €48.40 and `job:buzz_me_in=paid`.
