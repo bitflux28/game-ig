@@ -27,6 +27,15 @@ func run(_player: Player) -> void:
 		else:
 			await TextBox.say(["Yes. I probably should. I probably won't, though."], "Georgie")
 		return
+	if GameState.get_flag("ch2:reed_key") and not GameState.has_item("torch") and not GameState.get_flag("ch2:log_found"):
+		var pick: int = await TextBox.choose(["Buy the torch (€35).", "Not now."], "A proper torch? I've got one. Army surplus, very bright, very heavy. Thirty-five.", "Georgie", 1)
+		if pick == 0:
+			if GameState.spend(3500):
+				GameState.add_item("torch")
+				await TextBox.say(["Batteries are in. Don't shine it in anyone's eyes. Don't ask me why I'm saying that."], "Georgie")
+			else:
+				await TextBox.say(["Thirty-five, sorry, sorry. I can't go lower, it's army surplus, the army doesn't do discounts."], "Georgie")
+		return
 	if JobData.state_of("closed_forever") == "paid":
 		var took: bool = await _cards()
 		if took:

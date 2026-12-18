@@ -55,8 +55,21 @@ module.exports = function extras(A, scene) {
       flock('Pigeons', 548, 114, 7);
       steam('Steam', 278, 196);
       npc('Lena', 'lena_sheet', 300, 112, 'npc/lena', 10, 21);
+      npc('Vera', 'vera_sheet', 404, 104, 'npc/vera', 9, 22);
+      // the estate agent's window, KAARU HOMES
+      node('EstateWindow', 'Sprite2D', '.', { position: V(170, 70), texture: TEX('decals/estate_window'), centered: 'false' });
+      node('EstateAgent', 'Area2D', '.', { position: V(183, 100), script: SCR('world/estate_agent'), prompt_offset: V(0, -38) });
+      node('Shape', 'CollisionShape2D', 'EstateAgent', { shape: rect(28, 10) });
+      for (const n of ['YSort/Vera', 'VeraTalk']) flagVis(n, ['chapter1_done'], []);
       break;
     case 'telefonimagi':
+      // Lisa's bench, once Ari has paid for it
+      node('LisaBench', 'Sprite2D', 'YSort', { position: V(604, 112), texture: TEX('props/bench'), centered: 'false', offset: V(-12, -12) });
+      flagVis('YSort/LisaBench', ['own:bench'], []);
+      node('Plaque', 'Sprite2D', 'YSort/LisaBench', { position: V(-3, -6), texture: TEX('decals/plaque'), centered: 'false' });
+      node('LisaBenchLook', 'Area2D', '.', { position: V(604, 118), script: SCR('world/inspectable'), lines: lines(['A new bench by the payphone. On the brass plaque: LISA HART, 1997-2016. SHE ALWAYS WENT BACK FOR PEOPLE.', 'Someone has already left a can of the cheap cider she liked on the end of it.']), repeat_lines: lines(['Lisa\'s bench. Ari sits for a minute.']), prompt_offset: V(0, -30) });
+      node('Shape', 'CollisionShape2D', 'LisaBenchLook', { shape: rect(24, 8) });
+      flagVis('LisaBenchLook', ['own:bench'], []);
       card(3, 566, 114, 'A phone card left on the shelf of the payphone, with 5 units still on it. The picture is the exchange, new, in 1964.');
       tag(2, 212, 100, 206, 74, ['An L on the service hut, nearly gone.', 'Lisa painted it the first summer they had keys to the exchange. Mr Reed pretended not to see.']);
       emit('TowerHum', 'tower_hum', 96, 40, -4, 420);
@@ -72,6 +85,11 @@ module.exports = function extras(A, scene) {
       tag(4, 262, 96, 256, 40, ['An L on the silo, too high to reach without climbing.', 'Ari held the ladder. Lisa made Ari promise not to look down, and then looked down herself and laughed.']);
       emit('Factory', 'machine_thump', 680, 70, -8, 260);
       flock('Pigeons', 430, 116, 4);
+      // garage 7: Ari's workshop once bought (a warm light inside when it's Ari's)
+      node('Workshop', 'Area2D', '.', { position: V(70, 100), script: SCR('world/workshop'), prompt_offset: V(0, -34) });
+      node('Shape', 'CollisionShape2D', 'Workshop', { shape: rect(26, 10) });
+      node('WorkshopLight', 'PointLight2D', '.', { position: V(70, 84), color: 'Color(1, 0.8, 0.5, 1)', energy: 0.9, texture: TEX('lights/light_64') });
+      flagVis('WorkshopLight', ['own:workshop'], []);
       steam('SteamA', 208, 172);
       steam('SteamB', 318, 196);
       // Rocky, hiding under the wagon while Mrs Moss is looking for him
@@ -88,6 +106,8 @@ module.exports = function extras(A, scene) {
       emit('HalyardsB', 'halyards', 760, 250, -8, 300);
       emit('AlarmPanelHum', 'screen_hum', 705, 76, -14, 120);
       flock('Gulls', 610, 226, 4, true);
+      npc('Daniel', 'daniel_sheet', 760, 112, 'npc/daniel', 8, 20);
+      for (const n of ['YSort/Daniel', 'DanielTalk']) flagVis(n, ['chapter1_done'], []);
       flock('Gulls2', 240, 230, 3, true);
       break;
     case 'ari_apartment':

@@ -9,10 +9,14 @@ signal closed
 
 var _ready_for_input := false
 var _root: Control
+var _heading := "End of Chapter One"
+var _title_text := "REDIAL"
 
 
-static func show_card(host: Node) -> void:
+static func show_card(host: Node, heading := "End of Chapter One", title := "REDIAL") -> void:
 	var card := ChapterEnd.new()
+	card._heading = heading
+	card._title_text = title
 	host.get_tree().root.add_child(card)
 	card._build()
 	await card.closed
@@ -31,7 +35,7 @@ func _build() -> void:
 	black.color = Color("#050608")
 	black.size = Vector2(480, 270)
 	_root.add_child(black)
-	var lines := [["End of Chapter One", ""], ["REDIAL", ""], ["", ""],
+	var lines := [[_heading, ""], [_title_text, ""], ["", ""],
 		["The city is still there if you want to keep walking around it.", "DimLabel"],
 		["Your game has been saved.", "DimLabel"]]
 	var y := 80.0

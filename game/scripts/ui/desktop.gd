@@ -326,12 +326,19 @@ func _open_folder(folder: String) -> void:
 # ---------------------------------------------------------------- the story
 
 func _lisa_text() -> String:
-	var text := "Lisa: Hello Ari. It is about the roof photograph. The one with the antenna in the way.\nLisa: Please keep it safe. The report number is VP-0471. I am sorry it took so long.\n"
+	var text := "Lisa (Mon 09:12): Hello Ari. It is about the roof photograph. The one with the antenna in the way.\nLisa (Mon 09:13): Please keep it safe. The report number is VP-0471. I am sorry it took so long.\n"
 	var reply := int(GameState.get_flag("lisa_reply", 2))
 	if reply == 0:
 		text += "Ari: Who is this?\n(not delivered)"
 	elif reply == 1:
 		text += "Ari: Lisa?\n(not delivered)"
+	if GameState.get_flag("ch2:pliers"):
+		text += "\nlisa (Wed 23:14): pliers. stop looking. please. it's better where it is"
+		var r := int(GameState.get_flag("ch2:pliers_reply", 2))
+		if r < 2:
+			text += "\nAri: %s\n(not delivered)" % ["Who is this?", "Lisa?"][r]
+	if GameState.get_flag("chapter2_done"):
+		text += "\nLisa (Sun 19:02): Dear Kemp. The network is running well. Thank you for coming up the hill. Bring the soldering wire next time, we are short of it. A.R."
 	return text
 
 

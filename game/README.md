@@ -246,6 +246,31 @@ Frames are rendered frames; presses count physics ticks (60/s). At 300 fps, 600 
 
 ---
 
+## Development log: Milestone 12 (2026-12-18), Chapter Two, longer chapters, property, a redrawn cast
+
+### Chapter Two: "Where the Antenna Points" (design/01, "Chapter Two in the game")
+- After the voicemail, a second message from Lisa's number: lowercase, no full stops, and the name only Lisa used, "Pliers". Sent 23:14, when Mr Reed is asleep. (scripts/core/story.gd, triggered from Quests once Ari is walking about again.)
+- Two mysteries meet in the exchange: who wrote as Lisa (Martha, to make Ari stop), and who goes in at night (Daniel, looking for the door log, selling the cable as "R.").
+- New people: **Vera** (Market Square, by the stalls) and **Daniel** (the Quay, outside Harbour Tower), drawn new. Lena, Martha and Mr Reed have Chapter Two scenes; Mr Reed gives Ari his key in a clear hour.
+- New clue: the Quay barrier's archive_nights.log (daniel_nights), matching Ron's weighbridge dates.
+- **The exchange, inside** (scenes/interiors/exchange_hall.tscn): the sofa, the battery room, the stairs, their rack, and row 3 of the frame, where the tin is. Ari's torch lights the room. Daniel comes in.
+- **Five endings**: give the log to Vera, take it to Mr Reed, give it to Lisa's mother, burn it, or sell it to Daniel for €500. Each is told over a black screen, then the voicemail, then one last message from Mr Reed, then the end card.
+- The message thread on the computer now shows times (Reed writes at 09:12; the "pliers" message is 23:14).
+
+### Longer chapters
+- Chapter One is 15 steps: Paul's intercom, paying the rent (€120), Mum's lift, Dora's screen and Gary are now on the way to the payphone. The payphone waits until Ari has talked to Mr Reed.
+- Chapter Two is 14 steps: Gary's torch log, Ron's weighbridge, the garage barrier, Daniel, Sophie (after her points job), Martha, Mr Reed, the photo, buying a torch from Georgie (€35), the exchange, the choice.
+- The story tab shows the first step not done, in both chapters. The header reads "Chapter One/Two" with "[J] Journal" on the right.
+
+### Money and property (scripts/core/estate.gd, autoload "Estate")
+- **Kaaru Homes**, the estate agent's window on Market Square, sells: a bench for Lisa by the payphone (€150, it appears with a plaque), lock-up garage 7 in Kolde (€250, a workshop: three repairs a day, pick the fault, get paid), a share in Carr Radio (€500, €20 a day, Edwin's "partner"), a ground-floor flat for Mum (€900), a flat above the record shop (€1,500, €45 a day), a harbour flat on the Quay (€4,000, €90 a day), and after Chapter Two the old exchange itself (€12,000).
+- Each new day pays rent and takings (kept in a flag, so loading a save never pays twice). The journal shows property owned and income a day.
+- The text box's choices now scroll, so lists can be longer than four.
+
+### The cast, redrawn (tools/build_art.js, "the cast, redrawn from parts")
+- Every supporting character is rebuilt from a parts kit: height (short, normal, tall), build, hair (bob, bun, curly, long, ponytail, flat cap, hood, bald, grey tufts), glasses, beards, moustaches, wrinkles, coats long and short, aprons, skirts, patterned jumpers, lanyards, bags, and a prop each (Mr Reed's stick, Lena's guitar, Georgie's phone).
+- Every character sheet also gets a finishing pass: light from above and the left, shadow on the right and underneath, a sparse cloth texture, and a selective outline in a dark version of the neighbouring colour.
+
 ## Development log: Milestone 11 (2026-12-18), motion and better interface sounds
 
 ### What changed

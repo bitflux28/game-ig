@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://assets/items/log_tin.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_item")
+id = "log_tin"
+display_name = "The door log"
+description = "A biscuit tin from the frame room: the printed door log for 14 December, and a backup tape. Mr Reed's handwriting along the bottom."
+icon = ExtResource("2_icon")
+price_cents = 0
+key_item = true

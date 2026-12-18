@@ -51,20 +51,22 @@
 [ext_resource type="Texture2D" path="res://assets/props/tram_line4.png" id="49_tram_line4"]
 [ext_resource type="Script" path="res://scripts/world/passing_tram.gd" id="50_passing_tram"]
 [ext_resource type="Texture2D" path="res://assets/props/tram_line4_glow.png" id="51_tram_line4_glow"]
-[ext_resource type="Script" path="res://scripts/world/inspectable.gd" id="52_inspectable"]
-[ext_resource type="Script" path="res://scripts/world/payphone.gd" id="53_payphone"]
-[ext_resource type="Script" path="res://scripts/world/door.gd" id="54_door"]
-[ext_resource type="Script" path="res://scripts/world/tram_stop.gd" id="55_tram_stop"]
-[ext_resource type="Script" path="res://scripts/world/spawn_point.gd" id="56_spawn_point"]
-[ext_resource type="Script" path="res://scripts/world/arrival_note.gd" id="57_arrival_note"]
-[ext_resource type="Script" path="res://scripts/hacking/hack_streetlight.gd" id="58_hack_streetlight"]
-[ext_resource type="Script" path="res://scripts/hacking/hack_aviation.gd" id="59_hack_aviation"]
-[ext_resource type="Script" path="res://scripts/hacking/hackable.gd" id="60_hackable"]
-[ext_resource type="Script" path="res://scripts/world/collectible.gd" id="61_collectible"]
-[ext_resource type="Texture2D" path="res://assets/decals/phone_card_ground.png" id="62_phone_card_ground"]
-[ext_resource type="Texture2D" path="res://assets/decals/lisa_tag.png" id="63_lisa_tag"]
-[ext_resource type="Script" path="res://scripts/world/sound_emitter.gd" id="64_sound_emitter"]
-[ext_resource type="Script" path="res://scripts/world/rain.gd" id="65_rain"]
+[ext_resource type="Script" path="res://scripts/world/exchange_gate.gd" id="52_exchange_gate"]
+[ext_resource type="Script" path="res://scripts/world/spawn_point.gd" id="53_spawn_point"]
+[ext_resource type="Script" path="res://scripts/world/inspectable.gd" id="54_inspectable"]
+[ext_resource type="Script" path="res://scripts/world/payphone.gd" id="55_payphone"]
+[ext_resource type="Script" path="res://scripts/world/door.gd" id="56_door"]
+[ext_resource type="Script" path="res://scripts/world/tram_stop.gd" id="57_tram_stop"]
+[ext_resource type="Script" path="res://scripts/world/arrival_note.gd" id="58_arrival_note"]
+[ext_resource type="Script" path="res://scripts/hacking/hack_streetlight.gd" id="59_hack_streetlight"]
+[ext_resource type="Script" path="res://scripts/hacking/hack_aviation.gd" id="60_hack_aviation"]
+[ext_resource type="Script" path="res://scripts/hacking/hackable.gd" id="61_hackable"]
+[ext_resource type="Texture2D" path="res://assets/decals/plaque.png" id="62_plaque"]
+[ext_resource type="Script" path="res://scripts/world/collectible.gd" id="63_collectible"]
+[ext_resource type="Texture2D" path="res://assets/decals/phone_card_ground.png" id="64_phone_card_ground"]
+[ext_resource type="Texture2D" path="res://assets/decals/lisa_tag.png" id="65_lisa_tag"]
+[ext_resource type="Script" path="res://scripts/world/sound_emitter.gd" id="66_sound_emitter"]
+[ext_resource type="Script" path="res://scripts/world/rain.gd" id="67_rain"]
 [ext_resource type="TileSet" path="res://assets/tiles/ground_tiles.tres" id="ground_tileset"]
 
 [sub_resource type="CanvasItemMaterial" id="Mat_unshaded"]
@@ -126,6 +128,9 @@ size = Vector2(16, 270)
 
 [sub_resource type="RectangleShape2D" id="Rect_960x46"]
 size = Vector2(960, 46)
+
+[sub_resource type="RectangleShape2D" id="Rect_24x8"]
+size = Vector2(24, 8)
 
 [sub_resource type="RectangleShape2D" id="Rect_12x8"]
 size = Vector2(12, 8)
@@ -688,17 +693,20 @@ material = SubResource("Mat_unshaded")
 
 [node name="ExchangeGate" type="Area2D" parent="Doors"]
 position = Vector2(424, 118)
-script = ExtResource("52_inspectable")
+script = ExtResource("52_exchange_gate")
 prompt_offset = Vector2(0, -42)
-lines = PackedStringArray("The gate in the fence is padlocked. A sign says SITE CLOSED. KALDMAA SECURITY PATROLS THIS SITE.", "Through the gap Ari can see the front steps of the exchange, covered in dead leaves.")
-repeat_lines = PackedStringArray("The locked gate.")
 
 [node name="Shape" type="CollisionShape2D" parent="Doors/ExchangeGate"]
 shape = SubResource("Rect_18x8")
 
+[node name="FromExchange" type="Marker2D" parent="."]
+position = Vector2(424, 126)
+script = ExtResource("53_spawn_point")
+id = "from_exchange"
+
 [node name="HoardingLook" type="Area2D" parent="Doors"]
 position = Vector2(340, 118)
-script = ExtResource("52_inspectable")
+script = ExtResource("54_inspectable")
 prompt_offset = Vector2(0, -42)
 lines = PackedStringArray("The developer's fence, with pictures of glass towers printed on it. EXCHANGE LOFTS, 2028.", "There are flowers tied to the fence. Most of them are dead.")
 repeat_lines = PackedStringArray("The fence, and the flowers.")
@@ -708,7 +716,7 @@ shape = SubResource("Rect_40x8")
 
 [node name="PayphoneLook" type="Area2D" parent="Doors"]
 position = Vector2(580, 110)
-script = ExtResource("53_payphone")
+script = ExtResource("55_payphone")
 prompt_offset = Vector2(0, -44)
 
 [node name="Shape" type="CollisionShape2D" parent="Doors/PayphoneLook"]
@@ -716,7 +724,7 @@ shape = SubResource("Rect_14x8")
 
 [node name="VaultLook" type="Area2D" parent="Doors"]
 position = Vector2(598, 82)
-script = ExtResource("52_inspectable")
+script = ExtResource("54_inspectable")
 prompt_offset = Vector2(0, -28)
 lines = PackedStringArray("A hatch into the cable tunnels under the hill. It has a new chain and padlock on it.")
 repeat_lines = PackedStringArray("The locked hatch.")
@@ -726,7 +734,7 @@ shape = SubResource("Rect_20x8")
 
 [node name="TowerLook" type="Area2D" parent="Doors"]
 position = Vector2(96, 98)
-script = ExtResource("52_inspectable")
+script = ExtResource("54_inspectable")
 prompt_offset = Vector2(0, -40)
 lines = PackedStringArray("The radio tower. When Ari was small they could see its red lights from their bedroom window in Pihlaka.")
 repeat_lines = PackedStringArray("The radio tower.")
@@ -736,7 +744,7 @@ shape = SubResource("Rect_20x8")
 
 [node name="HutDoor" type="Area2D" parent="Doors"]
 position = Vector2(200, 100)
-script = ExtResource("54_door")
+script = ExtResource("56_door")
 prompt_offset = Vector2(0, -36)
 locked_lines = PackedStringArray("TELECOM SERVICE. Locked.")
 
@@ -745,7 +753,7 @@ shape = SubResource("Rect_16x10")
 
 [node name="AnnexDoor" type="Area2D" parent="Doors"]
 position = Vector2(712, 100)
-script = ExtResource("54_door")
+script = ExtResource("56_door")
 prompt_offset = Vector2(0, -36)
 locked_lines = PackedStringArray("Annex B. There's a badge reader on the door.")
 
@@ -754,7 +762,7 @@ shape = SubResource("Rect_16x10")
 
 [node name="TramStop" type="Area2D" parent="Doors"]
 position = Vector2(240, 127)
-script = ExtResource("55_tram_stop")
+script = ExtResource("57_tram_stop")
 prompt_offset = Vector2(0, -40)
 sign_lines = PackedStringArray("Line 4: Telephone Hill. To Market Square and Kaaru; to Pihlaka.")
 stops = PackedStringArray("Market Square|res://scenes/world/turuplats.tscn|from_tram|8", "Kaaru (Ropewalk)|res://scenes/world/kaaru_street.tscn|from_tram|14", "Pihlaka (end of the line)|res://scenes/world/pihlaka.tscn|from_tram|11")
@@ -764,7 +772,7 @@ shape = SubResource("Rect_14x8")
 
 [node name="BusStop" type="Area2D" parent="Doors"]
 position = Vector2(880, 127)
-script = ExtResource("55_tram_stop")
+script = ExtResource("57_tram_stop")
 prompt_offset = Vector2(0, -40)
 sign_lines = PackedStringArray("Bus 17, back road: Telephone Hill – allotments – Pihlaka.")
 stops = PackedStringArray("Pihlaka (Bus 17)|res://scenes/world/pihlaka.tscn|from_bus|20")
@@ -775,21 +783,21 @@ shape = SubResource("Rect_14x8")
 
 [node name="FromTram" type="Marker2D" parent="."]
 position = Vector2(240, 116)
-script = ExtResource("56_spawn_point")
+script = ExtResource("53_spawn_point")
 id = "from_tram"
 
 [node name="FromBus" type="Marker2D" parent="."]
 position = Vector2(880, 116)
-script = ExtResource("56_spawn_point")
+script = ExtResource("53_spawn_point")
 id = "from_bus"
 
 [node name="ArrivalNote" type="Node" parent="."]
-script = ExtResource("57_arrival_note")
+script = ExtResource("58_arrival_note")
 flag = "arrived:telefonimagi"
 lines = PackedStringArray("Telephone Hill. Ari hasn't been up here since the fire.")
 
 [node name="Hack" type="Node2D" parent="Lights/LampEast"]
-script = ExtResource("58_hack_streetlight")
+script = ExtResource("59_hack_streetlight")
 label = "Streetlight"
 subtitle = "Valo LN-2 light node"
 box = Rect2(-9, -22, 10, 6)
@@ -803,7 +811,7 @@ ports = PackedStringArray("8080/tcp  maintenance api (no auth: maintenance mode 
 
 [node name="TowerLights" type="Node2D" parent="Hacks"]
 position = Vector2(96, 40)
-script = ExtResource("59_hack_aviation")
+script = ExtResource("60_hack_aviation")
 label = "Relay tower lights"
 subtitle = "Avialux OB-3 obstruction lights"
 box = Rect2(-8, -10, 16, 20)
@@ -815,7 +823,7 @@ ports = PackedStringArray("23/tcp   telnet  maintenance shell (no password)", "(
 
 [node name="SiteCamera" type="Node2D" parent="Hacks"]
 position = Vector2(520, 68)
-script = ExtResource("60_hackable")
+script = ExtResource("61_hackable")
 label = "Site camera, Exchange Lofts"
 subtitle = "Ostro C4 camera, Kaldmaa site"
 box = Rect2(-6, -4, 12, 8)
@@ -830,7 +838,7 @@ page_clues = {"/timelapse/12-17": "battery_door"}
 
 [node name="AnnexCamera" type="Node2D" parent="Hacks"]
 position = Vector2(766, 66)
-script = ExtResource("60_hackable")
+script = ExtResource("61_hackable")
 label = "Camera, Annex B"
 subtitle = "Ostro C6 camera, private"
 box = Rect2(-6, -4, 12, 8)
@@ -842,7 +850,7 @@ ip = "10.31.0.6"
 
 [node name="PayphoneDevice" type="Node2D" parent="Hacks"]
 position = Vector2(580, 86)
-script = ExtResource("60_hackable")
+script = ExtResource("61_hackable")
 label = "Payphone"
 subtitle = "city payphone, copper line. Nothing to connect to."
 box = Rect2(-6, -14, 12, 16)
@@ -877,9 +885,40 @@ shape = SubResource("Rect_16x270")
 position = Vector2(480, 247)
 shape = SubResource("Rect_960x46")
 
+[node name="LisaBench" type="Sprite2D" parent="YSort"]
+position = Vector2(604, 112)
+texture = ExtResource("35_bench")
+centered = false
+offset = Vector2(-12, -12)
+
+[node name="FlagVisible" type="Node" parent="YSort/LisaBench"]
+script = ExtResource("45_flag_visible")
+require = PackedStringArray("own:bench")
+forbid = PackedStringArray()
+
+[node name="Plaque" type="Sprite2D" parent="YSort/LisaBench"]
+position = Vector2(-3, -6)
+texture = ExtResource("62_plaque")
+centered = false
+
+[node name="LisaBenchLook" type="Area2D" parent="."]
+position = Vector2(604, 118)
+script = ExtResource("54_inspectable")
+lines = PackedStringArray("A new bench by the payphone. On the brass plaque: LISA HART, 1997-2016. SHE ALWAYS WENT BACK FOR PEOPLE.", "Someone has already left a can of the cheap cider she liked on the end of it.")
+repeat_lines = PackedStringArray("Lisa's bench. Ari sits for a minute.")
+prompt_offset = Vector2(0, -30)
+
+[node name="Shape" type="CollisionShape2D" parent="LisaBenchLook"]
+shape = SubResource("Rect_24x8")
+
+[node name="FlagVisible" type="Node" parent="LisaBenchLook"]
+script = ExtResource("45_flag_visible")
+require = PackedStringArray("own:bench")
+forbid = PackedStringArray()
+
 [node name="PhoneCard3" type="Area2D" parent="."]
 position = Vector2(566, 114)
-script = ExtResource("61_collectible")
+script = ExtResource("63_collectible")
 kind = "card"
 index = 3
 lines = PackedStringArray("A phone card left on the shelf of the payphone, with 5 units still on it. The picture is the exchange, new, in 1964.", "Georgie at Old PCs collects these.")
@@ -889,19 +928,19 @@ prompt_offset = Vector2(0, -14)
 shape = SubResource("Rect_12x8")
 
 [node name="Visual" type="Sprite2D" parent="PhoneCard3"]
-texture = ExtResource("62_phone_card_ground")
+texture = ExtResource("64_phone_card_ground")
 position = Vector2(-4, -3)
 centered = false
 
 [node name="LisaTagPaint2" type="Sprite2D" parent="."]
 position = Vector2(206, 74)
-texture = ExtResource("63_lisa_tag")
+texture = ExtResource("65_lisa_tag")
 centered = false
 modulate = Color(0.85, 0.9, 1, 0.85)
 
 [node name="LisaTag2" type="Area2D" parent="."]
 position = Vector2(212, 100)
-script = ExtResource("61_collectible")
+script = ExtResource("63_collectible")
 kind = "tag"
 index = 2
 lines = PackedStringArray("An L on the service hut, nearly gone.", "Lisa painted it the first summer they had keys to the exchange. Mr Reed pretended not to see.")
@@ -912,7 +951,7 @@ shape = SubResource("Rect_14x8")
 
 [node name="TowerHum" type="AudioStreamPlayer2D" parent="."]
 position = Vector2(96, 40)
-script = ExtResource("64_sound_emitter")
+script = ExtResource("66_sound_emitter")
 sound = "tower_hum"
 volume_db = -4
 max_distance = 420
@@ -920,4 +959,4 @@ require_flag = ""
 
 [node name="Rain" type="Node2D" parent="."]
 z_index = 50
-script = ExtResource("65_rain")
+script = ExtResource("67_rain")

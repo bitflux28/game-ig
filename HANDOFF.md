@@ -63,3 +63,6 @@ The game is now called Redial (the user hasn't confirmed the name). It has a tit
 
 ## M10 (2026-12-18): story tab, journal, 8 side missions, collectibles, sound
 See the README dev log. Quests are flags (scripts/core/quests.gd). New placements live in tools/scene_gen/extras.js. Not yet played through by hand or listened to. Ideas next: interiors (the Three Cats bar, Georgie's shop), Chapter Two, a sound pass by ear.
+
+## M12 (2026-12-18): Chapter Two, longer chapters, property, a redrawn cast
+See the README dev log. Chapter Two flags all start "ch2:"; the endings are in scripts/core/story.gd. Property is scripts/core/estate.gd. Next: an epilogue or Chapter Three for owning the exchange; interiors for the bar and Georgie's shop; a listening pass on the sound.

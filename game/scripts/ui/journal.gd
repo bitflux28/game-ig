@@ -50,7 +50,7 @@ func _build() -> void:
 	left.add_theme_constant_override("separation", 2)
 	cols.add_child(left)
 	var story := Label.new()
-	story.text = "Chapter One: Redial"
+	story.text = Quests.chapter_name()
 	left.add_child(story)
 	for row in Quests.main_log():
 		var l := Label.new()
@@ -78,7 +78,11 @@ func _build() -> void:
 	right.add_child(_detail)
 	var counts := Label.new()
 	counts.theme_type_variation = "DimLabel"
-	counts.text = "Phone cards %d/%d   Lisa's tags %d/%d" % [Quests.card_count(), Quests.CARDS, Quests.tag_count(), Quests.TAGS]
+	var owned := 0
+	for id in Estate.LISTINGS:
+		if Estate.owns(id):
+			owned += 1
+	counts.text = "Phone cards %d/%d   Lisa's tags %d/%d   Property %d (%s a day)" % [Quests.card_count(), Quests.CARDS, Quests.tag_count(), Quests.TAGS, owned, Estate.money(Estate.income())]
 	root.add_child(counts)
 	var hint := Label.new()
 	hint.theme_type_variation = "DimLabel"

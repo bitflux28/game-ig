@@ -19,9 +19,59 @@ class Canvas {
     this.d[i] = v[0]; this.d[i + 1] = v[1]; this.d[i + 2] = v[2]; this.d[i + 3] = v[3];
   }
   save(rel) {
+    if (/^characters\/(?!pigeon|gull|terrier|ari_asleep)/.test(rel) && this.w % 12 === 0) finishCharacter(this);
     const file = path.join(ROOT, rel);
     fs.mkdirSync(path.dirname(file), { recursive: true });
     fs.writeFileSync(file, encodePNG(this));
+  }
+}
+// ---------------------------------------------------------------- character finishing pass (M12)
+// Flat-filled sprites read as generated. Every character sheet gets the same
+// treatment a pixel artist would do by hand, per 12-px frame:
+//  - light from above and the left (the streetlamps), shadow on the right and underneath
+//  - fabric texture: a sparse dither on big flat areas of clothing (not on heads)
+//  - a selective outline: each edge pixel gets a dark version of the colour next to it,
+//    not a uniform black line, so hair, coats and skin each keep their own edge
+function finishCharacter(cv) {
+  const W = 12, d = cv.d, src = Uint8ClampedArray.from(d);
+  const at = (x, y) => (y * cv.w + x) * 4;
+  const solid = (fx, x, y) => x >= fx && x < fx + W && y >= 0 && y < cv.h && src[at(x, y) + 3] === 255;
+  const same = (x1, y1, x2, y2) => { const a = at(x1, y1), b = at(x2, y2); return src[a] === src[b] && src[a + 1] === src[b + 1] && src[a + 2] === src[b + 2]; };
+  const tone = (i, k) => { for (let c = 0; c < 3; c++) d[i + c] = Math.max(0, Math.min(255, Math.round(k > 1 ? d[i + c] + (255 - d[i + c]) * (k - 1) : d[i + c] * k))); };
+  const hash = (x, y) => ((x * 73856093) ^ (y * 19349663)) >>> 0;
+  for (let fx = 0; fx + W <= cv.w; fx += W) {
+    // the top of the figure in this frame (head rows stay smooth)
+    let top = -1;
+    for (let y = 0; y < cv.h && top < 0; y++) for (let x = fx; x < fx + W; x++) if (solid(fx, x, y)) { top = y; break; }
+    if (top < 0) continue;
+    for (let y = 0; y < cv.h; y++) for (let x = fx; x < fx + W; x++) {
+      if (!solid(fx, x, y)) continue;
+      const i = at(x, y);
+      const up = solid(fx, x, y - 1), down = solid(fx, x, y + 1), left = solid(fx, x - 1, y), right = solid(fx, x + 1, y);
+      if (!up) tone(i, 1.16);
+      else if (!left) tone(i, 1.07);
+      if (!right) tone(i, 0.8);
+      if (!down && up) tone(i, 0.86);
+      // a fold of shadow where a colour meets a different one below it (collars, belts, sleeves)
+      if (down && !same(x, y, x, y + 1) && (src[at(x, y + 1)] + src[at(x, y + 1) + 1] + src[at(x, y + 1) + 2]) < (src[i] + src[i + 1] + src[i + 2])) tone(i, 0.9);
+      // cloth texture
+      if (y >= top + 7 && up && down && left && right && same(x, y, x - 1, y) && same(x, y, x + 1, y) && same(x, y, x, y - 1) && same(x, y, x, y + 1) && hash(x - fx, y) % 5 === 0) tone(i, 0.9);
+    }
+    // selective outline
+    for (let y = 0; y < cv.h; y++) for (let x = fx; x < fx + W; x++) {
+      const i = at(x, y);
+      if (src[i + 3] !== 0) continue;
+      let best = -1, lum = 1e9;
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        if (!solid(fx, x + dx, y + dy)) continue;
+        const j = at(x + dx, y + dy), l = src[j] + src[j + 1] + src[j + 2];
+        if (l < lum) { lum = l; best = j; }
+      }
+      if (best < 0) continue;
+      // cool, dark version of the neighbour, half-transparent at the sides so the figure doesn't get fat
+      d[i] = Math.round(src[best] * 0.32 + 6); d[i + 1] = Math.round(src[best + 1] * 0.32 + 7); d[i + 2] = Math.round(src[best + 2] * 0.32 + 12);
+      d[i + 3] = solid(fx, x, y + 1) || solid(fx, x, y - 1) ? 255 : 200;
+    }
   }
 }
 function toRGBA(c) {
@@ -1324,5 +1374,229 @@ decal(8, 9, () => { vline(2, 0, 7, '#c9d4e0'); hline(2, 6, 7, '#c9d4e0'); px(1, 
     C.save('characters/' + file + '.png');
   }
 }
+
+
+// ================================================================ Chapter Two: Vera, Daniel, and the exchange from inside
+{
+  const LEGS = ['..llllllll..', '..lll..lll..', '..lll..lll..', '..lll..lll..', '..lll..lll..', '..lll..lll..', '..lll..lll..', '..WWW..WWW..', '.oooooooooo.'];
+  // Vera Sloane: a dark bob, round glasses, a mustard raincoat, a bag on her shoulder
+  const vpal = { h: '#1d1820', H: '#2a2230', s: '#c99a7a', g: '#d8dce0', e: '#1d1210', c: '#b8862a', C: '#d0a040', b: '#5a3a2a', B: '#3a2a20', l: '#2a2a32', W: '#1d1b22', o: [0, 0, 0, 80] };
+  const vup = ['..hhhhhhh...', '.hHHHHHHhh..', '.hHssssssh..', '.hgegsgegh..', '.h.ssssss.h.', '...ssss.....', '..cCCCCCcb..', '.cCCcCCCcbb.', '.cCCcCCCcBb.', '.cCCcCCCcb..', '.cCCcCCCc...', '.sCCcCCCs...', '..cCCcCCc...', '..cCCcCCc...', '..ccccccc...'];
+  C = new Canvas(24, 24); sprite(0, 0, vup, vpal); sprite(0, 15, LEGS, vpal);
+  const valt = vup.slice(); valt[10] = '.cCCcCCCcs..'; valt[11] = '..CCcCCCc...'; valt[4] = '.h.sssss..h.';
+  sprite(12, 0, valt, vpal); sprite(12, 15, LEGS, vpal); C.save('characters/vera_sheet.png');
+  // Daniel Ash: short neat hair, a navy overcoat, white shirt, a lanyard; hands in pockets
+  const dpal = { h: '#3a2a1e', H: '#4e3826', s: '#b8876a', e: '#1d1210', n: '#2a3048', N: '#343c5a', w: '#e9e4d8', y: '#c9a24a', l: '#1d2028', W: '#141418', o: [0, 0, 0, 80] };
+  const dup = ['...hhhhhh...', '..hHHHHHhh..', '..hssssssh..', '..sesssess..', '..ssssssss..', '...ssss.....', '..nNNwwNNn..', '.nNNNwyNNNn.', '.nNNNwyNNNn.', '.nNNNNyNNNn.', '.nNNNNNNNNn.', '.nNNnNNnNNn.', '.nNNNNNNNNn.', '..nNNNNNNn..', '..nnnnnnnn..'];
+  C = new Canvas(24, 24); sprite(0, 0, dup, dpal); sprite(0, 15, LEGS.map(r => r.replace(/l/g, 'l')), dpal);
+  const dalt = dup.slice(); dalt[3] = '..ssssssss..'; dalt[4] = '..sesssess..';  // glances down at his phone
+  dalt[9] = '.nNNNsyNNNn.';
+  sprite(12, 1, dalt, dpal); sprite(12, 15, LEGS, dpal); C.save('characters/daniel_sheet.png');
+}
+// the exchange, inside, at night (192x128): the room the five of them used
+C = new Canvas(192, 128); G = new Canvas(192, 128);
+{
+  // cold concrete, water stains, soot rising from the right where the battery room is
+  for (let y = 0; y < 48; y++) for (let x = 0; x < 192; x++) px(x, y, rnd() < 0.1 ? '#3e3c36' : (y % 16 === 15 ? '#302e2a' : '#48463f'));
+  for (let x = 120; x < 192; x++) for (let y = 0; y < 48; y++) if (rnd() < (x - 120) / 90 * (1 - y / 70)) px(x, y, rnd() < 0.5 ? '#1e1d1b' : '#2a2824');
+  for (let x = 0; x < 120; x += 2) if (rnd() < 0.4) vline(x, 32 + Math.floor(rnd() * 8), 47, '#3a3832');
+  hline(0, 191, 47, '#22201c');
+  for (let y = 48; y < 120; y++) for (let x = 0; x < 192; x++) px(x, y, rnd() < 0.05 ? '#4e4c45' : (rnd() < 0.05 ? '#2e2c28' : '#3c3a35'));
+  for (let i = 0; i < 90; i++) px(110 + Math.floor(rnd() * 80), 48 + Math.floor(rnd() * 70), '#24221f');  // soot on the floor
+  // the distribution frame on the back wall: six rows of terminal blocks, row 3 has a gap
+  rect(8, 6, 62, 40, '#2a2420'); rect(10, 8, 58, 36, '#3a3028');
+  for (let r = 0; r < 6; r++) { const y = 10 + r * 6; for (let x = 12; x < 66; x += 4) { rect(x, y, 3, 3, '#5a4a30'); px(x, y, '#c9a24a'); } }
+  rect(40, 22, 8, 3, '#1a1612');  // the missing blocks on row 3
+  for (let r = 0; r < 6; r++) px(9, 11 + r * 6, '#e9e2c8');  // row numbers, chalked
+  // their rack: a home-made network cabinet with dead lights and a sticker
+  rect(76, 12, 18, 34, '#2a2d33'); rect(77, 13, 16, 32, '#3a3f44');
+  for (let y = 15; y < 42; y += 5) { hline(78, 91, y, '#22252a'); px(80, y + 2, '#3a5a3a'); px(82, y + 2, '#3a5a3a'); }
+  rect(84, 38, 6, 4, '#c9d4e0'); px(86, 39, '#3a3f44'); px(86, 40, '#3a3f44'); px(87, 40, '#3a3f44');  // a little silver L sticker
+  // the stairs up to the switch hall, going into darkness
+  for (let k = 0; k < 6; k++) rect(100 + k * 3, 40 - k * 6, 14, 6, k % 2 ? '#2a2824' : '#32302b');
+  rect(100, 0, 20, 6, '#0e0e10');
+  // the battery room door on the right: black, warped, the sign half melted
+  rect(146, 8, 26, 40, '#151413'); rect(148, 10, 22, 38, '#1e1c1a'); rect(150, 14, 18, 5, '#5a3a20'); hline(151, 166, 16, '#2a1a10');
+  for (let i = 0; i < 30; i++) px(146 + Math.floor(rnd() * 26), 6 + Math.floor(rnd() * 8), '#0e0d0c');
+  // the sofa, mid-room: brown, scorched at one end, the cushion still dented
+  rect(30, 70, 40, 12, '#4a3428'); rect(30, 64, 40, 7, '#5a4030'); rect(28, 64, 4, 18, '#3a2a20'); rect(68, 64, 4, 18, '#3a2a20');
+  rect(56, 66, 14, 15, '#2a1e18'); hline(36, 52, 72, '#3e2c22');
+  // a crate table with cans and a dead lamp; cables across the floor
+  rect(84, 86, 16, 10, '#5a4632'); hline(84, 99, 86, '#6e583e'); rect(87, 82, 3, 4, '#8a949b'); rect(92, 83, 3, 3, '#a8302a'); rect(96, 79, 2, 7, '#2a2d33');
+  line(98, 96, 140, 110, '#22252a'); line(40, 82, 20, 112, '#22252a');
+  // moonlight through a high window, falling across the floor
+  for (let y = 50; y < 118; y++) for (let x = 0; x < 30; x++) { const xx = 118 + x + Math.floor((y - 50) * 0.35); if (xx < 189 && rnd() < 0.5) px(xx, y, '#4a4c52'); }
+  // walls cut; side door gap at the front left (x 20-44)
+  rect(0, 0, 3, 120, '#101114'); rect(189, 0, 3, 120, '#101114');
+  for (let x = 0; x < 192; x++) if (x < 20 || x > 43) { px(x, 120, '#22252a'); rect(x, 121, 1, 7, '#101114'); }
+  rect(20, 120, 24, 8, '#2e2c28');
+}
+C.save('interiors/exchange_base.png'); G.save('interiors/exchange_glow.png'); G = null;
+icon('log_tin.png', () => { rect(1, 3, 10, 8, '#8a2a24'); hline(1, 10, 3, '#b0403a'); rect(3, 5, 6, 3, '#e9c25a'); px(5, 6, '#8a2a24'); hline(1, 10, 10, '#5a1a18'); });
+
+icon('torch.png', () => { rect(1, 4, 7, 4, '#3a4a3a'); rect(8, 3, 3, 6, '#5a6a5a'); px(9, 5, '#fff4c8'); px(9, 6, '#fff4c8'); hline(2, 6, 5, '#4a5a4a'); });
+// the estate agent's window display: a green board with property cards (26x14)
+decal(26, 14, () => { rect(0, 0, 26, 14, '#1e3a2a'); hline(0, 25, 0, '#2e5a3e'); for (const [x, y] of [[2, 2], [9, 2], [16, 2], [2, 8], [9, 8], [16, 8]]) { rect(x, y, 6, 5, '#e9e4d8'); rect(x + 1, y + 1, 4, 2, '#7a9ab8'); } EMIT = 1; rect(23, 2, 2, 10, '#e9c25a'); EMIT = 0; }, 'estate_window.png');
+// a brass plaque for Lisa's bench (6x3)
+decal(6, 3, () => { rect(0, 0, 6, 3, '#c9a24a'); hline(1, 4, 1, '#8a6a2a'); }, 'plaque.png');
+
+
+// ================================================================ M12: the cast, redrawn from parts
+// Each person is built from a height, a build, a head (hair, face details) and
+// clothes, so nobody shares a body with anyone else. Two frames: standing, and
+// a small idle movement (a blink, a hand, a glance). The finishing pass adds
+// light, shadow, cloth texture and the outline.
+function person(file, o) {
+  C = new Canvas(24, 24);
+  for (const f of [0, 1]) drawPerson(f * 12, f, o);
+  C.save('characters/' + file + '.png');
+}
+function drawPerson(ox, frame, o) {
+  const p = (x, y, c) => { if (c) px(ox + x, y, c); };
+  const r = (x, y, w, h, c) => { for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) p(x + i, y + j, c); };
+  const H = { short: 3, normal: 1, tall: 0 }[o.height || 'normal'];
+  const B = { slim: [3, 6], normal: [2, 8], broad: [1, 10] }[o.build || 'normal'];  // torso x, width
+  const head = H, torso = H + 8, legs = o.height === 'tall' ? 15 : 16;
+  const k = o.colors, skin = k.skin, skinD = k.skinD || shade(k.skin, 0.82);
+  // shadow on the ground
+  for (let x = 2; x <= 9; x++) px(ox + x, 23, [0, 0, 0, x === 2 || x === 9 ? 45 : 85]);
+  // shoes and legs
+  const sh = k.shoes || '#1d1b22';
+  const step = frame === 1 && o.shift ? 1 : 0;
+  if (o.skirt) {
+    r(4, legs + 3, 1, 22 - legs - 3, k.tights || skinD); r(7, legs + 3, 1, 22 - legs - 3, k.tights || skinD);
+    r(3, 22, 3, 1, sh); r(6, 22, 3, 1, sh);
+    for (let j = 0; j < 4; j++) r(B[0] + 1 - (j >> 1), legs + j, B[1] - 2 + (j >> 1) * 2, 1, k.skirt);
+  } else {
+    r(3, legs, 3, 22 - legs, k.legs); r(6, legs, 3, 22 - legs, k.legs);
+    p(5, legs + 1, shade(k.legs, 0.8)); r(5, legs + 2, 2, 22 - legs - 2, null);
+    r(2 + step, 22, 4, 1, sh); r(6, 22, 4, 1, sh);
+    p(2 + step, 22, shade(sh, 1.4));
+  }
+  // torso and arms
+  const T = k.top, TD = shade(T, 0.78);
+  const coatLen = o.coat === 'long' ? 5 : o.coat === 'short' ? 1 : 0;
+  r(B[0] + 1, torso, B[1] - 2, legs - torso + coatLen, T);           // body
+  r(B[0], torso + 1, 1, legs - torso - 1, TD); r(B[0] + B[1] - 1, torso + 1, 1, legs - torso - 1, TD);  // arms
+  if (o.inner) r(5, torso, 2, o.innerLen || 4, o.inner);                // shirt / jumper showing at the neck
+  if (o.tie) { r(5, torso + 1, 1, 4, o.tie); r(6, torso + 1, 1, 4, o.tie); p(5, torso + 4, null); }
+  if (o.zip) r(6, torso + 1, 1, legs - torso - 1, o.zip);
+  if (o.apron) { r(4, torso + 2, 4, legs - torso + 1, o.apron); p(4, torso + 1, o.apron); p(7, torso + 1, o.apron); }
+  if (o.buttons) for (let y = torso + 2; y < legs + coatLen - 1; y += 2) p(6, y, o.buttons);
+  if (o.collar) { p(4, torso, o.collar); p(7, torso, o.collar); }
+  if (o.scarf) { r(4, torso, 4, 2, o.scarf); r(7, torso + 2, 1, 3, o.scarf); }
+  if (o.pattern) { const [c, rows] = o.pattern; for (const y of rows) for (let x = B[0] + 1; x < B[0] + B[1] - 1; x += 2) p(x + (y & 1), torso + y, c); }
+  if (o.badge) p(4, torso + 2, o.badge);
+  if (o.lanyard) { p(4, torso + 1, o.lanyard); p(5, torso + 2, o.lanyard); p(5, torso + 3, '#e9e4d8'); }
+  if (o.strap) for (let j = 0; j < 6; j++) p(B[0] + B[1] - 2 - j, torso + j, o.strap);
+  if (o.bag) r(B[0] + B[1] - 3, legs - 1, 3, 3, o.bag);
+  // hands (frame 2: one hand comes up, unless the person is holding something)
+  const handY = legs + (coatLen ? 0 : 0);
+  p(B[0], handY, skin); p(B[0] + B[1] - 1, handY - (frame === 1 && o.wave ? 3 : 0), skin);
+  if (o.pockets) { p(B[0], handY, TD); p(B[0] + B[1] - 1, handY, TD); }
+  // a prop held at the side
+  if (o.cane) { for (let y = handY; y <= 22; y++) p(B[0] + B[1], y, o.cane); p(B[0] + B[1] - 1, handY, o.cane); }
+  if (o.guitar) { r(B[0] + 1, torso + 3, 5, 4, o.guitar); r(B[0] + 2, torso + 2, 3, 1, o.guitar); p(B[0] + 3, torso + 4, '#2a1d18'); for (let j = 0; j < 4; j++) p(B[0] + 5 + j, torso + 3 - j, '#5a3a2a'); }
+  if (o.phone && frame === 1) { p(B[0] + B[1] - 1, handY - 4, skin); p(B[0] + B[1] - 2, handY - 5, '#1a1d22'); p(B[0] + B[1] - 2, handY - 4, '#5a86b8'); }
+  // neck and head
+  p(5, head + 7, skinD); p(6, head + 7, skinD);
+  r(3, head + 1, 6, 6, skin);
+  p(8, head + 2, skinD); p(8, head + 5, skinD);           // the far side of the face
+  r(4, head + 6, 4, 1, skin);                              // chin
+  const look = frame === 1 && o.glance ? 1 : 0;
+  const blink = frame === 1 && !o.glance;
+  const eye = k.eye || '#1d1210';
+  if (blink) { p(4 + look, head + 3, skinD); p(7 + look, head + 3, skinD); }
+  else { p(4 + look, head + 3, eye); p(7 + look, head + 3, eye); }
+  if (o.brows) { p(4, head + 2, o.brows); p(7, head + 2, o.brows); }
+  p(6, head + 4, skinD);                                   // nose
+  p(5, head + 5, k.mouth || shade(skin, 0.7)); if (o.smile) p(6, head + 5, k.mouth || shade(skin, 0.7));
+  if (o.cheeks) { p(3, head + 4, o.cheeks); p(8, head + 4, o.cheeks); }
+  if (o.wrinkles) { p(3, head + 4, skinD); p(8, head + 3, skinD); p(5, head + 6, skinD); }
+  if (o.glasses) { const g = o.glasses; p(3, head + 3, g); p(5, head + 3, g); p(6, head + 3, g); p(8, head + 3, g); p(4, head + 2, g); p(7, head + 2, g); }
+  if (o.beard) { r(3, head + 5, 6, 2, o.beard); p(4, head + 7, o.beard); p(5, head + 7, o.beard); p(6, head + 7, o.beard); p(7, head + 7, o.beard); p(5, head + 5, k.mouth || shade(skin, 0.6)); }
+  if (o.moustache) { r(4, head + 5, 4, 1, o.moustache); }
+  // hair
+  const hc = k.hair, hh = k.hairH || shade(k.hair, 1.35);
+  switch (o.hair) {
+    case 'short': r(3, head, 6, 2, hc); p(3, head + 2, hc); p(8, head + 2, hc); p(4, head, hh); p(5, head, hh); p(2, head + 3, skin); p(9, head + 3, skin); break;
+    case 'neat': r(3, head, 6, 2, hc); p(3, head + 2, hc); r(3, head, 3, 1, hh); p(8, head + 1, hc); p(2, head + 3, skin); break;
+    case 'bob': r(3, head, 6, 2, hc); r(2, head + 1, 1, 5, hc); r(9, head + 1, 1, 5, hc); p(3, head + 2, hc); p(8, head + 2, hc); r(3, head + 1, 4, 1, hc); p(4, head, hh); p(5, head, hh); break;
+    case 'long': r(3, head, 6, 2, hc); r(2, head + 1, 1, 8, hc); r(9, head + 1, 1, 8, hc); p(3, head + 2, hc); p(8, head + 2, hc); p(4, head, hh); p(3, head + 8, hc); p(8, head + 8, hc); break;
+    case 'curly': r(2, head, 8, 2, hc); for (const [x, y] of [[2, 2], [9, 2], [2, 4], [9, 4], [1, 3], [10, 3], [3, 2], [8, 2], [2, 6], [9, 6]]) p(x, head + y, hc); p(3, head - 1 < 0 ? 0 : head - 1, hc); p(6, head - 1 < 0 ? 0 : head - 1, hc); p(4, head, hh); p(7, head + 1, hh); break;
+    case 'bun': r(3, head, 6, 2, hc); p(3, head + 2, hc); p(8, head + 2, hc); r(5, head - 2 < 0 ? 0 : head - 2, 2, 2, hc); p(5, head, hh); break;
+    case 'bald': r(3, head + 1, 1, 3, hc); r(8, head + 1, 1, 3, hc); p(4, head, skin); p(5, head, skin); p(6, head, skin); p(7, head, skin); p(5, head, shade(skin, 1.15)); break;
+    case 'cap': r(3, head, 6, 2, k.cap); r(2, head + 2, 8, 1, k.cap); p(8, head + 2, shade(k.cap, 0.7)); p(4, head, shade(k.cap, 1.3)); r(3, head + 3, 1, 2, hc); r(8, head + 3, 1, 2, hc); break;
+    case 'flatcap': r(3, head, 6, 1, k.cap); r(2, head + 1, 8, 1, k.cap); p(9, head + 1, shade(k.cap, 0.7)); r(3, head + 2, 1, 2, hc); r(8, head + 2, 1, 2, hc); break;
+    case 'hood': r(2, head, 8, 2, k.top); r(2, head + 2, 1, 5, k.top); r(9, head + 2, 1, 5, k.top); r(3, head + 2, 6, 1, hc); break;
+    case 'pony': r(3, head, 6, 2, hc); p(3, head + 2, hc); p(8, head + 2, hc); r(9, head + 1, 1, 4, hc); p(10, head + 3, hc); p(4, head, hh); break;
+    case 'grey_tuft': r(3, head + 1, 1, 3, hc); r(8, head + 1, 1, 3, hc); r(4, head, 4, 1, hc); p(5, head, hh); break;
+  }
+}
+const shade = (c, k) => { const v = toRGBA(c); return '#' + v.slice(0, 3).map(n => Math.max(0, Math.min(255, Math.round(k > 1 ? n + (255 - n) * (k - 1) : n * k))).toString(16).padStart(2, '0')).join(''); };
+
+// Ellen Marsh: café owner, chatty. Short, round, red hair in a bun, green cardigan over a white apron.
+person('ulle_sheet', { height: 'short', build: 'broad', hair: 'bun', apron: '#e9e4d8', inner: '#e9e4d8', cheeks: '#d88a7a', smile: true, wave: true,
+  colors: { skin: '#e0b090', hair: '#b04a2a', top: '#3a7a5a', legs: '#3a3240', shoes: '#4a2a20' } });
+// Edwin Carr: radio repairman, 60s. Broad, grey hair, glasses, brown cardigan, shirt, a pencil behind his ear.
+person('edvin_sheet', { build: 'broad', hair: 'grey_tuft', glasses: '#2a2420', brows: '#8a8a8a', wrinkles: true, inner: '#c9c0a8', buttons: '#c9a24a', glance: true,
+  colors: { skin: '#d8a888', hair: '#a8a8a8', top: '#6a4a30', legs: '#3a3a40', shoes: '#2a1d18' } });
+// Mum: hospital laundry, nights. Short, tired, curly dark hair going grey, a purple fleece, a lanyard from work.
+person('mum_sheet', { height: 'short', hair: 'curly', lanyard: '#3a6aa8', zip: '#5a3a6a', cheeks: '#c98a7a', wave: true,
+  colors: { skin: '#d0a080', hair: '#5a4a48', hairH: '#8a8480', top: '#6a3a7a', legs: '#2a2a35', shoes: '#3a3a3a' } });
+// Mr Reed: 78, retired engineer. Slim and slightly short, white tufts, flat cap, long grey overcoat, a walking stick.
+person('reed_sheet', { height: 'short', build: 'slim', hair: 'flatcap', wrinkles: true, brows: '#e9e4d8', moustache: '#d8d4cc', coat: 'long', buttons: '#2a2d33', cane: '#5a3a20', glance: true,
+  colors: { skin: '#d8b098', hair: '#e9e4d8', cap: '#4a4a40', top: '#6a6a68', legs: '#3a3a40', shoes: '#1d1b1a' } });
+// Martha Reed: pharmacist, 50. Tall, sharp, grey-streaked bob, white coat over a dark jumper, glasses on a cord.
+person('martha_sheet', { height: 'tall', build: 'slim', hair: 'bob', glasses: '#2a2d33', coat: 'long', inner: '#2a2d3a', innerLen: 3, badge: '#3a8a5a', pockets: true,
+  colors: { skin: '#e0b8a0', hair: '#5a5250', hairH: '#9a948e', top: '#e9e8e2', legs: '#2a2d3a', shoes: '#1d1b22' } });
+// Dora Wells: bartender. Long black hair with one red streak, black shirt, a tea towel over the shoulder.
+person('dora_sheet', { hair: 'long', smile: true, scarf: '#a8302a', wave: true,
+  colors: { skin: '#e8c0a8', hair: '#141218', hairH: '#3a3040', top: '#1e1c22', legs: '#2a2830', shoes: '#141418' } });
+// Georgie Bell: computer dealer. Bald on top, ginger beard, beige jumper with a pattern, a phone always in his hand.
+person('gosha_sheet', { build: 'broad', hair: 'bald', beard: '#a85a2a', pattern: ['#a89878', [3, 5]], phone: true,
+  colors: { skin: '#e0b090', hair: '#a85a2a', top: '#c8b898', legs: '#3a4048', shoes: '#4a3a2a' } });
+// Lena Shaw: musician. Curly dark hair, long green coat, guitar across her.
+person('lena_sheet', { hair: 'curly', coat: 'long', guitar: '#a8743a', smile: true, glance: true,
+  colors: { skin: '#b8876a', hair: '#1d1612', hairH: '#3a2a20', top: '#2f5a3a', legs: '#1d2532', shoes: '#1d1b22' } });
+// Vera Sloane: journalist. Dark bob, round glasses, mustard raincoat, a bag on a strap.
+person('vera_sheet', { build: 'slim', hair: 'bob', glasses: '#d8dce0', coat: 'short', strap: '#5a3a2a', bag: '#5a3a2a', buttons: '#7a5a1a', glance: true,
+  colors: { skin: '#c99a7a', hair: '#1d1820', hairH: '#3a3040', top: '#c8962a', legs: '#2a2a32', shoes: '#3a2a20' } });
+// Daniel Ash: security consultant. Tall, neat hair, navy overcoat, white shirt, lanyard, hands in pockets.
+person('daniel_sheet', { height: 'tall', hair: 'neat', coat: 'long', inner: '#e9e4d8', innerLen: 4, lanyard: '#c9a24a', pockets: true, phone: true, brows: '#3a2a1e',
+  colors: { skin: '#b8876a', hair: '#3a2a1e', top: '#2a3048', legs: '#1d2028', shoes: '#141418' } });
+// Sophie Mann: tram driver. Ponytail, driver's cap, blue uniform jacket with a yellow badge.
+person('sophie_sheet', { hair: 'cap', badge: '#e9c25a', zip: '#2a3a6a', smile: true, wave: true,
+  colors: { skin: '#e8c0a0', hair: '#d8b050', cap: '#2a3a6a', top: '#3a5a9a', legs: '#2a3048', shoes: '#141418' } });
+// Oscar Pike: night guard. Big, short hair, grey security jumper with shoulder patches, a radio on his chest.
+person('oscar_sheet', { build: 'broad', hair: 'short', badge: '#a8302a', collar: '#3a3a40', glance: true,
+  colors: { skin: '#a8765a', hair: '#1d1612', top: '#5a5e66', legs: '#2a2d33', shoes: '#141418' } });
+// Gary: guard on the hill. Older, broad, hi-vis jacket over a fleece, woolly hat.
+person('gary_sheet', { build: 'broad', hair: 'cap', zip: '#8a8a30', moustache: '#6a5a4a', wrinkles: true, glance: true,
+  colors: { skin: '#d8a888', hair: '#6a5a4a', cap: '#2a3a2a', top: '#c8d040', legs: '#2a2d33', shoes: '#2a1d18' } });
+// Ron: scrap dealer. Tall and broad, bald, grey stubble, an orange work jacket, gloves.
+person('ron_sheet', { height: 'tall', build: 'broad', hair: 'bald', beard: '#6a6460', zip: '#2a2d33',
+  colors: { skin: '#c8987a', hair: '#6a6460', top: '#c86a2a', legs: '#2a3040', shoes: '#2a2420' } });
+// Mrs Hale: housing association chair. Short, neat grey hair, glasses, a smart navy jacket, a folder.
+person('hale_sheet', { height: 'short', hair: 'neat', glasses: '#2a2d33', collar: '#e9e4d8', buttons: '#c9a24a', bag: '#8a2a24', wrinkles: true,
+  colors: { skin: '#e0b8a0', hair: '#b8b4ae', top: '#2a3a5a', legs: '#2a3a5a', shoes: '#1d1b22' }, skirt: '#2a3a5a' });
+// Nora Hadley: student, grocery job. Long dark hair, a red grocery tabard over a hoodie.
+person('noora_sheet', { build: 'slim', hair: 'long', apron: '#a8302a', smile: true, phone: true,
+  colors: { skin: '#c8987a', hair: '#1d1612', hairH: '#3a2a20', top: '#3a3a48', legs: '#2a3a5a', shoes: '#e9e4d8' } });
+// Paul Ingram: caretaker. Slim, receding hair, grey cardigan with patched elbows, a bunch of keys.
+person('pavel_sheet', { build: 'slim', hair: 'grey_tuft', brows: '#5a5250', moustache: '#5a5250', inner: '#a8b4c0', buttons: '#3a3a40', wrinkles: true, glance: true,
+  colors: { skin: '#d8b098', hair: '#6a6460', top: '#7a7a78', legs: '#3a3a40', shoes: '#2a1d18' } });
+// Tina: grocery cashier. Ponytail, green shop polo.
+person('tiina_sheet', { hair: 'pony', collar: '#e9e4d8', badge: '#e9e4d8', smile: true, wave: true,
+  colors: { skin: '#e8c0a8', hair: '#8a5a3a', top: '#3a7a4a', legs: '#2a2a35', shoes: '#e9e4d8' } });
+// Rose: cleaner on the Quay. Older, headscarf, blue tabard.
+person('rose_sheet', { height: 'short', hair: 'cap', apron: '#5a8ab8', wrinkles: true, glance: true,
+  colors: { skin: '#b8876a', hair: '#3a3a3a', cap: '#8a4a6a', top: '#4a4a58', legs: '#2a2a35', shoes: '#1d1b22' } });
+// a factory worker on his smoke break: hood up, hi-vis vest
+person('smoker_sheet', { hair: 'hood', zip: '#c8d040', pockets: true, glance: true,
+  colors: { skin: '#d0a080', hair: '#2a2420', top: '#3a4a3a', legs: '#2a2d33', shoes: '#2a1d18' } });
+// Mrs Moss: long coat, headscarf, a dog lead
+person('doglady_sheet', { height: 'short', hair: 'cap', coat: 'long', buttons: '#c9a24a', wrinkles: true, cane: '#a8302a', glance: true,
+  colors: { skin: '#e0b8a0', hair: '#c8c4be', cap: '#6a3a4a', top: '#5a4a3a', legs: '#3a3a40', shoes: '#1d1b22' } });
 
 console.log('art built into', ROOT);

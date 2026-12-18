@@ -7,6 +7,15 @@ extends Conversation
 
 
 func run(_player: Player) -> void:
+	if GameState.get_flag("ch2:martha_admits") and not GameState.get_flag("ch2:reed_key"):
+		await _good_hour()
+		return
+	if GameState.get_flag("ch2:reed_key") and not GameState.get_flag("chapter2_done"):
+		await TextBox.say(["Row three. Don't let them knock it down before you've been. The bus is late again, isn't it."], "Mr Reed")
+		return
+	if GameState.get_flag("chapter2_done"):
+		await TextBox.say(["Morning, Kemp. The 17's late. It always is. Have you brought the wire?"], "Mr Reed")
+		return
 	if GameState.get_flag("lisa_message") and not GameState.get_flag("reed_on_lisa"):
 		GameState.set_flag("reed_on_lisa")
 		GameState.set_flag("met:Reed")
@@ -37,3 +46,33 @@ func run(_player: Player) -> void:
 		], "Mr Reed")
 	else:
 		await TextBox.say(["Yes. It is, isn't it."], "Mr Reed")
+
+
+## Chapter Two. A few clear minutes. He gives Ari the key.
+func _good_hour() -> void:
+	GameState.set_flag("met:Reed")
+	await TextBox.say([
+		"(Mr Reed looks up as Ari sits down. His eyes are clear this morning.)",
+		"Ari Kemp. You've got older. So have I, much more than you.",
+		"Martha says you came about the messages. I'm sorry about those. I wrote them in the mornings, while I could still remember what I wanted to say.",
+	], "Mr Reed")
+	var pick: int = await TextBox.choose(["Why now?", "What did you hide, Mr Reed?"], "", "Mr Reed", -1)
+	if pick == 0:
+		await TextBox.say([
+			"Because they're going to knock the building down in February. And because in February I may not know who you are.",
+			"I changed the door log that winter. I took the five of you off it. It seemed kind, at the time. Vera asked me to, and I wanted to.",
+		], "Mr Reed")
+	else:
+		await TextBox.say([
+			"The door log. The real one. I printed it out the morning after, before I changed the version on the system. And I kept the tape.",
+			"I couldn't burn it. An engineer doesn't burn a record. It's a very stupid reason, but it's mine.",
+		], "Mr Reed")
+	await TextBox.say([
+		"It's in the frame room. Where the antenna points. You'll know. You were standing behind it, in the photograph. I took that photograph.",
+		"(He finds a brass key on his key ring, works it off with shaking hands, and gives it to Ari.)",
+		"The side door, round the back of the building. Nobody ever changed that lock. Nobody remembered it was there.",
+		"(Then something changes in his face.)",
+		"Is Lisa coming up later? She said she'd bring the soldering wire.",
+	], "Mr Reed")
+	GameState.set_flag("ch2:reed_key")
+	GameState.add_item("brass_key")

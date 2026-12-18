@@ -17,7 +17,7 @@ signal _advanced
 ## Typing speed. Tests raise it with --fast-text.
 var chars_per_second := 60.0
 const PAUSES := {".": 0.12, "!": 0.12, "?": 0.12, ",": 0.05, "\u2026": 0.2, ":": 0.08, "\u2014": 0.1}
-const MAX_OPTIONS := 4
+const MAX_OPTIONS := 12
 
 var _open := false
 var _typing := false
@@ -187,9 +187,15 @@ func _finish_typing() -> void:
 func _refresh_choices(glow := false) -> void:
 	for child in _choice_box.get_children():
 		child.queue_free()
-	for i in _options.size():
+	# Only as many rows as fit; the list scrolls with the cursor.
+	var fit := 3 if _choice_box.position.y > 0.0 else 4
+	var first := clampi(_choice_index - fit + 1, 0, maxi(_options.size() - fit, 0)) if _choice_index >= fit else 0
+	for i in range(first, mini(first + fit, _options.size())):
 		var option := Label.new()
-		option.text = ("> " if i == _choice_index else "   ") + str(_options[i])
+		var more := ""
+		if i == first + fit - 1 and i < _options.size() - 1:
+			more = "   ..."
+		option.text = ("> " if i == _choice_index else "   ") + str(_options[i]) + more
 		if i != _choice_index:
 			option.theme_type_variation = "DimLabel"
 		_choice_box.add_child(option)

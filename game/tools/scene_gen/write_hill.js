@@ -50,9 +50,9 @@ K.walkers([['walker_umbrella', 60, 900, 18], ['walker_hood', 200, 760, 26]]);
 K.tram('Tram4', 'line4', 160, 6);
 
 S.node('Doors', 'Node2D', '.');
-S.inspect('ExchangeGate', 'Doors', 424, 118, 18, 8, ['The gate in the fence is padlocked. A sign says SITE CLOSED. KALDMAA SECURITY PATROLS THIS SITE.',
-  'Through the gap Ari can see the front steps of the exchange, covered in dead leaves.'],
-  { prompt: [0, -42], repeat: ['The locked gate.'] });
+S.node('ExchangeGate', 'Area2D', 'Doors', { position: S.V(424, 118), script: S.res('Script', 'res://scripts/world/exchange_gate.gd'), prompt_offset: S.V(0, -42) });
+S.node('Shape', 'CollisionShape2D', 'Doors/ExchangeGate', { shape: S.rect(18, 8) });
+S.spawn('FromExchange', '.', 424, 126, 'from_exchange');
 S.inspect('HoardingLook', 'Doors', 340, 118, 40, 8, ['The developer\'s fence, with pictures of glass towers printed on it. EXCHANGE LOFTS, 2028.', 'There are flowers tied to the fence. Most of them are dead.'], { prompt: [0, -42], repeat: ['The fence, and the flowers.'] });
 S.node('PayphoneLook', 'Area2D', 'Doors', { position: S.V(580, 110), script: S.res('Script', 'res://scripts/world/payphone.gd'), prompt_offset: S.V(0, -44) });
 S.node('Shape', 'CollisionShape2D', 'Doors/PayphoneLook', { shape: S.rect(14, 8) });

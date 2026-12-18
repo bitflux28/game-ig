@@ -15,6 +15,9 @@ func run(_player: Player) -> void:
 			"Ari called the ambulance from this phone, eight years ago.",
 		])
 		return
+	if not GameState.get_flag("reed_on_lisa"):
+		await TextBox.say(["The payphone outside the exchange.", "Ari thinks about calling Lisa's number from it. Not yet. First Ari wants to know who has her phone."])
+		return
 	var pick: int = await TextBox.choose(["Call Lisa's number.", "Leave it."], "The payphone outside the exchange.", "", 1)
 	if pick != 0:
 		return

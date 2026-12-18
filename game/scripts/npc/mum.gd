@@ -7,7 +7,22 @@ extends Conversation
 ## 1 dry, 2 avoidant).
 
 
+func _flat_news() -> bool:
+	if not Estate.owns("mum") or GameState.get_flag("mum_flat_thanks"):
+		return false
+	GameState.set_flag("mum_flat_thanks")
+	await TextBox.say([
+		"Ari. Sit down. No, sit down.",
+		"Ground floor. With a window on the playground. I went to look at it twice on my own, I didn't tell you. I touched all the light switches.",
+		"You shouldn't have spent your money on me. (She hugs Ari for a long time.) I'm keeping the oilcloth. Don't argue.",
+	], "Mum")
+	return true
+
+
 func run(_player: Player) -> void:
+	var news: bool = await _flat_news()
+	if news:
+		return
 	if not GameState.get_flag("met:Mum"):
 		GameState.set_flag("met:Mum")
 		var tone: Variant = GameState.get_flag("reply:mum", -1)

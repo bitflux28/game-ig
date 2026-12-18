@@ -60,11 +60,13 @@
 [ext_resource type="Script" path="res://scripts/world/sound_emitter.gd" id="58_sound_emitter"]
 [ext_resource type="Script" path="res://scripts/world/flock.gd" id="59_flock"]
 [ext_resource type="Texture2D" path="res://assets/characters/pigeon_sheet.png" id="60_pigeon_sheet"]
-[ext_resource type="Script" path="res://scripts/world/steam.gd" id="61_steam"]
-[ext_resource type="Texture2D" path="res://assets/characters/terrier_sheet.png" id="62_terrier_sheet"]
+[ext_resource type="Script" path="res://scripts/world/workshop.gd" id="61_workshop"]
+[ext_resource type="Texture2D" path="res://assets/lights/light_64.png" id="62_light_64"]
 [ext_resource type="Script" path="res://scripts/world/flag_visible.gd" id="63_flag_visible"]
-[ext_resource type="Script" path="res://scripts/npc/rocky.gd" id="64_rocky"]
-[ext_resource type="Script" path="res://scripts/world/rain.gd" id="65_rain"]
+[ext_resource type="Script" path="res://scripts/world/steam.gd" id="64_steam"]
+[ext_resource type="Texture2D" path="res://assets/characters/terrier_sheet.png" id="65_terrier_sheet"]
+[ext_resource type="Script" path="res://scripts/npc/rocky.gd" id="66_rocky"]
+[ext_resource type="Script" path="res://scripts/world/rain.gd" id="67_rain"]
 [ext_resource type="TileSet" path="res://assets/tiles/ground_tiles.tres" id="ground_tileset"]
 
 [sub_resource type="CanvasItemMaterial" id="Mat_unshaded"]
@@ -132,6 +134,9 @@ size = Vector2(960, 46)
 
 [sub_resource type="RectangleShape2D" id="Rect_12x8"]
 size = Vector2(12, 8)
+
+[sub_resource type="RectangleShape2D" id="Rect_26x10"]
+size = Vector2(26, 10)
 
 [node name="Kolde" type="Node2D"]
 script = ExtResource("1_level")
@@ -953,19 +958,38 @@ count = 4
 area = Rect2(-24, -5, 48, 10)
 z_index = 1
 
+[node name="Workshop" type="Area2D" parent="."]
+position = Vector2(70, 100)
+script = ExtResource("61_workshop")
+prompt_offset = Vector2(0, -34)
+
+[node name="Shape" type="CollisionShape2D" parent="Workshop"]
+shape = SubResource("Rect_26x10")
+
+[node name="WorkshopLight" type="PointLight2D" parent="."]
+position = Vector2(70, 84)
+color = Color(1, 0.8, 0.5, 1)
+energy = 0.9
+texture = ExtResource("62_light_64")
+
+[node name="FlagVisible" type="Node" parent="WorkshopLight"]
+script = ExtResource("63_flag_visible")
+require = PackedStringArray("own:workshop")
+forbid = PackedStringArray()
+
 [node name="SteamA" type="Node2D" parent="."]
 position = Vector2(208, 172)
-script = ExtResource("61_steam")
+script = ExtResource("64_steam")
 z_index = 5
 
 [node name="SteamB" type="Node2D" parent="."]
 position = Vector2(318, 196)
-script = ExtResource("61_steam")
+script = ExtResource("64_steam")
 z_index = 5
 
 [node name="Rocky" type="Sprite2D" parent="YSort"]
 position = Vector2(214, 66)
-texture = ExtResource("62_terrier_sheet")
+texture = ExtResource("65_terrier_sheet")
 centered = false
 offset = Vector2(-6, -9)
 hframes = 2
@@ -978,7 +1002,7 @@ forbid = PackedStringArray("rocky_found")
 
 [node name="RockyTalk" type="Area2D" parent="."]
 position = Vector2(214, 72)
-script = ExtResource("64_rocky")
+script = ExtResource("66_rocky")
 prompt_offset = Vector2(0, -20)
 
 [node name="Shape" type="CollisionShape2D" parent="RockyTalk"]
@@ -991,4 +1015,4 @@ forbid = PackedStringArray("rocky_found")
 
 [node name="Rain" type="Node2D" parent="."]
 z_index = 50
-script = ExtResource("65_rain")
+script = ExtResource("67_rain")

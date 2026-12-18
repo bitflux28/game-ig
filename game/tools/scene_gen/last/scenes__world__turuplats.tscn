@@ -77,7 +77,12 @@
 [ext_resource type="Script" path="res://scripts/world/steam.gd" id="75_steam"]
 [ext_resource type="Texture2D" path="res://assets/characters/lena_sheet.png" id="76_lena_sheet"]
 [ext_resource type="Script" path="res://scripts/npc/lena.gd" id="77_lena"]
-[ext_resource type="Script" path="res://scripts/world/rain.gd" id="78_rain"]
+[ext_resource type="Texture2D" path="res://assets/characters/vera_sheet.png" id="78_vera_sheet"]
+[ext_resource type="Script" path="res://scripts/npc/vera.gd" id="79_vera"]
+[ext_resource type="Texture2D" path="res://assets/decals/estate_window.png" id="80_estate_window"]
+[ext_resource type="Script" path="res://scripts/world/estate_agent.gd" id="81_estate_agent"]
+[ext_resource type="Script" path="res://scripts/world/flag_visible.gd" id="82_flag_visible"]
+[ext_resource type="Script" path="res://scripts/world/rain.gd" id="83_rain"]
 [ext_resource type="TileSet" path="res://assets/tiles/ground_tiles.tres" id="ground_tileset"]
 
 [sub_resource type="CanvasItemMaterial" id="Mat_unshaded"]
@@ -145,6 +150,9 @@ size = Vector2(960, 46)
 
 [sub_resource type="RectangleShape2D" id="Rect_12x8"]
 size = Vector2(12, 8)
+
+[sub_resource type="RectangleShape2D" id="Rect_28x10"]
+size = Vector2(28, 10)
 
 [node name="Turuplats" type="Node2D"]
 script = ExtResource("1_level")
@@ -1101,6 +1109,61 @@ script = ExtResource("47_scheduled")
 from_hour = 10
 to_hour = 21
 
+[node name="Vera" type="Sprite2D" parent="YSort"]
+position = Vector2(404, 104)
+texture = ExtResource("78_vera_sheet")
+centered = false
+offset = Vector2(-6, -23)
+hframes = 2
+script = ExtResource("46_ambient_idle")
+
+[node name="Body" type="StaticBody2D" parent="YSort/Vera"]
+
+[node name="Shape" type="CollisionShape2D" parent="YSort/Vera/Body"]
+position = Vector2(0, -1)
+shape = SubResource("Rect_8x3")
+
+[node name="VeraTalk" type="Area2D" parent="."]
+position = Vector2(404, 110)
+script = ExtResource("79_vera")
+prompt_offset = Vector2(0, -38)
+
+[node name="Shape" type="CollisionShape2D" parent="VeraTalk"]
+shape = SubResource("Rect_18x10")
+
+[node name="Scheduled" type="Node" parent="YSort/Vera"]
+script = ExtResource("47_scheduled")
+from_hour = 9
+to_hour = 22
+
+[node name="Scheduled" type="Node" parent="VeraTalk"]
+script = ExtResource("47_scheduled")
+from_hour = 9
+to_hour = 22
+
+[node name="EstateWindow" type="Sprite2D" parent="."]
+position = Vector2(170, 70)
+texture = ExtResource("80_estate_window")
+centered = false
+
+[node name="EstateAgent" type="Area2D" parent="."]
+position = Vector2(183, 100)
+script = ExtResource("81_estate_agent")
+prompt_offset = Vector2(0, -38)
+
+[node name="Shape" type="CollisionShape2D" parent="EstateAgent"]
+shape = SubResource("Rect_28x10")
+
+[node name="FlagVisible" type="Node" parent="YSort/Vera"]
+script = ExtResource("82_flag_visible")
+require = PackedStringArray("chapter1_done")
+forbid = PackedStringArray()
+
+[node name="FlagVisible" type="Node" parent="VeraTalk"]
+script = ExtResource("82_flag_visible")
+require = PackedStringArray("chapter1_done")
+forbid = PackedStringArray()
+
 [node name="Rain" type="Node2D" parent="."]
 z_index = 50
-script = ExtResource("78_rain")
+script = ExtResource("83_rain")

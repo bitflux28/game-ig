@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ClueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/clue_data.gd" id="1_clue"]
+
+[resource]
+script = ExtResource("1_clue")
+id = "daniel_nights"
+title = "Half past two"
+text = "The Quay garage barrier's archive: DA-282 (D. Ash, Kaldmaa security) drove out at 02:31 on 14 November and at 02:14 on 16 December. Ron bought old exchange cable from \"R.\" at 03:20 and 03:05 on those same nights."
+answer_label = ""
+answer = ""
+tags = PackedStringArray()

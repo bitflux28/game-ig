@@ -23,9 +23,17 @@ func _ready() -> void:
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 0)
 	_panel.add_child(box)
+	# header row: the chapter on the left, the journal key on the right
+	var row := HBoxContainer.new()
+	box.add_child(row)
 	_head = Label.new()
 	_head.theme_type_variation = "DimLabel"
-	box.add_child(_head)
+	_head.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(_head)
+	var key := Label.new()
+	key.theme_type_variation = "DimLabel"
+	key.text = "[J] Journal"
+	row.add_child(key)
 	_text = Label.new()
 	_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_text.custom_minimum_size = Vector2(188, 0)
@@ -50,7 +58,7 @@ func _process(delta: float) -> void:
 
 
 func _refresh() -> void:
-	_head.text = "Chapter One  \u00b7  J: journal"
+	_head.text = ["", "Chapter One", "Chapter Two", "Redial"][Quests.chapter()]
 	_text.text = Quests.main_objective()
 	var n := Quests.active_side_count()
 	_sides.text = ("%d side mission%s open" % [n, "" if n == 1 else "s"]) if n > 0 else ""

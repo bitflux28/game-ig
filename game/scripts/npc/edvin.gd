@@ -7,6 +7,13 @@ const JOB := "menu_board"
 
 
 func run(_player: Player) -> void:
+	if Estate.owns("carr") and not GameState.get_flag("edwin_partner"):
+		GameState.set_flag("edwin_partner")
+		await TextBox.say([
+			"Partner. (He says it every time Ari comes in now, then pretends he didn't.)",
+			"I've had the roof done. And a sign made. Don't look at the sign yet, it's not finished. It says CARR & KEMP. The ampersand's wrong.",
+		], "Edwin")
+		return
 	if not GameState.get_flag("met:Edwin"):
 		GameState.set_flag("met:Edwin")
 		await TextBox.say([

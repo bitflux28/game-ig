@@ -79,8 +79,9 @@ K.hack('AlarmPanelDevice', 'Hacks', 705, 76, Object.assign({ label: 'Alarm panel
   page_clues: { '/status': 'alarm_hours' } }, FAC));
 K.hack('GarageBarrier', 'Hacks', 836, 100, { label: 'Garage barrier', subtitle: 'ParkEye ANPR barrier (reads number plates)', box: K.R2(-6, -8, 12, 12),
   device_id: 'parkeye', ssid: 'QPARK-GATE', network: 'open', ip: '10.60.0.2', ports: ['21/tcp   ftp   logs/ (anonymous)', '80/tcp   http  live plate'],
-  files: { 'plates.log': 'every car in, every car out. kept 90 days.\n07:41  KR-118  contract\n07:58  DA-282  KALDMAA STAFF  (D. ASH, SECURITY)\n08:02  TT-404  visitor\n...\nDA-282 08:00 yesterday. DA-282 07:57 the day before. every day.' },
-  file_clues: { 'plates.log': 'daniel_car' } });
+  files: { 'plates.log': 'every car in, every car out. kept 90 days.\n07:41  KR-118  contract\n07:58  DA-282  KALDMAA STAFF  (D. ASH, SECURITY)\n08:02  TT-404  visitor\n...\nDA-282 08:00 yesterday. DA-282 07:57 the day before. every day.',
+    'archive_nights.log': 'out-of-hours movements (00:00-05:00), last 90 days:\n14 NOV 02:31  OUT  DA-282  KALDMAA STAFF (D. ASH)\n14 NOV 04:48  IN   DA-282\n16 DEC 02:14  OUT  DA-282  KALDMAA STAFF (D. ASH)\n16 DEC 04:02  IN   DA-282\nno other out-of-hours movements.' },
+  file_clues: { 'plates.log': 'daniel_car', 'archive_nights.log': 'daniel_nights' } });
 K.hack('MarinaCam', 'Hacks', 600, 190, { label: 'Marina webcam', subtitle: 'tourist board webcam', box: K.R2(-5, -5, 10, 10),
   device_id: 'marinacam', ssid: 'MARINA-CAM', network: 'open', ip: '10.61.0.3', ports: ['80/tcp   http  /live (public)'],
   web: { '/': 'Uus-Sadam marina, live! /live', '/live': 'Two swans, and a man fishing off the end of pontoon C.' } });

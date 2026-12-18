@@ -1,0 +1,209 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/level.gd" id="1_level"]
+[ext_resource type="Texture2D" path="res://assets/interiors/exchange_base.png" id="2_exchange_base"]
+[ext_resource type="Texture2D" path="res://assets/lights/light_192.png" id="3_light_192"]
+[ext_resource type="Texture2D" path="res://assets/lights/light_64.png" id="4_light_64"]
+[ext_resource type="PackedScene" path="res://scenes/actors/player.tscn" id="5_player"]
+[ext_resource type="Texture2D" path="res://assets/characters/daniel_sheet.png" id="6_daniel_sheet"]
+[ext_resource type="Script" path="res://scripts/npc/ambient_idle.gd" id="7_ambient_idle"]
+[ext_resource type="Script" path="res://scripts/world/exchange_frame.gd" id="8_exchange_frame"]
+[ext_resource type="Script" path="res://scripts/world/inspectable.gd" id="9_inspectable"]
+[ext_resource type="Script" path="res://scripts/world/door.gd" id="10_door"]
+[ext_resource type="Script" path="res://scripts/world/spawn_point.gd" id="11_spawn_point"]
+
+[sub_resource type="RectangleShape2D" id="Rect_56x10"]
+size = Vector2(56, 10)
+
+[sub_resource type="RectangleShape2D" id="Rect_18x8"]
+size = Vector2(18, 8)
+
+[sub_resource type="RectangleShape2D" id="Rect_20x8"]
+size = Vector2(20, 8)
+
+[sub_resource type="RectangleShape2D" id="Rect_26x8"]
+size = Vector2(26, 8)
+
+[sub_resource type="RectangleShape2D" id="Rect_40x8"]
+size = Vector2(40, 8)
+
+[sub_resource type="RectangleShape2D" id="Rect_16x8"]
+size = Vector2(16, 8)
+
+[sub_resource type="RectangleShape2D" id="Rect_24x10"]
+size = Vector2(24, 10)
+
+[sub_resource type="RectangleShape2D" id="Rect_192x50"]
+size = Vector2(192, 50)
+
+[sub_resource type="RectangleShape2D" id="Rect_44x14"]
+size = Vector2(44, 14)
+
+[sub_resource type="RectangleShape2D" id="Rect_4x128"]
+size = Vector2(4, 128)
+
+[sub_resource type="RectangleShape2D" id="Rect_148x8"]
+size = Vector2(148, 8)
+
+[sub_resource type="RectangleShape2D" id="Rect_24x8"]
+size = Vector2(24, 8)
+
+[node name="ExchangeHall" type="Node2D"]
+script = ExtResource("1_level")
+camera_bounds = Rect2i(-144, -71, 480, 270)
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+color = Color(0.2, 0.22, 0.3, 1)
+
+[node name="Room" type="Sprite2D" parent="."]
+texture = ExtResource("2_exchange_base")
+centered = false
+
+[node name="Lights" type="Node2D" parent="."]
+
+[node name="Moon" type="PointLight2D" parent="Lights"]
+position = Vector2(156, 84)
+color = Color(0.6, 0.7, 1, 1)
+energy = 0.9
+texture = ExtResource("3_light_192")
+
+[node name="Window" type="PointLight2D" parent="Lights"]
+position = Vector2(150, 4)
+color = Color(0.6, 0.7, 1, 1)
+energy = 0.5
+texture = ExtResource("4_light_64")
+
+[node name="DoorGap" type="PointLight2D" parent="Lights"]
+position = Vector2(32, 124)
+color = Color(0.55, 0.62, 0.8, 1)
+energy = 0.4
+texture = ExtResource("4_light_64")
+
+[node name="YSort" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Player" parent="YSort" instance=ExtResource("5_player")]
+position = Vector2(32, 108)
+
+[node name="Torch" type="PointLight2D" parent="YSort/Player"]
+position = Vector2(0, -8)
+color = Color(1, 0.85, 0.6, 1)
+energy = 1.1
+texture = ExtResource("3_light_192")
+
+[node name="Daniel" type="Sprite2D" parent="YSort"]
+position = Vector2(44, 104)
+texture = ExtResource("6_daniel_sheet")
+centered = false
+offset = Vector2(-6, -23)
+hframes = 2
+script = ExtResource("7_ambient_idle")
+
+[node name="Frame" type="Area2D" parent="."]
+position = Vector2(40, 54)
+script = ExtResource("8_exchange_frame")
+prompt_offset = Vector2(0, -46)
+daniel = NodePath("../YSort/Daniel")
+
+[node name="Shape" type="CollisionShape2D" parent="Frame"]
+shape = SubResource("Rect_56x10")
+
+[node name="Rack" type="Area2D" parent="."]
+position = Vector2(85, 54)
+script = ExtResource("9_inspectable")
+prompt_offset = Vector2(0, -46)
+lines = PackedStringArray("Their rack. Lisa and Ari built it out of a filing cabinet and two broken switches. It ran the block network for two years: forty flats, one cable, a lot of arguments.", "Near the bottom there's a little silver L sticker. Lisa put it on the first night it worked.")
+repeat_lines = PackedStringArray("The rack, and the silver L.")
+
+[node name="Shape" type="CollisionShape2D" parent="Rack"]
+shape = SubResource("Rect_18x8")
+
+[node name="Stairs" type="Area2D" parent="."]
+position = Vector2(110, 50)
+script = ExtResource("9_inspectable")
+prompt_offset = Vector2(0, -46)
+lines = PackedStringArray("The stairs up to the switch hall.", "From the sofa you can't see them at all in the dark. Lisa couldn't either, with the smoke. \"i can't really see the stairs.\"")
+repeat_lines = PackedStringArray("The stairs, going up into the dark.")
+
+[node name="Shape" type="CollisionShape2D" parent="Stairs"]
+shape = SubResource("Rect_20x8")
+
+[node name="BatteryDoor" type="Area2D" parent="."]
+position = Vector2(159, 52)
+script = ExtResource("9_inspectable")
+prompt_offset = Vector2(0, -46)
+lines = PackedStringArray("BATTERY ROOM. The sign has melted at one corner. The door is black and doesn't close properly any more.", "Through the gap Ari can see shelves of something that used to be chargers, fused together.", "Ari doesn't go in.")
+repeat_lines = PackedStringArray("Ari doesn't go in.")
+
+[node name="Shape" type="CollisionShape2D" parent="BatteryDoor"]
+shape = SubResource("Rect_26x8")
+
+[node name="Sofa" type="Area2D" parent="."]
+position = Vector2(50, 88)
+script = ExtResource("9_inspectable")
+prompt_offset = Vector2(0, -38)
+lines = PackedStringArray("The sofa. Ari was asleep on it, drunk, that night.", "The scorch marks on the floor stop about a metre away from it. Someone woke Ari up and walked them to the door. Ari remembers her hand on the back of their neck. That's all.")
+repeat_lines = PackedStringArray("The sofa.")
+
+[node name="Shape" type="CollisionShape2D" parent="Sofa"]
+shape = SubResource("Rect_40x8")
+
+[node name="Crate" type="Area2D" parent="."]
+position = Vector2(92, 100)
+script = ExtResource("9_inspectable")
+prompt_offset = Vector2(0, -30)
+lines = PackedStringArray("The crate they used as a table. Three cans, still there. A dead desk lamp. Daniel's, Vera's and someone's.", "One of the cans has a lipstick mark on it. Lena never drank from cans.")
+repeat_lines = PackedStringArray("Three cans.")
+
+[node name="Shape" type="CollisionShape2D" parent="Crate"]
+shape = SubResource("Rect_16x8")
+
+[node name="Exit" type="Area2D" parent="."]
+position = Vector2(32, 118)
+script = ExtResource("10_door")
+prompt_offset = Vector2(0, -32)
+target_scene = "res://scenes/world/telefonimagi.tscn"
+target_spawn = "from_exchange"
+
+[node name="Shape" type="CollisionShape2D" parent="Exit"]
+shape = SubResource("Rect_24x10")
+
+[node name="FromSideDoor" type="Marker2D" parent="."]
+position = Vector2(32, 110)
+script = ExtResource("11_spawn_point")
+id = "from_side_door"
+facing = 1
+
+[node name="Walls" type="StaticBody2D" parent="."]
+
+[node name="BackWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(96, 25)
+shape = SubResource("Rect_192x50")
+
+[node name="SofaBody" type="CollisionShape2D" parent="Walls"]
+position = Vector2(50, 74)
+shape = SubResource("Rect_44x14")
+
+[node name="CrateBody" type="CollisionShape2D" parent="Walls"]
+position = Vector2(92, 90)
+shape = SubResource("Rect_16x8")
+
+[node name="SideLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2, 64)
+shape = SubResource("Rect_4x128")
+
+[node name="SideRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(190, 64)
+shape = SubResource("Rect_4x128")
+
+[node name="FrontLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(9, 122)
+shape = SubResource("Rect_18x8")
+
+[node name="FrontRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(118, 122)
+shape = SubResource("Rect_148x8")
+
+[node name="Doorway" type="CollisionShape2D" parent="Walls"]
+position = Vector2(32, 128)
+shape = SubResource("Rect_24x8")

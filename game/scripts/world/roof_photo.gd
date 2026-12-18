@@ -5,6 +5,15 @@ extends Conversation
 
 
 func run(_player: Player) -> void:
+	if GameState.get_flag("ch2:reed_key") and not GameState.get_flag("ch2:antenna_row"):
+		GameState.set_flag("ch2:antenna_row")
+		await TextBox.say([
+			"Ari takes the photo to the window and looks at the antenna, not the people.",
+			"The mast leans slightly, the way it always did. Follow it down, past Ari's hidden face, past the edge of the roof...",
+			"It points straight at a window on the floor below. The frame room. Third window along.",
+			"Behind the third window is the third row of the frame. Row 3.",
+		])
+		return
 	if not GameState.get_flag("lisa_message"):
 		if GameState.get_flag("photo_seen"):
 			await TextBox.say(["The photo, face down. Ari leaves it."])

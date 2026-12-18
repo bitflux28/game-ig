@@ -226,6 +226,46 @@ const GLOW = 'Color(1.18, 1.15, 1.03, 1)';
     ['FrontLeft', 42, 122, 84, 8], ['FrontRight', 150, 122, 84, 8], ['Doorway', 96, 128, 24, 8]]);
   fs.writeFileSync(path.join(game, 'scenes/interiors/substation.tscn'), S.text());
 }
+// ================================================================ THE EXCHANGE, inside (Chapter Two). The room the five of them used.
+{
+  const S = makeScene();
+  S.root('ExchangeHall', 'Node2D', { script: S.res('Script', 'res://scripts/world/level.gd'), camera_bounds: 'Rect2i(-144, -71, 480, 270)' });
+  S.node('CanvasModulate', 'CanvasModulate', '.', { color: S.C(0.2, 0.22, 0.3) });
+  S.node('Room', 'Sprite2D', '.', { texture: S.res('Texture2D', 'res://assets/interiors/exchange_base.png'), centered: 'false' });
+  S.node('Lights', 'Node2D', '.');
+  const L = (n, x, y, c, e, t) => S.node(n, 'PointLight2D', 'Lights', { position: S.V(x, y), color: S.C(...c), energy: e, texture: S.res('Texture2D', `res://assets/lights/${t}.png`) });
+  L('Moon', 156, 84, [0.6, 0.7, 1.0], 0.9, 'light_192'); L('Window', 150, 4, [0.6, 0.7, 1.0], 0.5, 'light_64');
+  L('DoorGap', 32, 124, [0.55, 0.62, 0.8], 0.4, 'light_64');
+  S.node('YSort', 'Node2D', '.', { y_sort_enabled: 'true' });
+  S.instance('Player', 'YSort', 'res://scenes/actors/player.tscn', { position: S.V(32, 108) });
+  // Ari's torch, a warm pool that moves with them
+  S.node('Torch', 'PointLight2D', 'YSort/Player', { position: S.V(0, -8), color: S.C(1, 0.85, 0.6), energy: 1.1, texture: S.res('Texture2D', 'res://assets/lights/light_192.png') });
+  S.node('Daniel', 'Sprite2D', 'YSort', { position: S.V(44, 104), texture: S.res('Texture2D', 'res://assets/characters/daniel_sheet.png'), centered: 'false', offset: S.V(-6, -23), hframes: 2, script: S.res('Script', 'res://scripts/npc/ambient_idle.gd') });
+
+  S.node('Frame', 'Area2D', '.', { position: S.V(40, 54), script: S.res('Script', 'res://scripts/world/exchange_frame.gd'), prompt_offset: S.V(0, -46), daniel: 'NodePath("../YSort/Daniel")' });
+  S.node('Shape', 'CollisionShape2D', 'Frame', { shape: S.rect(56, 10) });
+  S.inspect('Rack', '.', 85, 54, 18, 8, [
+    'Their rack. Lisa and Ari built it out of a filing cabinet and two broken switches. It ran the block network for two years: forty flats, one cable, a lot of arguments.',
+    'Near the bottom there\'s a little silver L sticker. Lisa put it on the first night it worked.'], { repeat: ['The rack, and the silver L.'], prompt: [0, -46] });
+  S.inspect('Stairs', '.', 110, 50, 20, 8, [
+    'The stairs up to the switch hall.',
+    'From the sofa you can\'t see them at all in the dark. Lisa couldn\'t either, with the smoke. "i can\'t really see the stairs."'], { repeat: ['The stairs, going up into the dark.'], prompt: [0, -46] });
+  S.inspect('BatteryDoor', '.', 159, 52, 26, 8, [
+    'BATTERY ROOM. The sign has melted at one corner. The door is black and doesn\'t close properly any more.',
+    'Through the gap Ari can see shelves of something that used to be chargers, fused together.',
+    'Ari doesn\'t go in.'], { repeat: ['Ari doesn\'t go in.'], prompt: [0, -46] });
+  S.inspect('Sofa', '.', 50, 88, 40, 8, [
+    'The sofa. Ari was asleep on it, drunk, that night.',
+    'The scorch marks on the floor stop about a metre away from it. Someone woke Ari up and walked them to the door. Ari remembers her hand on the back of their neck. That\'s all.'], { repeat: ['The sofa.'], prompt: [0, -38] });
+  S.inspect('Crate', '.', 92, 100, 16, 8, [
+    'The crate they used as a table. Three cans, still there. A dead desk lamp. Daniel\'s, Vera\'s and someone\'s.',
+    'One of the cans has a lipstick mark on it. Lena never drank from cans.'], { repeat: ['Three cans.'], prompt: [0, -30] });
+  S.door('Exit', '.', 32, 118, 24, 10, { scene: 'res://scenes/world/telefonimagi.tscn', spawn: 'from_exchange', prompt: [0, -32] });
+  S.spawn('FromSideDoor', '.', 32, 110, 'from_side_door', 1);
+  S.walls('Walls', [['BackWall', 96, 25, 192, 50], ['SofaBody', 50, 74, 44, 14], ['CrateBody', 92, 90, 16, 8], ['SideLeft', 2, 64, 4, 128], ['SideRight', 190, 64, 4, 128],
+    ['FrontLeft', 9, 122, 18, 8], ['FrontRight', 118, 122, 148, 8], ['Doorway', 32, 128, 24, 8]]);
+  fs.writeFileSync(path.join(game, 'scenes/interiors/exchange_hall.tscn'), S.text());
+}
 // ================================================================ MUM'S KITCHEN (block 12, fifth floor, Pihlaka)
 {
   const S = makeScene();

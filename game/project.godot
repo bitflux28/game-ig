@@ -23,6 +23,7 @@ Hud="*res://scripts/ui/hud.gd"
 Audio="*res://scripts/core/audio.gd"
 SaveGame="*res://scripts/core/save_game.gd"
 Quests="*res://scripts/core/quests.gd"
+Estate="*res://scripts/core/estate.gd"
 Tracker="*res://scripts/ui/tracker.gd"
 DebugOverlay="*res://scenes/ui/debug_overlay.tscn"
 

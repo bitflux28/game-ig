@@ -190,6 +190,64 @@ What is playable now, as a complete first chapter:
 6. **The voicemail:** back at the computer, the "old" folder opens. Ari plays the voicemail. End of Chapter One. The game saves, and free play continues afterwards.
 
 
+### Chapter Two in the game ("Where the Antenna Points"), added 2026-12-18
+
+Follows the voicemail. Two mysteries run side by side and meet in the exchange:
+**who is writing to Ari as Lisa**, and **who goes into the exchange at night**.
+
+**The hook.** The morning after the voicemail, a second message from Lisa's number. This one is
+not Reed's careful capitals. It's lowercase, no full stops, and it uses the name only Lisa ever
+called Ari: *"pliers. stop looking. please. it's better where it is"*. Sent 23:14, a Wednesday.
+
+**Answers (the player works them out):**
+- **The "pliers" message is Martha's.** She found her father's messages to Ari, read Lisa's old
+  thread on the phone, and wrote in Lisa's voice because she knew it was the one thing that would
+  make Ari stop. Not cruelty: she's afraid of the police coming back for a man who no longer knows
+  what year it is. The tell: Reed writes in the mornings, in capitals; he's asleep by nine.
+- **The night visitor is Daniel.** He's searching the exchange for the log Reed hid, before the
+  demolition. He rips out the old lead cable as he goes and sells it to Ron at 3 a.m., signing
+  "R.", so that if anyone looks, it points at the old engineer who still has keys.
+- **The log.** Reed kept the original keycard printout and the backup tape, "where the antenna
+  points". The roof photo is the map: the antenna points at the frame room, row 3.
+
+**What the log says (the twist):**
+```
+21:02 KEMP  in   front        22:44 KEMP  out  front
+21:30 ASH   in   rear         22:47 HART  out  front
+22:31 HART  in   front        22:49 HART  in   front   <- she went back for Daniel
+22:40 ASH   out  rear  <- already gone      22:52 ASH in rear / 22:53 ASH out rear
+```
+Daniel went back in at 22:52, for one minute. For her, or for the phones? He says it was for her.
+The log can't say, and neither, some nights, can he. He froze; Ari got on a tram. The same thing.
+
+**Beats (the journal follows them):**
+1. The "pliers" message. Who else knew that name?
+2. Lena: only Lisa used it, in everything she wrote. Her texts. Whoever has her phone can read
+   them. And Vera is back in town, at the library, asking about the fire.
+3. Vera (Market Square, by the library): she requested VP-0471. She's writing about the sale.
+   "I wrote you out of that report, Kemp. You were at the payphone. I saw you." Ari can deny it or
+   not. She asks who has been going in at night.
+4. The night visitor: the garage barrier on the Quay logs Daniel's car leaving at 02:31 on the
+   nights Ron bought cable. (The site camera, Gary and Ron's "R." are supporting clues.)
+5. Daniel (the Quay, outside Harbour Tower): charming, then cornered. Reed kept a log; Daniel
+   wants it. "Your card's on it too, boss. 22:44, out the front." He offers €500 for it.
+6. Martha (Pihlaka pharmacy): confronted with the 23:14 time, she admits the message. Tired,
+   furious, honest. She lets Ari see her father.
+7. Reed, lucid for a few minutes at the bus stop: "Where the antenna points." He gives Ari his key
+   to the side door of the exchange.
+8. The roof photo at home: the antenna points down at the frame room's third window. Row 3.
+9. The exchange, at night. The sofa, the battery room, the stairs Lisa couldn't see, Lisa's first L
+   inside, and row 3 of the frame: a biscuit tin with the printout and the tape. Daniel arrives.
+10. The choice, with the log in Ari's hand:
+   - **The Record:** give it to Vera. She publishes it, her own part included. Reed's name cleared,
+     too late for him to know. Daniel loses everything. Ari's name is in the paper.
+   - **The Quiet Version:** take it to Reed and Martha. Ari reads it to him; he says "And how is the
+     network running, Kemp?" The public record stays wrong.
+   - **Anne Decides:** give it to Lisa's mother. She reads it at Mum's kitchen table. What she does
+     with it is hers.
+   - **Your Own Version:** give it to Daniel, or burn it. The last tram passes under Ari's window.
+   Every ending closes on the voicemail, and then one last message from Lisa's number, from Reed.
+
 ### The older version (kept for reference)
 
 ### The core truth (the "spine" the player reconstructs)

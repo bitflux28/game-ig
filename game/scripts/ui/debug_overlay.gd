@@ -218,4 +218,5 @@ func _capture() -> void:
 		clues.append(clue.id)
 	print("time ", Clock.format_day_time(), " | clues ", clues)
 	print("money ", GameState.format_money(GameState.money), " | pockets ", items, " | jobs ", GameState.flags.keys().filter(func(k: String) -> bool: return k.begins_with("job:")).map(func(k: String) -> String: return k + "=" + str(GameState.flags[k])), " | textbox open ", TextBox.is_open())
+	print("story ", GameState.flags.keys().filter(func(k: String) -> bool: return k.begins_with("ch2:") or k.begins_with("chapter") or k.begins_with("own:") or k in ["called_lisa", "rent_paid"]).map(func(k: String) -> String: return k + "=" + str(GameState.flags[k])), " | objective: ", Quests.main_objective())
 	get_tree().quit()

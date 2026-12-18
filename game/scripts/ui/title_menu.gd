@@ -22,7 +22,7 @@ func _ready() -> void:
 	ui.add_child(title)
 	var sub := Label.new()
 	sub.theme_type_variation = "DimLabel"
-	sub.text = "Chapter One"
+	sub.text = "Chapters One and Two"
 	sub.position = Vector2(262, 84)
 	ui.add_child(sub)
 	_list = MenuList.new()

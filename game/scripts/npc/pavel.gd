@@ -50,7 +50,25 @@ func run(_player: Player) -> void:
 				"Here's the twenty-five. And while I have you, the rent. Next week is all right. I'd rather not have to write another letter.",
 			], "Paul")
 		"paid":
+			if GameState.has_item("rent_letter") and not GameState.get_flag("rent_paid"):
+				await _rent()
+				return
 			if GameState.get_flag("lisa_message"):
 				await TextBox.say(["You've been up and down the stairs a lot today. Is everything all right? You can say if it isn't."], "Paul")
 			else:
 				await TextBox.say(["The intercom's been fine. I keep expecting it not to be."], "Paul")
+
+
+## The rent: €120, a month late. Ari can pay once the money's there.
+func _rent() -> void:
+	if not GameState.can_afford(12000):
+		await TextBox.say(["The rent, Ari. A hundred and twenty. I know it's not a good time. It's never a good time. Friday?"], "Paul")
+		return
+	var pick: int = await TextBox.choose(["Pay the rent (€120).", "Friday. I promise."], "Paul is holding the rent book.", "Paul", 1)
+	if pick != 0:
+		await TextBox.say(["Friday, then. I'll write it in pencil."], "Paul")
+		return
+	GameState.spend(12000)
+	GameState.remove_item("rent_letter")
+	GameState.set_flag("rent_paid")
+	await TextBox.say(["(He writes it in the book in ink, very carefully.) Thank you. You don't know how much I hate the letters."], "Paul")
