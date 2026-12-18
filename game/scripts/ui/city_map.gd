@@ -27,7 +27,7 @@ const DISTRICTS := [
 	{"id": "turuplats", "name": "Market Square", "rect": Rect2i(136, 112, 148, 58), "fill": Color("#4a3a2a"), "stop": Vector2i(200, 140),
 		"text": "Turuplats, the centre. Shops, the library, the bank, the Three Cats bar. Busy by day, hollow at night."},
 	{"id": "telefonimagi", "name": "Telephone Hill", "rect": Rect2i(296, 128, 110, 50), "fill": Color("#2f3f36"), "stop": Vector2i(330, 150),
-		"text": "Telefonimägi. The city exchange, 1964, on the one hill south of the centre. Ari doesn't go there."},
+		"text": "Telefonimägi. The city exchange, 1964, on the one hill south of the centre. Ari hasn't been back in eight years."},
 	{"id": "pihlaka", "name": "Pihlaka", "rect": Rect2i(36, 198, 408, 30), "fill": Color("#34363c"), "stop": Vector2i(330, 212),
 		"text": "Nine-storey blocks, wind, playgrounds. Mum lives on the fifth floor of block 12. End of Line 4."},
 	{"id": "the_quay", "name": "The Quay", "rect": Rect2i(136, 54, 132, 40), "fill": Color("#2c3a4c"), "stop": Vector2i(200, 74),

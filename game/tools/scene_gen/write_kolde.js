@@ -25,7 +25,7 @@ K.decals([
 const SODIUM = [1, 0.58, 0.22];
 K.lights([
   ['LampWest', 157, 100, SODIUM, 1.7, 'light_192', 'narrow_long', 0.9, {}],
-  ['LampYard', 297, 40, SODIUM, 1.4, 'light_192', null, 0, {}],
+  ['LampYard', 247, 40, SODIUM, 1.4, 'light_192', null, 0, {}],
   ['LampDepot', 607, 100, SODIUM, 1.7, 'light_192', 'narrow_long', 0.9, {}],
   ['LampScrap', 867, 100, SODIUM, 1.6, 'light_192', 'narrow_long', 0.9, { flicker: 'true', flicker_rate: 0.15 }],
   ['FactoryGlass', 712, 84, [1, 0.8, 0.5], 0.8, 'light_96', 'wide_long', 0.4, {}],
@@ -34,8 +34,8 @@ K.lights([
 ]);
 K.ysort(330, 116);
 K.lamp('LampWest', 150); K.lamp('LampDepot', 600); K.lamp('LampScrap', 860);
-K.prop('LampYard', 'props/streetlamp', 290, 61, [-3, -42], [4, 3], [1, -1]);
-K.prop('Silos', 'props/silos', 288, 28, [-32, -150], [56, 6], [0, -3]);
+K.prop('LampYard', 'props/streetlamp', 240, 61, [-3, -42], [4, 3], [1, -1]);
+K.prop('Silos', 'props/silos', 288, 88, [-32, -88], [56, 6], [0, -3]);
 K.prop('WagonA', 'props/freight_wagon', 200, 58, [-32, -26], [60, 6], [0, -3]);
 K.prop('WagonB', 'props/freight_wagon', 360, 42, [-32, -26], [60, 6], [0, -3]);
 K.prop('DrumA', 'props/cable_drum', 180, 90, [-10, -17], [16, 4]);
@@ -63,7 +63,7 @@ S.node('Doors', 'Node2D', '.');
 S.door('WarehouseDoor', 'Doors', 104, 100, 16, 10, { locked: ['Warehouse 3. TO LET. The sign is older than the lock.'], prompt: [0, -36] });
 S.door('DepotDoor', 'Doors', 504, 100, 16, 10, { locked: ['The depot. Through the gap in the shutter: trams asleep in rows, pantographs down, like horses.'], prompt: [0, -36] });
 S.door('FactoryDoor', 'Doors', 648, 100, 16, 10, { locked: ['Kolde Cable. Night shift in, day shift out. A machine inside winds copper all day and nobody looks at it.'], prompt: [0, -36] });
-S.inspect('SilosLook', 'Doors', 288, 34, 40, 8, ['The grain silos. Empty for twenty years. Kids climb them in summer and somebody always has to be fetched down.', 'Someone has painted HELLO in letters two metres high, very neatly, near the top.'], { prompt: [0, -40], repeat: ['HELLO, two metres high.'] });
+S.inspect('SilosLook', 'Doors', 288, 94, 40, 8, ['The grain silos. Empty for twenty years. Kids climb them in summer and somebody always has to be fetched down.', 'Someone has painted HELLO in letters two metres high, very neatly, near the top.'], { prompt: [0, -40], repeat: ['HELLO, two metres high.'] });
 S.inspect('WagonLook', 'Doors', 200, 64, 50, 8, ['A freight wagon on a siding, rust and chalk. Somebody has drawn a cat on it.', 'The cat has been here longer than the wagon\'s last journey.'], { prompt: [0, -36], repeat: ['The chalk cat.'] });
 S.inspect('TunnelLook', 'Doors', 560, 110, 24, 8, ['A steel door in the depot wall, painted shut: CABLE TUNNEL 4. NO ACCESS.', 'Ari has been told about these tunnels. By whom, Ari can\'t remember. That\'s not true. Ari can.'], { prompt: [0, -40], repeat: ['CABLE TUNNEL 4.'] });
 K.stop('TramStop', 'Doors', 330, ['Line 2: Kolde. To Market Square; to the Quay.'],

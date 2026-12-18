@@ -1194,13 +1194,13 @@ tramArt('#c9a22a', '#9a7a1a', 'props/tram_line2.png');
 }
 // ---- Telephone Hill
 // the radio relay tower: a lattice mast with dishes and red aviation lights (on the glow layer; blink.gd flashes them)
-withGlow(40, 190, 'props/relay_tower.png', () => {
-  ellipse(20, 187, 16, 3, P.shadowA);
-  for (let y = 8; y < 188; y++) { const half = Math.round(4 + (y - 8) * 0.07); px(20 - half, y, '#8a949b'); px(20 + half, y, '#5f686f'); }
-  for (let y = 12; y < 186; y += 10) { const h1 = Math.round(4 + (y - 8) * 0.07), h2 = Math.round(4 + (y + 2) * 0.07); line(20 - h1, y, 20 + h2, y + 10, '#6a747b'); line(20 + h1, y, 20 - h2, y + 10, '#6a747b'); hline(20 - h1, 20 + h1, y, '#7a848b'); }
+withGlow(40, 94, 'props/relay_tower.png', () => {
+  ellipse(20, 91, 16, 3, P.shadowA);
+  for (let y = 8; y < 92; y++) { const half = Math.round(3 + (y - 8) * 0.14); px(20 - half, y, '#8a949b'); px(20 + half, y, '#5f686f'); }
+  for (let y = 12; y < 90; y += 8) { const h1 = Math.round(3 + (y - 8) * 0.14), h2 = Math.round(3 + (y) * 0.14); line(20 - h1, y, 20 + h2, y + 8, '#6a747b'); line(20 + h1, y, 20 - h2, y + 8, '#6a747b'); hline(20 - h1, 20 + h1, y, '#7a848b'); }
   vline(20, 0, 8, '#8a949b');
-  for (const [dy, dx] of [[40, -9], [70, 9], [95, -11]]) { ellipse(20 + dx, dy, 4, 5, '#c9c2b0'); ellipse(20 + dx + (dx < 0 ? -1 : 1), dy, 2, 3, '#8a8478'); }
-  EMIT = 1; for (const y of [0, 60, 120]) { const h = Math.round(4 + Math.max(0, y - 8) * 0.07); rect(20 - h - 1, y, 2, 2, '#ff3a2a'); rect(20 + h, y, 2, 2, '#ff3a2a'); } EMIT = 0;
+  for (const [dy, dx] of [[22, -8], [40, 9], [56, -11]]) { ellipse(20 + dx, dy, 4, 5, '#c9c2b0'); ellipse(20 + dx + (dx < 0 ? -1 : 1), dy, 2, 3, '#8a8478'); }
+  EMIT = 1; for (const y of [1, 31, 61]) { const h = Math.round(3 + Math.max(0, y - 8) * 0.14); rect(20 - h - 1, y, 2, 2, '#ff3a2a'); rect(20 + h, y, 2, 2, '#ff3a2a'); } EMIT = 0;
 });
 // the developer's hoarding in front of the exchange (256x34): printed towers, KALDMAA, EXCHANGE LOFTS, a gate
 prop(256, 34, () => {
@@ -1235,13 +1235,13 @@ prop(10, 34, () => { hline(2, 7, 33, P.shadowA); vline(4, 8, 33, '#1b2025'); vli
 decal(47, 7, () => { rect(0, 0, 47, 7, '#3a2a20'); text('KOLDE CABLE', 2, 1, '#e7c48e'); }, 'sign_cable.png');
 decal(47, 7, () => { rect(0, 0, 47, 7, '#2a2d33'); text('SCRAP METAL', 2, 1, '#c9c2b0'); text('CASH', 32, 1, '#e9c25a'); }, 'sign_scrap.png');
 // grain silos (two tall concrete cylinders, 64x150), seen behind the yard
-prop(64, 150, () => {
+prop(64, 88, () => {
   for (const cx of [16, 46]) {
-    for (let y = 12; y < 148; y++) for (let x = -14; x <= 14; x++) { const t = (x + 14) / 28; px(cx + x, y, t < 0.15 ? '#3a3f44' : t < 0.5 ? '#6a6f76' : t < 0.85 ? '#5a5f66' : '#3a3f44'); }
-    ellipse(cx, 12, 14, 4, '#7a7f86'); for (let y = 30; y < 148; y += 22) hline(cx - 14, cx + 14, y, '#4a4f57');
-    vline(cx + 10, 14, 146, '#2a2d33');
+    for (let y = 12; y < 86; y++) for (let x = -14; x <= 14; x++) { const t = (x + 14) / 28; px(cx + x, y, t < 0.15 ? '#3a3f44' : t < 0.5 ? '#6a6f76' : t < 0.85 ? '#5a5f66' : '#3a3f44'); }
+    ellipse(cx, 12, 14, 4, '#7a7f86'); for (let y = 28; y < 86; y += 16) hline(cx - 14, cx + 14, y, '#4a4f57');
+    vline(cx + 10, 14, 84, '#2a2d33');
   }
-  rect(28, 20, 8, 6, '#4a4f57'); text('KOLDE', 4, 60, '#8a8f88');
+  rect(28, 20, 8, 6, '#4a4f57'); text('KOLDE', 22, 44, '#8a8f88');
 }, 'silos.png');
 // a freight wagon on a siding (64x26), rust brown, with a chalk number
 prop(64, 26, () => {

@@ -274,7 +274,7 @@ Frames are rendered frames; presses count physics ticks (60/s). At 300 fps, 600 
 - `tools/test/hill_sitecam.json`: the timelapse page gives `battery_door`; the map opens on Telephone Hill.
 - Walking off Kolde's west end lands on the Quay at (930,112). Bus 17 from Pihlaka lands on Telephone Hill at 11:01, and the arrival thought shows.
 - Regressions: `full_slice` €63.40 `menu_board=paid`, `buzz_me_in` €48.40 `buzz_me_in=paid`.
-- Screenshots looked at: Telephone Hill, the depot, the railyard, Harbour Tower and the marina. Fixed from them: the yard gravel's oil stains repeated in a grid (now plain gravel), the TRAM DEPOT sign was clipped, Line 2 stops showed a "4".
+- Screenshots looked at: Telephone Hill, the depot, the railyard, Harbour Tower and the marina. Fixed from them: the yard gravel's oil stains repeated in a grid (now plain gravel), the TRAM DEPOT sign was clipped, Line 2 stops showed a "4". Then: the relay tower and silos were cut off by the top of the screen (redrawn shorter so all of them shows, tower lights included), and the Quay plaza and the hill alley had black gaps at the back (filled, with a glass pavilion and a brick end wall). `tram_to_pihlaka.json` now presses down twice, since Telephone Hill sits between.
 
 ### Not tested
 - Gary's, Ron's and the minor characters' lines past the first; the lights refusal; the weighbridge, barrier, marina webcam and time server pages; the Quay → Kolde walk; the tram rides from the new stops; trams and walkers over a long session.

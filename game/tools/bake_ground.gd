@@ -112,9 +112,9 @@ const PIHLAKA_MAP := [
 
 ## M8 districts. Legend extras: ~ water, # quay edge, q modern paving, b rail ballast, g yard gravel.
 const HILL_MAP := [
-	"%%%%%%%%%%%%                                      %%%%%%%%%%",
-	"%%%%%%%%%%%%                                      %%%%%%%%%%",
-	"%%%%::%%%%%%                                      %%%%%%%%%%",
+	"%%%%%%%%%%%%                       ggggg          %%%%%%%%%%",
+	"%%%%%%%%%%%%                       ggggg          %%%%%%%%%%",
+	"%%%%::%%%%%%                       ggggg          %%%%%%%%%%",
 	"%%%::::%%%%%                       ggggg          %%%%::%%%%",
 	"%%::::::%%%%                       ggggg          %%%::::%%%",
 	"%%%::::%%%%%                       ggggg          %%::::::%%",
@@ -152,9 +152,9 @@ const KOLDE_MAP := [
 ]
 
 const QUAY_MAP := [
-	"                                                            ",
-	"                                                            ",
-	"                                                            ",
+	"                         qqqqqqqqqq                         ",
+	"                         qqqqqqqqqq                         ",
+	"                         qqqqqqqqqq                         ",
 	"                         qqqqqqqqqq                         ",
 	"                         qqqqqqqqqq                         ",
 	"                         qqqqqqqqqq                         ",

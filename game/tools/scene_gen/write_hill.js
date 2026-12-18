@@ -12,6 +12,7 @@ K.root('Telefonimagi', 'telefonimagi', [0.8, 0.84, 0.97]);
 K.buildings([
   ['ServiceHut', 192, 96, { wall: 'concrete', roof: 'flat', ground: 'r.ss.r', floors: ['w.w.w.'], cornice: false, side_left: true }],
   ['Exchange', 288, 96, { wall: 'beige', roof: 'flat', ground: '.bbb.bbDbb.bbb.b.', floors: ['bwbbb.bbwbb.bbbwb', 'b.b.b.b.b.b.b.b.b'], side_right: true }],
+  ['AlleyEnd', 560, 44, { wall: 'brick', roof: 'flat', ground: '..w..', floors: ['w...w'], cornice: false }],
   ['AnnexB', 640, 96, { wall: 'concrete', roof: 'flat', ground: 'w.CCrCC.w.', floors: ['w.w.w.w.w.', 'w.w.w.w.w.'], cornice: false, side_left: true, side_right: true }],
 ]);
 K.decals([
@@ -27,12 +28,12 @@ K.lights([
   ['LampEast', 767, 100, [1, 0.74, 0.43], 1.4, 'light_192', 'narrow_long', 0.8, { flicker: 'true', flicker_rate: 0.1 }],
   ['AnnexGlass', 704, 84, [0.75, 0.9, 1], 0.7, 'light_96', 'wide_long', 0.4, {}],
   ['Payphone', 580, 80, [0.95, 0.92, 0.6], 0.5, 'light_48', null, 0, {}],
-  ['TowerTop', 96, 0, [1, 0.25, 0.2], 0.6, 'light_64', null, 0, { flicker: 'true', flicker_rate: 0.5 }],
+  ['TowerTop', 96, 2, [1, 0.25, 0.2], 0.6, 'light_64', null, 0, { flicker: 'true', flicker_rate: 0.5 }],
   ['TramStopSign', 240, 95, [0.92, 0.89, 0.78], 0.35, 'light_32', null, 0, {}],
 ]);
 K.ysort(240, 116);
 K.lamp('LampWest', 260); K.lamp('LampEast', 760);
-K.glowProp('RelayTower', 'props/relay_tower', 96, 74, [-20, -190], [16, 6], [0, -3], true);
+K.glowProp('RelayTower', 'props/relay_tower', 96, 92, [-20, -94], [16, 6], [0, -3], true);
 K.prop('Hoarding', 'props/hoarding', 296, 112, [0, -34], [256, 6], [128, -3]);
 K.glowProp('PayphoneProp', 'props/payphone', 580, 104, [-7, -34], [8, 4], [0, -2]);
 K.prop('TramStopSign', 'props/tram_stop_sign', 240, 123, [-5, -33], [4, 3], [0, -1]);
@@ -56,7 +57,7 @@ S.inspect('HoardingLook', 'Doors', 340, 118, 40, 8, ['EXCHANGE LOFTS. 2028. Glas
 S.inspect('PayphoneLook', 'Doors', 580, 110, 14, 8, ['A payphone. Who still keeps payphones?', 'The city, apparently. Coins or card. The receiver is cold and smells of rain.',
   'Ari puts it back on the hook carefully, like it might mind.'], { prompt: [0, -44], repeat: ['The payphone outside the exchange. Ari doesn\'t pick it up.'] });
 S.inspect('VaultLook', 'Doors', 598, 82, 20, 8, ['A cable vault hatch, chained. Under it: the tunnels that carried every phone line in the city, once.', 'The chain is new. The padlock is newer.'], { prompt: [0, -28], repeat: ['A new padlock on an old hatch.'] });
-S.inspect('TowerLook', 'Doors', 96, 80, 20, 8, ['The relay tower. As a kid Ari could see its red lights from the bedroom window in Pihlaka.', 'Mr Reed said it talked to Helsinki. It talks to a phone company in Helsinki now.'], { prompt: [0, -40], repeat: ['Red lights, slow, like breathing.'] });
+S.inspect('TowerLook', 'Doors', 96, 98, 20, 8, ['The relay tower. As a kid Ari could see its red lights from the bedroom window in Pihlaka.', 'Mr Reed said it talked to Helsinki. It talks to a phone company in Helsinki now.'], { prompt: [0, -40], repeat: ['Red lights, slow, like breathing.'] });
 S.door('HutDoor', 'Doors', 200, 100, 16, 10, { locked: ['TELECOM SERVICE. Rust on the hinges, a new lock.'], prompt: [0, -36] });
 S.door('AnnexDoor', 'Doors', 712, 100, 16, 10, { locked: ['Annex B. A badge reader. Gary is the badge reader, mostly.'], prompt: [0, -36] });
 K.stop('TramStop', 'Doors', 240, ['Line 4: Telephone Hill. To Market Square and Kaaru; to Pihlaka.'],

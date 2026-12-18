@@ -13,6 +13,7 @@ K.root('TheQuay', 'the_quay', [0.82, 0.88, 1.0]);
 K.buildings([
   ['Sadam', 0, 96, { wall: 'brick', roof: 'flat', ground: 'HHHdHHH.HHH', floors: ['p.p.p.p.p.p'], cornice: false }],
   ['KaldmaaHQ', 176, 96, { wall: 'concrete', roof: 'flat', ground: 'CCCCCCgCCCCCCC', floors: [OFFICE14, OFFICE14, OFFICE14, OFFICE14, OFFICE14], cornice: false, side_right: true }],
+  ['Pavilion', 400, 40, { wall: 'concrete', roof: 'flat', ground: 'CCCCCCCCCC', floors: ['pppppppppp'], cornice: false }],
   ['HarbourTower', 560, 96, { wall: 'concrete', roof: 'flat', ground: 'CCCCCgCCCCCCC', floors: [OFFICE13, OFFICE13, OFFICE13, OFFICE13, OFFICE13, OFFICE13], cornice: false, side_left: true }],
   ['Garage', 768, 96, { wall: 'concrete', roof: 'flat', ground: 'GG.ss.GGssGG', floors: ['wwwwwwwwwwww', 'wwwwwwwwwwww'], cornice: false, window_lights: false }],
 ]);

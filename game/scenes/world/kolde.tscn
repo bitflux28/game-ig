@@ -301,7 +301,7 @@ reflection_texture = ExtResource("21_reflection_narrow_long")
 reflection_strength = 0.9
 
 [node name="LampYard" type="PointLight2D" parent="Lights"]
-position = Vector2(297, 40)
+position = Vector2(247, 40)
 color = Color(1, 0.58, 0.22, 1)
 energy = 1.4
 texture = ExtResource("20_light_192")
@@ -396,7 +396,7 @@ position = Vector2(1, -1)
 shape = SubResource("Rect_4x3")
 
 [node name="LampYard" type="Sprite2D" parent="YSort"]
-position = Vector2(290, 61)
+position = Vector2(240, 61)
 texture = ExtResource("26_streetlamp")
 centered = false
 offset = Vector2(-3, -42)
@@ -408,10 +408,10 @@ position = Vector2(1, -1)
 shape = SubResource("Rect_4x3")
 
 [node name="Silos" type="Sprite2D" parent="YSort"]
-position = Vector2(288, 28)
+position = Vector2(288, 88)
 texture = ExtResource("27_silos")
 centered = false
-offset = Vector2(-32, -150)
+offset = Vector2(-32, -88)
 
 [node name="Body" type="StaticBody2D" parent="YSort/Silos"]
 
@@ -740,7 +740,7 @@ locked_lines = PackedStringArray("Kolde Cable. Night shift in, day shift out. A 
 shape = SubResource("Rect_16x10")
 
 [node name="SilosLook" type="Area2D" parent="Doors"]
-position = Vector2(288, 34)
+position = Vector2(288, 94)
 script = ExtResource("41_inspectable")
 prompt_offset = Vector2(0, -40)
 lines = PackedStringArray("The grain silos. Empty for twenty years. Kids climb them in summer and somebody always has to be fetched down.", "Someone has painted HELLO in letters two metres high, very neatly, near the top.")
