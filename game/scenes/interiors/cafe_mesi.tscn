@@ -1,0 +1,269 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/level.gd" id="1_level"]
+[ext_resource type="Texture2D" path="res://assets/interiors/cafe_mesi_base.png" id="2_cafe_mesi_base"]
+[ext_resource type="Texture2D" path="res://assets/interiors/cafe_mesi_glow.png" id="3_cafe_mesi_glow"]
+[ext_resource type="Script" path="res://scripts/world/flag_sprite.gd" id="4_flag_sprite"]
+[ext_resource type="Texture2D" path="res://assets/decals/panel_open.png" id="5_panel_open"]
+[ext_resource type="Texture2D" path="res://assets/lights/light_128.png" id="6_light_128"]
+[ext_resource type="Texture2D" path="res://assets/lights/light_64.png" id="7_light_64"]
+[ext_resource type="Texture2D" path="res://assets/lights/light_32.png" id="8_light_32"]
+[ext_resource type="PackedScene" path="res://scenes/actors/player.tscn" id="9_player"]
+[ext_resource type="Texture2D" path="res://assets/characters/ulle_sheet.png" id="10_ulle_sheet"]
+[ext_resource type="Script" path="res://scripts/npc/ambient_idle.gd" id="11_ambient_idle"]
+[ext_resource type="Texture2D" path="res://assets/interiors/cafe_counter.png" id="12_cafe_counter"]
+[ext_resource type="Texture2D" path="res://assets/interiors/cafe_counter_glow.png" id="13_cafe_counter_glow"]
+[ext_resource type="Script" path="res://scripts/npc/ulle.gd" id="14_ulle"]
+[ext_resource type="Script" path="res://scripts/jobs/menu_board_panel.gd" id="15_menu_board_panel"]
+[ext_resource type="Texture2D" path="res://assets/puzzles/menu_mesi.png" id="16_menu_mesi"]
+[ext_resource type="Texture2D" path="res://assets/puzzles/menu_mesi_paper.png" id="17_menu_mesi_paper"]
+[ext_resource type="Script" path="res://scripts/world/inspectable.gd" id="18_inspectable"]
+[ext_resource type="Script" path="res://scripts/world/door.gd" id="19_door"]
+[ext_resource type="Script" path="res://scripts/world/spawn_point.gd" id="20_spawn_point"]
+
+[sub_resource type="CanvasItemMaterial" id="Mat_unshaded"]
+light_mode = 1
+
+[sub_resource type="RectangleShape2D" id="Rect_24x10"]
+size = Vector2(24, 10)
+
+[sub_resource type="RectangleShape2D" id="Rect_16x8"]
+size = Vector2(16, 8)
+
+[sub_resource type="RectangleShape2D" id="Rect_18x8"]
+size = Vector2(18, 8)
+
+[sub_resource type="RectangleShape2D" id="Rect_14x10"]
+size = Vector2(14, 10)
+
+[sub_resource type="RectangleShape2D" id="Rect_20x6"]
+size = Vector2(20, 6)
+
+[sub_resource type="RectangleShape2D" id="Rect_10x8"]
+size = Vector2(10, 8)
+
+[sub_resource type="RectangleShape2D" id="Rect_192x44"]
+size = Vector2(192, 44)
+
+[sub_resource type="RectangleShape2D" id="Rect_70x4"]
+size = Vector2(70, 4)
+
+[sub_resource type="RectangleShape2D" id="Rect_64x12"]
+size = Vector2(64, 12)
+
+[sub_resource type="RectangleShape2D" id="Rect_4x20"]
+size = Vector2(4, 20)
+
+[sub_resource type="RectangleShape2D" id="Rect_40x12"]
+size = Vector2(40, 12)
+
+[sub_resource type="RectangleShape2D" id="Rect_4x128"]
+size = Vector2(4, 128)
+
+[sub_resource type="RectangleShape2D" id="Rect_20x8"]
+size = Vector2(20, 8)
+
+[sub_resource type="RectangleShape2D" id="Rect_148x8"]
+size = Vector2(148, 8)
+
+[sub_resource type="RectangleShape2D" id="Rect_24x8"]
+size = Vector2(24, 8)
+
+[node name="CafeMesi" type="Node2D"]
+script = ExtResource("1_level")
+camera_bounds = Rect2i(-144, -71, 480, 270)
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+color = Color(0.72, 0.68, 0.66, 1)
+
+[node name="Room" type="Sprite2D" parent="."]
+texture = ExtResource("2_cafe_mesi_base")
+centered = false
+
+[node name="Glow" type="Sprite2D" parent="."]
+modulate = Color(1.18, 1.15, 1.03, 1)
+material = SubResource("Mat_unshaded")
+texture = ExtResource("3_cafe_mesi_glow")
+centered = false
+
+[node name="PanelOpen" type="Sprite2D" parent="."]
+position = Vector2(150, 14)
+centered = false
+script = ExtResource("4_flag_sprite")
+flag = "job:menu_board"
+value = "opened"
+values_also = PackedStringArray("logged_in", "fixed", "paid")
+texture_on = ExtResource("5_panel_open")
+
+[node name="Lights" type="Node2D" parent="."]
+
+[node name="PendantA" type="PointLight2D" parent="Lights"]
+position = Vector2(40, 60)
+color = Color(1, 0.78, 0.5, 1)
+energy = 0.8
+texture = ExtResource("6_light_128")
+
+[node name="PendantB" type="PointLight2D" parent="Lights"]
+position = Vector2(120, 60)
+color = Color(1, 0.78, 0.5, 1)
+energy = 0.8
+texture = ExtResource("6_light_128")
+
+[node name="CakeCase" type="PointLight2D" parent="Lights"]
+position = Vector2(110, 24)
+color = Color(1, 0.9, 0.7, 1)
+energy = 0.4
+texture = ExtResource("7_light_64")
+
+[node name="Register" type="PointLight2D" parent="Lights"]
+position = Vector2(149, 50)
+color = Color(1, 0.85, 0.6, 1)
+energy = 0.3
+texture = ExtResource("8_light_32")
+
+[node name="YSort" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Player" parent="YSort" instance=ExtResource("9_player")]
+position = Vector2(32, 108)
+
+[node name="Ulle" type="Sprite2D" parent="YSort"]
+position = Vector2(128, 64)
+texture = ExtResource("10_ulle_sheet")
+centered = false
+offset = Vector2(-6, -23)
+hframes = 2
+script = ExtResource("11_ambient_idle")
+
+[node name="Counter" type="Sprite2D" parent="YSort"]
+position = Vector2(100, 78)
+texture = ExtResource("12_cafe_counter")
+centered = false
+offset = Vector2(0, -30)
+
+[node name="Glow" type="Sprite2D" parent="YSort/Counter"]
+modulate = Color(1.18, 1.15, 1.03, 1)
+material = SubResource("Mat_unshaded")
+texture = ExtResource("13_cafe_counter_glow")
+centered = false
+offset = Vector2(0, -30)
+
+[node name="UlleTalk" type="Area2D" parent="."]
+position = Vector2(132, 86)
+script = ExtResource("14_ulle")
+prompt_offset = Vector2(0, -46)
+
+[node name="Shape" type="CollisionShape2D" parent="UlleTalk"]
+shape = SubResource("Rect_24x10")
+
+[node name="MenuPanel" type="Area2D" parent="."]
+position = Vector2(157, 52)
+script = ExtResource("15_menu_board_panel")
+prompt_offset = Vector2(0, -34)
+puzzle_texture = ExtResource("16_menu_mesi")
+hint_texture = ExtResource("17_menu_mesi_paper")
+
+[node name="Shape" type="CollisionShape2D" parent="MenuPanel"]
+shape = SubResource("Rect_16x8")
+
+[node name="RaulPhoto" type="Area2D" parent="."]
+position = Vector2(22, 50)
+script = ExtResource("18_inspectable")
+prompt_offset = Vector2(0, -40)
+lines = PackedStringArray("A framed photo. A boy in a green football kit, holding a cup over his head with both hands.", "Written on the mount: \"Raul, no. 17, champions 2019\".")
+repeat_lines = PackedStringArray("Raul, no. 17, champions 2019.")
+gives_clue = "raul_pin"
+
+[node name="Shape" type="CollisionShape2D" parent="RaulPhoto"]
+shape = SubResource("Rect_18x8")
+
+[node name="PaperMenu" type="Area2D" parent="."]
+position = Vector2(112, 86)
+script = ExtResource("18_inspectable")
+prompt_offset = Vector2(0, -36)
+lines = PackedStringArray("The paper menu, hand-written, taped to the counter since the power cut.", "HONEY at the top, then a line. Coffee 2.20. Tea 1.80. Pastry 1.50. Soup 4.50. In that order.")
+repeat_lines = PackedStringArray("Coffee, tea, pastry, soup.")
+sets_flag = "read_paper_menu"
+
+[node name="Shape" type="CollisionShape2D" parent="PaperMenu"]
+shape = SubResource("Rect_14x10")
+
+[node name="Cakes" type="Area2D" parent="."]
+position = Vector2(110, 50)
+script = ExtResource("18_inspectable")
+prompt_offset = Vector2(0, -30)
+lines = PackedStringArray("Three slices of cinnamon twist and a cake nobody has explained.")
+
+[node name="Shape" type="CollisionShape2D" parent="Cakes"]
+shape = SubResource("Rect_20x6")
+
+[node name="Calendar" type="Area2D" parent="."]
+position = Vector2(41, 50)
+script = ExtResource("18_inspectable")
+prompt_offset = Vector2(0, -40)
+lines = PackedStringArray("A calendar from a tyre shop. Every Tuesday is circled. Nobody knows why, including Ülle.")
+
+[node name="Shape" type="CollisionShape2D" parent="Calendar"]
+shape = SubResource("Rect_10x8")
+
+[node name="Exit" type="Area2D" parent="."]
+position = Vector2(32, 118)
+script = ExtResource("19_door")
+prompt_offset = Vector2(0, -32)
+target_scene = "res://scenes/world/kaaru_street.tscn"
+target_spawn = "from_cafe"
+
+[node name="Shape" type="CollisionShape2D" parent="Exit"]
+shape = SubResource("Rect_24x10")
+
+[node name="FromStreet" type="Marker2D" parent="."]
+position = Vector2(32, 112)
+script = ExtResource("20_spawn_point")
+id = "from_street"
+facing = 1
+
+[node name="Walls" type="StaticBody2D" parent="."]
+
+[node name="BackWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(96, 22)
+shape = SubResource("Rect_192x44")
+
+[node name="BackCounter" type="CollisionShape2D" parent="Walls"]
+position = Vector2(95, 46)
+shape = SubResource("Rect_70x4")
+
+[node name="Counter" type="CollisionShape2D" parent="Walls"]
+position = Vector2(132, 72)
+shape = SubResource("Rect_64x12")
+
+[node name="BehindLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(98, 62)
+shape = SubResource("Rect_4x20")
+
+[node name="TableA" type="CollisionShape2D" parent="Walls"]
+position = Vector2(30, 72)
+shape = SubResource("Rect_40x12")
+
+[node name="TableB" type="CollisionShape2D" parent="Walls"]
+position = Vector2(76, 102)
+shape = SubResource("Rect_40x12")
+
+[node name="SideLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2, 64)
+shape = SubResource("Rect_4x128")
+
+[node name="SideRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(190, 64)
+shape = SubResource("Rect_4x128")
+
+[node name="FrontLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(10, 122)
+shape = SubResource("Rect_20x8")
+
+[node name="FrontRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(118, 122)
+shape = SubResource("Rect_148x8")
+
+[node name="Doorway" type="CollisionShape2D" parent="Walls"]
+position = Vector2(32, 128)
+shape = SubResource("Rect_24x8")

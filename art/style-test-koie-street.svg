@@ -1,0 +1,391 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <!-- STYLE TEST v1: Köie Street, Kaaru, 23:40, rain. Three-quarter top-down, camera looking north. -->
+  <defs>
+    <!-- painterly wobble for hard edges -->
+    <filter id="paint" x="-2%" y="-2%" width="104%" height="104%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="4" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="9" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <filter id="brush" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.09" numOctaves="4" seed="2"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.1 0.75"/>
+    </filter>
+    <filter id="blur8"><feGaussianBlur stdDeviation="8"/></filter>
+    <filter id="blur20" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="20"/></filter>
+    <filter id="blur40" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="40"/></filter>
+    <filter id="blurStreak" x="-100%" y="-10%" width="300%" height="120%"><feGaussianBlur stdDeviation="9 4"/></filter>
+
+    <linearGradient id="warmWin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6c27a"/><stop offset="1" stop-color="#b8692f"/>
+    </linearGradient>
+    <linearGradient id="tvWin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8fb3d9"/><stop offset="1" stop-color="#3b5a86"/>
+    </linearGradient>
+    <linearGradient id="shopCold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b9d3c9"/><stop offset="1" stop-color="#6f948a"/>
+    </linearGradient>
+    <linearGradient id="shopWarm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3c88a"/><stop offset="1" stop-color="#a45d2c"/>
+    </linearGradient>
+    <linearGradient id="streakWarm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f0a85a" stop-opacity="0.75"/><stop offset="1" stop-color="#f0a85a" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="streakCold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cfe8df" stop-opacity="0.6"/><stop offset="1" stop-color="#cfe8df" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="streakRed" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e0604f" stop-opacity="0.7"/><stop offset="1" stop-color="#e0604f" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="asphalt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1d252c"/><stop offset="1" stop-color="#151b21"/>
+    </linearGradient>
+    <linearGradient id="roofTin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a3238"/><stop offset="1" stop-color="#1a2026"/>
+    </linearGradient>
+    <radialGradient id="sodium">
+      <stop offset="0" stop-color="#ffd59a" stop-opacity="0.95"/>
+      <stop offset="0.25" stop-color="#f0a14e" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#f0a14e" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="pool">
+      <stop offset="0" stop-color="#f3b46a" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#f3b46a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="phoneGlow">
+      <stop offset="0" stop-color="#cfe6ff" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#cfe6ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vignette" cx="0.5" cy="0.5" r="0.75">
+      <stop offset="0.55" stop-color="#05080c" stop-opacity="0"/>
+      <stop offset="1" stop-color="#05080c" stop-opacity="0.75"/>
+    </radialGradient>
+    <linearGradient id="fog" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6b6a8a" stop-opacity="0.22"/>
+      <stop offset="0.5" stop-color="#6b6a8a" stop-opacity="0"/>
+      <stop offset="1" stop-color="#4a5566" stop-opacity="0.18"/>
+    </linearGradient>
+
+    <pattern id="slabs" width="96" height="40" patternUnits="userSpaceOnUse">
+      <rect width="96" height="40" fill="#262e35"/>
+      <path d="M0 0.5H96M0.5 0V40" stroke="#1a2026" stroke-width="2"/>
+      <path d="M48 20H96" stroke="#1a2026" stroke-width="1"/>
+    </pattern>
+    <pattern id="cobbles" width="34" height="22" patternUnits="userSpaceOnUse">
+      <rect width="34" height="22" fill="#1b2329"/>
+      <rect x="2" y="2" width="14" height="8" rx="3" fill="#212a31"/>
+      <rect x="19" y="2" width="13" height="8" rx="3" fill="#1f282f"/>
+      <rect x="9" y="13" width="15" height="7" rx="3" fill="#222b32"/>
+    </pattern>
+    <pattern id="tinSeams" width="44" height="200" patternUnits="userSpaceOnUse">
+      <rect width="44" height="200" fill="url(#roofTin)"/>
+      <path d="M1 0V200" stroke="#353f46" stroke-width="3"/>
+    </pattern>
+    <pattern id="rainA" width="60" height="140" patternUnits="userSpaceOnUse">
+      <path d="M40 0 L30 34" stroke="#b9c8d6" stroke-width="1.3" stroke-opacity="0.35"/>
+      <path d="M12 70 L4 98" stroke="#b9c8d6" stroke-width="1" stroke-opacity="0.25"/>
+    </pattern>
+    <pattern id="rainB" width="90" height="190" patternUnits="userSpaceOnUse">
+      <path d="M70 20 L56 64" stroke="#d4dee8" stroke-width="1.6" stroke-opacity="0.22"/>
+      <path d="M25 120 L15 150" stroke="#d4dee8" stroke-width="1.2" stroke-opacity="0.18"/>
+    </pattern>
+    <!-- reusable window modules -->
+    <g id="winDark">
+      <rect x="-4" y="-4" width="108" height="158" fill="#2b3238"/>
+      <rect width="100" height="150" fill="#121820"/>
+      <path d="M50 0V150M0 55H100" stroke="#2b3238" stroke-width="6"/>
+      <path d="M8 8 L40 46" stroke="#3a4a5c" stroke-width="3" stroke-opacity="0.5"/>
+      <rect x="-8" y="150" width="116" height="8" fill="#4a535a"/>
+    </g>
+    <g id="winWarm">
+      <rect x="-4" y="-4" width="108" height="158" fill="#2b3238"/>
+      <rect width="100" height="150" fill="url(#warmWin)"/>
+      <path d="M0 0 Q14 70 6 150 L0 150Z M100 0 Q84 80 94 150 L100 150Z" fill="#7a3f22" fill-opacity="0.75"/>
+      <path d="M50 0V150M0 55H100" stroke="#3a2a22" stroke-width="6"/>
+      <rect x="-8" y="150" width="116" height="8" fill="#5b5048"/>
+    </g>
+    <g id="winTV">
+      <rect x="-4" y="-4" width="108" height="158" fill="#2b3238"/>
+      <rect width="100" height="150" fill="url(#tvWin)"/>
+      <path d="M50 0V150M0 55H100" stroke="#1c2633" stroke-width="6"/>
+      <rect x="-8" y="150" width="116" height="8" fill="#4a535a"/>
+    </g>
+  </defs>
+
+  <!-- ============ NORTH-SIDE FACADES ============ -->
+  <g filter="url(#paint)">
+    <!-- A: Pood building, grey-green plaster -->
+    <rect x="0" y="0" width="625" height="602" fill="#34433f"/>
+    <!-- B: Café building, ochre plaster -->
+    <rect x="620" y="0" width="565" height="602" fill="#4d4033"/>
+    <!-- C: Karro Raadio building, blue-grey plaster -->
+    <rect x="1180" y="0" width="465" height="602" fill="#2f3a46"/>
+    <!-- courtyard archway -->
+    <rect x="1640" y="0" width="125" height="602" fill="#3a3530"/>
+    <path d="M1655 602 V450 Q1702 395 1750 450 V602Z" fill="#0c0f12"/>
+    <!-- D: 1960s concrete -->
+    <rect x="1760" y="0" width="160" height="602" fill="#3d4246"/>
+    <path d="M1760 120H1920M1760 300H1920M1760 470H1920" stroke="#33383c" stroke-width="3"/>
+
+    <!-- cornices / floor bands -->
+    <rect x="0" y="352" width="1645" height="16" fill="#58625f" fill-opacity="0.55"/>
+    <rect x="0" y="368" width="1645" height="6" fill="#0d1114" fill-opacity="0.5"/>
+    <rect x="0" y="100" width="1645" height="10" fill="#58625f" fill-opacity="0.35"/>
+
+    <!-- top floor windows (cut by screen edge) -->
+    <use href="#winWarm" x="90" y="-60"/>
+    <use href="#winDark" x="280" y="-60"/>
+    <use href="#winDark" x="470" y="-60"/>
+    <use href="#winDark" x="690" y="-60"/>
+    <use href="#winWarm" x="860" y="-60"/>
+    <use href="#winDark" x="1030" y="-60"/>
+    <use href="#winDark" x="1230" y="-60"/>
+    <use href="#winWarm" x="1380" y="-60"/>
+    <use href="#winDark" x="1525" y="-60" transform="translate(0 0)"/>
+
+    <!-- first floor windows -->
+    <use href="#winDark" x="90" y="170"/>
+    <use href="#winWarm" x="280" y="170"/>
+    <use href="#winDark" x="470" y="170"/>
+    <use href="#winWarm" x="690" y="170"/>
+    <use href="#winDark" x="860" y="170"/>
+    <use href="#winTV" x="1030" y="170"/>
+    <use href="#winWarm" x="1230" y="170"/>
+    <use href="#winDark" x="1380" y="170"/>
+    <use href="#winDark" x="1525" y="170"/>
+    <!-- concrete block windows -->
+    <rect x="1790" y="150" width="100" height="120" fill="url(#warmWin)"/>
+    <rect x="1790" y="330" width="100" height="120" fill="#121820"/>
+    <rect x="1785" y="270" width="110" height="7" fill="#55595c"/>
+    <rect x="1785" y="450" width="110" height="7" fill="#55595c"/>
+
+    <!-- drainpipes, cables: the new grown over the old -->
+    <rect x="612" y="0" width="10" height="602" fill="#252b30"/>
+    <rect x="1172" y="0" width="10" height="602" fill="#252b30"/>
+    <path d="M0 132 C300 146 600 126 900 140 S1400 128 1645 138" stroke="#14181c" stroke-width="3" fill="none"/>
+    <path d="M0 140 C320 158 640 140 1000 150" stroke="#14181c" stroke-width="2" fill="none"/>
+    <!-- satellite dish and AC unit bolted on old facade -->
+    <ellipse cx="1000" cy="132" rx="26" ry="30" fill="#8a9096"/>
+    <ellipse cx="1004" cy="132" rx="20" ry="24" fill="#6f767c"/>
+    <rect x="160" y="335" width="70" height="40" fill="#7d8488"/>
+    <path d="M168 345H222M168 355H222M168 365H222" stroke="#5c6266" stroke-width="2"/>
+
+    <!-- ===== ground floors ===== -->
+    <!-- POOD: cold-lit grocery -->
+    <rect x="40" y="410" width="440" height="170" fill="url(#shopCold)"/>
+    <g fill="#6f8f86" fill-opacity="0.8">
+      <rect x="60" y="440" width="120" height="10"/><rect x="60" y="480" width="120" height="10"/><rect x="60" y="520" width="120" height="10"/>
+      <rect x="230" y="440" width="200" height="10"/><rect x="230" y="480" width="200" height="10"/><rect x="230" y="520" width="200" height="10"/>
+    </g>
+    <g fill="#c44d3f" fill-opacity="0.7"><rect x="70" y="426" width="14" height="14"/><rect x="250" y="466" width="22" height="14"/><rect x="330" y="506" width="16" height="14"/></g>
+    <g fill="#d9a63c" fill-opacity="0.7"><rect x="100" y="466" width="18" height="14"/><rect x="380" y="426" width="20" height="14"/><rect x="140" y="506" width="18" height="14"/></g>
+    <path d="M40 410H480V580H40Z M260 410V580" stroke="#202629" stroke-width="8" fill="none"/>
+    <rect x="500" y="420" width="90" height="182" fill="#7fa398"/>
+    <rect x="500" y="420" width="90" height="182" fill="none" stroke="#202629" stroke-width="7"/>
+    <rect x="40" y="380" width="200" height="26" fill="#b7d0c6"/>
+    <text x="140" y="400" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="20" fill="#2d5148" text-anchor="middle" letter-spacing="3">POOD · 24</text>
+
+    <!-- CAFÉ MESI: warm -->
+    <rect x="660" y="415" width="300" height="165" fill="url(#shopWarm)"/>
+    <!-- broken digital menu board -->
+    <rect x="690" y="430" width="150" height="90" fill="#141414"/>
+    <g>
+      <rect x="696" y="438" width="138" height="9" fill="#e44f8b"/>
+      <rect x="696" y="452" width="90" height="9" fill="#46e0c8"/>
+      <rect x="730" y="466" width="104" height="9" fill="#e9e15c"/>
+      <rect x="696" y="480" width="60" height="9" fill="#e44f8b"/>
+      <rect x="760" y="494" width="74" height="9" fill="#6a7cff"/>
+      <rect x="696" y="508" width="120" height="6" fill="#46e0c8"/>
+    </g>
+    <!-- tables & a lone figure -->
+    <rect x="860" y="520" width="80" height="8" fill="#5a3320"/>
+    <circle cx="890" cy="490" r="12" fill="#3a2418"/>
+    <path d="M872 520 Q890 494 908 520Z" fill="#3a2418"/>
+    <path d="M660 415H960V580H660Z M810 415V580" stroke="#2a201a" stroke-width="8" fill="none"/>
+    <rect x="990" y="425" width="90" height="177" fill="#6e4a30"/>
+    <rect x="1000" y="435" width="70" height="80" fill="url(#shopWarm)" fill-opacity="0.8"/>
+    <circle cx="1062" cy="530" r="4" fill="#d4b48a"/>
+    <text x="830" y="400" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="30" fill="#e7c48e" text-anchor="middle">Kohvik Mesi</text>
+
+    <!-- KARRO RAADIO -->
+    <rect x="1210" y="420" width="250" height="160" fill="#c58a4f"/>
+    <g fill="#3b2b22">
+      <rect x="1225" y="440" width="70" height="44" rx="4"/><rect x="1305" y="446" width="56" height="38" rx="3"/>
+      <rect x="1372" y="436" width="74" height="48" rx="5"/>
+      <rect x="1225" y="500" width="220" height="10"/>
+      <rect x="1240" y="520" width="40" height="50"/><rect x="1300" y="530" width="60" height="40"/><rect x="1380" y="515" width="50" height="55"/>
+    </g>
+    <g fill="#7ad08f"><circle cx="1238" cy="476" r="2.5"/><circle cx="1320" cy="476" r="2.5"/><circle cx="1390" cy="478" r="2.5"/></g>
+    <path d="M1210 420H1460V580H1210Z" stroke="#1b2229" stroke-width="8" fill="none"/>
+    <rect x="1490" y="430" width="86" height="172" fill="#26303a"/>
+    <rect x="1500" y="440" width="66" height="70" fill="#8a6a48" fill-opacity="0.7"/>
+    <text x="1335" y="396" font-family="'Courier New', monospace" font-size="20" fill="#9aa3a8" text-anchor="middle" letter-spacing="2">KARRO</text>
+
+    <!-- concrete block entrance with old + new intercom -->
+    <rect x="1800" y="500" width="80" height="102" fill="#20262b"/>
+    <rect x="1885" y="520" width="16" height="30" fill="#b08a4a"/>
+    <rect x="1885" y="556" width="16" height="22" fill="#2d3236"/>
+    <rect x="1889" y="560" width="8" height="4" fill="#5cd0ff"/>
+  </g>
+
+  <!-- neon RAADIO sign: the one neon on this street -->
+  <rect x="1250" y="368" width="170" height="40" rx="4" fill="#1a1416"/>
+  <text x="1335" y="398" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="28" fill="#ff7a68" text-anchor="middle" letter-spacing="6" filter="url(#blur8)" opacity="0.9">RAADIO</text>
+  <text x="1335" y="398" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="28" fill="#ffd2c8" text-anchor="middle" letter-spacing="6">RA<tspan fill="#7a4038">A</tspan>DIO</text>
+
+  <!-- window glows spilling out -->
+  <g filter="url(#blur40)" opacity="0.55">
+    <rect x="40" y="420" width="440" height="160" fill="#9cc4b8"/>
+    <rect x="660" y="420" width="300" height="160" fill="#f0a25a"/>
+    <rect x="1210" y="420" width="250" height="160" fill="#e08c48"/>
+  </g>
+
+  <!-- ============ NORTH SIDEWALK ============ -->
+  <rect x="0" y="602" width="1920" height="120" fill="url(#slabs)"/>
+  <rect x="0" y="602" width="1920" height="10" fill="#0b0e11" fill-opacity="0.6"/>
+  <!-- light spill on wet slabs -->
+  <g filter="url(#blur20)">
+    <rect x="50" y="612" width="420" height="70" fill="#cfe8df" fill-opacity="0.22"/>
+    <rect x="670" y="612" width="290" height="70" fill="#f0a85a" fill-opacity="0.28"/>
+    <rect x="1220" y="612" width="240" height="70" fill="#f0a85a" fill-opacity="0.22"/>
+  </g>
+  <!-- kerb -->
+  <rect x="0" y="720" width="1920" height="8" fill="#5a636a"/>
+  <rect x="0" y="728" width="1920" height="6" fill="#0d1114"/>
+
+  <!-- ============ STREET ============ -->
+  <rect x="0" y="734" width="1920" height="176" fill="url(#cobbles)"/>
+  <rect x="0" y="734" width="1920" height="176" fill="url(#asphalt)" opacity="0.55"/>
+  <!-- tram rails -->
+  <g stroke-width="3">
+    <path d="M0 770H1920M0 796H1920M0 846H1920M0 872H1920" stroke="#0e1215"/>
+    <path d="M0 768H1920M0 794H1920M0 844H1920M0 870H1920" stroke="#56626b" stroke-opacity="0.8"/>
+  </g>
+  <!-- tram wire shadow -->
+  <path d="M0 810 Q960 822 1920 808" stroke="#0a0d10" stroke-width="2" fill="none" opacity="0.6"/>
+
+  <!-- reflection streaks: the key wet-street trick -->
+  <g filter="url(#blurStreak)">
+    <rect x="70" y="612" width="80" height="300" fill="url(#streakCold)"/>
+    <rect x="330" y="612" width="70" height="280" fill="url(#streakCold)"/>
+    <rect x="700" y="612" width="70" height="300" fill="url(#streakWarm)"/>
+    <rect x="880" y="612" width="60" height="260" fill="url(#streakWarm)"/>
+    <rect x="1290" y="612" width="90" height="300" fill="url(#streakRed)" opacity="0.8"/>
+    <rect x="1240" y="612" width="60" height="240" fill="url(#streakWarm)"/>
+    <rect x="1820" y="612" width="40" height="200" fill="url(#streakWarm)" opacity="0.6"/>
+    <!-- sodium lamp streak, the strongest -->
+    <rect x="560" y="620" width="54" height="360" fill="url(#streakWarm)"/>
+    <rect x="575" y="620" width="24" height="380" fill="#ffd59a" fill-opacity="0.35"/>
+  </g>
+
+  <!-- puddles -->
+  <ellipse cx="420" cy="820" rx="130" ry="18" fill="#0c1116" opacity="0.7"/>
+  <ellipse cx="420" cy="820" rx="110" ry="12" fill="#f0a85a" opacity="0.14"/>
+  <ellipse cx="1110" cy="884" rx="90" ry="12" fill="#0c1116" opacity="0.7"/>
+  <ellipse cx="1110" cy="884" rx="70" ry="7" fill="#e0604f" opacity="0.12"/>
+  <ellipse cx="1630" cy="690" rx="70" ry="12" fill="#0c1116" opacity="0.6"/>
+  <!-- ripple rings -->
+  <g fill="none" stroke="#c8d6e2" stroke-opacity="0.35" stroke-width="1.2">
+    <ellipse cx="380" cy="818" rx="10" ry="3"/><ellipse cx="470" cy="823" rx="16" ry="4"/>
+    <ellipse cx="1090" cy="884" rx="12" ry="3"/><ellipse cx="1650" cy="690" rx="9" ry="2.5"/>
+  </g>
+
+  <!-- ============ SOUTH SIDEWALK + ROOFS ============ -->
+  <rect x="0" y="910" width="1920" height="8" fill="#5a636a"/>
+  <rect x="0" y="918" width="1920" height="44" fill="url(#slabs)"/>
+  <g filter="url(#paint)">
+    <rect x="0" y="962" width="1920" height="118" fill="url(#tinSeams)"/>
+    <rect x="0" y="958" width="1920" height="10" fill="#3e474e"/>
+    <!-- chimneys -->
+    <rect x="240" y="985" width="46" height="70" fill="#5a3b30"/><rect x="236" y="980" width="54" height="10" fill="#6b4a3c"/>
+    <rect x="1340" y="1000" width="40" height="80" fill="#5a3b30"/><rect x="1336" y="995" width="48" height="10" fill="#6b4a3c"/>
+    <!-- skylight with warm glow -->
+    <rect x="760" y="1000" width="90" height="56" fill="#e2a160"/>
+    <path d="M805 1000V1056" stroke="#2a3238" stroke-width="5"/>
+  </g>
+  <rect x="740" y="985" width="130" height="90" fill="#f0a85a" opacity="0.25" filter="url(#blur20)"/>
+  <!-- TV antennas, the rooftop identity -->
+  <g stroke="#8a949b" stroke-width="3" fill="none">
+    <path d="M520 1080V960"/><path d="M490 975H550M496 992H544M502 1009H538"/>
+    <path d="M1640 1080V950"/><path d="M1605 965H1675M1612 984H1668"/>
+  </g>
+  <ellipse cx="1080" cy="1030" rx="28" ry="32" fill="#9aa1a6"/>
+  <ellipse cx="1085" cy="1030" rx="21" ry="25" fill="#788086"/>
+
+  <!-- props seen from above: lids and seats show the three-quarter angle -->
+  <g>
+    <ellipse cx="200" cy="700" rx="34" ry="9" fill="#05070a" opacity="0.5"/>
+    <path d="M172 640 L176 698 L224 698 L228 640Z" fill="#2c4a3c"/>
+    <ellipse cx="200" cy="640" rx="29" ry="11" fill="#3b5e4c"/>
+    <ellipse cx="200" cy="640" rx="22" ry="7" fill="#1a2a22"/>
+    <ellipse cx="1500" cy="712" rx="80" ry="8" fill="#05070a" opacity="0.5"/>
+    <rect x="1430" y="664" width="140" height="22" rx="3" fill="#5a3b2a"/>
+    <rect x="1430" y="664" width="140" height="6" rx="2" fill="#7a5238"/>
+    <rect x="1440" y="686" width="8" height="24" fill="#1b2025"/><rect x="1552" y="686" width="8" height="24" fill="#1b2025"/>
+    <rect x="1430" y="640" width="140" height="14" rx="3" fill="#4a3022"/>
+  </g>
+
+  <!-- ============ STREETLAMP (north sidewalk) ============ -->
+  <ellipse cx="590" cy="700" rx="140" ry="40" fill="url(#pool)"/>
+  <rect x="582" y="330" width="8" height="380" fill="#1b2025"/>
+  <path d="M586 336 Q600 300 650 306" stroke="#1b2025" stroke-width="7" fill="none"/>
+  <path d="M636 306 H668 L660 322 H644Z" fill="#2a3036"/>
+  <circle cx="652" cy="326" r="110" fill="url(#sodium)"/>
+  <ellipse cx="652" cy="322" rx="10" ry="5" fill="#fff1d6"/>
+
+  <!-- ============ PEOPLE AND PROPS ============ -->
+  <!-- bicycle leaning on Karro window -->
+  <g stroke="#11161a" stroke-width="4" fill="none">
+    <circle cx="1270" cy="640" r="28"/><circle cx="1360" cy="640" r="28"/>
+    <path d="M1270 640 L1305 600 L1345 600 L1360 640 M1305 600 L1318 640 L1345 600 M1340 588 L1352 588"/>
+  </g>
+  <!-- smoker by the café door -->
+  <g>
+    <ellipse cx="1110" cy="650" rx="22" ry="7" fill="#05070a" opacity="0.5"/>
+    <path d="M1096 650 L1098 600 L1122 600 L1124 650Z" fill="#20262b"/>
+    <path d="M1092 604 Q1110 560 1128 604Z" fill="#3a3530"/>
+    <circle cx="1110" cy="560" r="14" fill="#8a6a58"/>
+    <path d="M1097 556 Q1110 540 1124 556" fill="#2a1f1a"/>
+    <circle cx="1128" cy="580" r="3" fill="#ff8a3a"/>
+    <circle cx="1128" cy="580" r="12" fill="#ff8a3a" opacity="0.25" filter="url(#blur8)"/>
+    <path d="M1130 574 Q1140 555 1132 538 Q1126 522 1136 508" stroke="#9aa3aa" stroke-width="2" fill="none" opacity="0.35"/>
+  </g>
+  <!-- Ari, hood up, reading the message -->
+  <g>
+    <ellipse cx="905" cy="704" rx="30" ry="8" fill="#05070a" opacity="0.55"/>
+    <!-- legs -->
+    <path d="M893 700 L897 652 L907 652 L903 702Z" fill="#1c2430"/>
+    <path d="M910 698 L906 652 L916 652 L922 696Z" fill="#232c38"/>
+    <rect x="886" y="698" width="18" height="7" rx="3" fill="#d8d2c4"/>
+    <rect x="910" y="694" width="18" height="7" rx="3" fill="#d8d2c4"/>
+    <!-- backpack -->
+    <path d="M880 600 Q872 630 882 650 L896 650 L896 598Z" fill="#7a4a2a"/>
+    <!-- jacket -->
+    <path d="M889 660 L892 596 Q908 584 924 598 L926 660Z" fill="#2f4a4c"/>
+    <path d="M889 660 L926 660 L924 650 L890 650Z" fill="#253a3c"/>
+    <!-- arm toward phone -->
+    <path d="M918 606 Q934 626 930 636" stroke="#2f4a4c" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <!-- hood -->
+    <path d="M893 600 Q890 566 910 562 Q930 566 927 600 Q912 592 893 600Z" fill="#355456"/>
+    <path d="M912 574 Q924 576 925 594 L914 594Z" fill="#c7a58a"/>
+    <!-- phone -->
+    <rect x="928" y="628" width="9" height="14" rx="2" fill="#dff0ff"/>
+    <circle cx="930" cy="626" r="34" fill="url(#phoneGlow)" opacity="0.6"/>
+  </g>
+
+  <!-- tram stop sign -->
+  <rect x="1590" y="520" width="6" height="200" fill="#1b2025"/>
+  <rect x="1572" y="500" width="42" height="42" rx="6" fill="#e9e2c8"/>
+  <text x="1593" y="530" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="26" fill="#2f5a3a" text-anchor="middle">4</text>
+
+  <!-- ============ ATMOSPHERE ============ -->
+  <rect width="1920" height="1080" fill="url(#fog)"/>
+  <rect width="1920" height="1080" fill="url(#rainA)"/>
+  <rect width="1920" height="1080" fill="url(#rainB)" transform="translate(23 40)"/>
+  <rect width="1920" height="1080" filter="url(#brush)" opacity="0.08" style="mix-blend-mode:overlay"/>
+  <rect width="1920" height="1080" filter="url(#grain)" opacity="0.07" style="mix-blend-mode:overlay"/>
+  <rect width="1920" height="1080" fill="url(#vignette)"/>
+</svg>

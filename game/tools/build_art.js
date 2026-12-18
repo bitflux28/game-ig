@@ -1,0 +1,881 @@
+// Builds all pixel art for the Godot project (M2: kits, tiles, apartment; M3: font, items, POOD; M4: Edvin, Ülle, café, Karro Raadio, puzzle art).
+// Run from the project folder:  node tools/build_art.js
+// Output goes to assets/ (street layers, props, characters, lights, weather).
+// Everything is code-authored pixel art on one night palette. Edit freely in Aseprite/Pixelorama,
+// but note that re-running this script overwrites the PNGs it produces.
+const fs = require('fs');
+const path = require('path');
+const zlib = require('zlib');
+
+const ROOT = path.join(__dirname, '..', 'assets');
+
+// ---------------------------------------------------------------- canvas + PNG
+class Canvas {
+  constructor(w, h) { this.w = w; this.h = h; this.d = new Uint8ClampedArray(w * h * 4); }
+  set(x, y, c) {
+    x = Math.round(x); y = Math.round(y);
+    if (x < 0 || y < 0 || x >= this.w || y >= this.h) return;
+    const v = toRGBA(c), i = (y * this.w + x) * 4;
+    this.d[i] = v[0]; this.d[i + 1] = v[1]; this.d[i + 2] = v[2]; this.d[i + 3] = v[3];
+  }
+  save(rel) {
+    const file = path.join(ROOT, rel);
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, encodePNG(this));
+  }
+}
+function toRGBA(c) {
+  if (typeof c === 'string') return [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16), 255];
+  return c.length === 4 ? c : [c[0], c[1], c[2], 255];
+}
+const crcTable = new Int32Array(256).map((_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; return c; });
+const crc32 = b => { let c = -1; for (const v of b) c = crcTable[(c ^ v) & 255] ^ (c >>> 8); return (c ^ -1) >>> 0; };
+function chunk(type, data) {
+  const len = Buffer.alloc(4); len.writeUInt32BE(data.length);
+  const td = Buffer.concat([Buffer.from(type), data]); const crc = Buffer.alloc(4); crc.writeUInt32BE(crc32(td));
+  return Buffer.concat([len, td, crc]);
+}
+function encodePNG(cv) {
+  const raw = Buffer.alloc((cv.w * 4 + 1) * cv.h);
+  for (let y = 0; y < cv.h; y++) {
+    raw[y * (cv.w * 4 + 1)] = 0;
+    Buffer.from(cv.d.buffer, y * cv.w * 4, cv.w * 4).copy(raw, y * (cv.w * 4 + 1) + 1);
+  }
+  const ihdr = Buffer.alloc(13); ihdr.writeUInt32BE(cv.w, 0); ihdr.writeUInt32BE(cv.h, 4); ihdr[8] = 8; ihdr[9] = 6;
+  return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', ihdr), chunk('IDAT', zlib.deflateSync(raw)), chunk('IEND', Buffer.alloc(0))]);
+}
+
+// ---------------------------------------------------------------- drawing helpers (current target)
+let C = null, G = null, EMIT = 0; // C = colour canvas, G = optional glow canvas
+const px = (x, y, c) => { C.set(x, y, c); if (G) G.set(x, y, EMIT ? c : [0, 0, 0, 0]); };
+const rect = (x, y, w, h, c) => { for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) px(i, j, c); };
+const hline = (x1, x2, y, c) => { for (let x = x1; x <= x2; x++) px(x, y, c); };
+const vline = (x, y1, y2, c) => { for (let y = y1; y <= y2; y++) px(x, y, c); };
+const ellipse = (cx, cy, rx, ry, c) => { for (let y = -ry; y <= ry; y++) for (let x = -rx; x <= rx; x++) if ((x * x) / (rx * rx) + (y * y) / (ry * ry) <= 1) px(cx + x, cy + y, c); };
+const ring = (cx, cy, r, c) => { for (let a = 0; a < 64; a++) px(cx + Math.round(Math.cos(a / 64 * 6.283) * r), cy + Math.round(Math.sin(a / 64 * 6.283) * r), c); };
+const line = (x0, y0, x1, y1, c) => { const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)) || 1; for (let i = 0; i <= n; i++) px(x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n, c); };
+let seed = 11;
+const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+const pick = a => a[Math.floor(rnd() * a.length)];
+const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+
+const FONT = {
+  C: ['011', '100', '100', '100', '011'], Y: ['101', '101', '010', '010', '010'], H: ['101', '101', '111', '101', '101'], B: ['110', '101', '110', '101', '110'],
+  P: ['110', '101', '110', '100', '100'], O: ['010', '101', '101', '101', '010'], D: ['110', '101', '101', '101', '110'],
+  R: ['110', '101', '110', '101', '101'], A: ['010', '101', '111', '101', '101'], I: ['111', '010', '010', '010', '111'],
+  M: ['101', '111', '111', '101', '101'], E: ['111', '100', '110', '100', '111'], S: ['011', '100', '010', '001', '110'],
+  G: ['011', '100', '101', '101', '011'], T: ['111', '010', '010', '010', '010'], K: ['101', '101', '110', '101', '101'],
+  '4': ['101', '101', '111', '001', '001'], '2': ['110', '001', '010', '100', '111'],
+  L: ['100', '100', '100', '100', '111'], F: ['111', '100', '110', '100', '100'], N: ['101', '111', '111', '111', '101'], '1': ['010', '110', '010', '010', '111'],
+};
+function text(s, x, y, c, dead = -1, deadC = null) {
+  [...s].forEach((ch, k) => {
+    const g = FONT[ch]; if (!g) return;
+    g.forEach((row, j) => [...row].forEach((b, i) => { if (b === '1') px(x + k * 4 + i, y + j, k === dead ? deadC : c); }));
+  });
+}
+function sprite(x, y, rows, map) {
+  rows.forEach((row, j) => [...row].forEach((ch, i) => { if (map[ch]) px(x + i, y + j, map[ch]); }));
+}
+
+// ---------------------------------------------------------------- palette
+const P = {
+  k: '#0d0f14', shadow: '#14181d', shadowA: [0, 0, 0, 90],
+  road0: '#181d25', road1: '#1f252e', road2: '#262d37',
+  walk0: '#262c34', walk1: '#2e353e', walkLine: '#1f242b',
+  kerb: '#4b5460', rail: '#5c6670', railS: '#101318',
+  tin0: '#232a33', tin1: '#2b333d', tin2: '#37404b',
+  tile0: '#3a2521', tile1: '#4a2e27', tile2: '#5d3b30',
+  flat0: '#363b40', flat1: '#404549',
+  wallA: '#2f3e3a', wallA2: '#36473f', wallB: '#463a2e', wallB2: '#514333', wallC: '#2c3644', wallC2: '#344050',
+  wallArch: '#3a3530', wallD: '#3a3f44', wallD2: '#43484d', wallE: '#3b3544', wallE2: '#443d4e',
+  brick: '#4a2a24', brick2: '#55312a', mortar: '#2f1d1a',
+  frame: '#20252c', glass: '#11161d', glassHi: '#2b3b4e',
+  warm0: '#f6c47c', warm1: '#dd944c', warm2: '#a9602f', curtain: '#6e3a20',
+  cold0: '#d3e8df', cold1: '#93b8ab', cold2: '#5a7d73',
+  tv0: '#8db0dc', tv1: '#4d6c99',
+  neon: '#ff6b5a', neonDim: '#6b3430', neonHalo: '#9c3a35',
+  metal: '#8a949b', metalD: '#5f686f',
+  skin: '#c79a7a', skinLit: '#d8b89f', hair: '#2a1d18',
+  jacket: '#2f5354', jacketHi: '#3e6b69', jacketD: '#233f40', jeans: '#1d2532', jeansD: '#151b25', shoe: '#cfc8b8', pack: '#7a4a2a', packD: '#5e3820',
+  coat: '#4a4038', coatD: '#3a322c',
+  wood: '#5a3b2a', woodD: '#432c20', woodHi: '#6e4a33', binG: '#2c4a3c', binG2: '#3d604d',
+  car: '#5c2c2b', carD: '#43201f', carGlass: '#5d7489',
+  leaf0: '#22382b', leaf1: '#2c4634', leaf2: '#3a5a42', leaf3: '#4f7658', bark: '#2e2520', barkD: '#211a16',
+  grass: '#22301f', grass2: '#2a3a25',
+};
+
+// ================================================================ PALETTE EXPORT (PNG swatch + GIMP/Aseprite .gpl)
+{
+  const seen = new Map();
+  for (const [name, v] of Object.entries(P)) if (typeof v === 'string' && !seen.has(v)) seen.set(v, name);
+  const cols = [...seen.entries()];
+  let gpl = 'GIMP Palette\nName: Kaaru Night\nColumns: 8\n#\n';
+  for (const [hex, name] of cols) { const [r, g, b] = toRGBA(hex); gpl += `${String(r).padStart(3)} ${String(g).padStart(3)} ${String(b).padStart(3)}\t${name}\n`; }
+  fs.mkdirSync(path.join(ROOT, 'palette'), { recursive: true });
+  fs.writeFileSync(path.join(ROOT, 'palette', 'kaaru_night.gpl'), gpl);
+  C = new Canvas(64, Math.ceil(cols.length / 8) * 8);
+  cols.forEach(([hex], i) => rect((i % 8) * 8, Math.floor(i / 8) * 8, 8, 8, hex));
+  C.save('palette/kaaru_night.png');
+}
+
+// ================================================================ GROUND TILESET (16x16 tiles, atlas 8 x 3)
+// Row 0: sidewalk slab A, slab B (crack), north kerb slab, south kerb slab, courtyard cobbles, grass, gravel.
+// Row 1: street cobbles A, B, rail at y13, rail at y11, rail at y13 + tram-wire shadow.
+// Row 2: south roofs from above: tin eave, clay eave, tin, clay, tin with left edge, clay with left edge.
+C = new Canvas(128, 48);
+function tile(tx, ty, fn) { for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) { const c = fn(x, y); if (c) px(tx * 16 + x, ty * 16 + y, c); } }
+const slab = (x, y, lines = [0, 8]) => (x === 0 || lines.includes(y)) ? P.walkLine : (rnd() < 0.08 ? P.walk1 : P.walk0);
+const cobble = (x, y, a = P.road1, b = P.road2, m = P.road0) => {
+  const r = y % 4, off = Math.floor(y / 4) % 2 ? 4 : 0;
+  if (r === 3 || (x + off) % 8 === 0) return m;
+  if (rnd() < 0.07) return b;
+  return r === 0 ? b : a;
+};
+const tin = (x, y) => x % 8 === 0 ? P.tin2 : x % 8 === 1 ? P.tin0 : P.tin1;
+const clay = (x, y) => { const r = y % 4, off = Math.floor(y / 4) % 2 ? 4 : 0; return r === 3 || (x + off) % 8 === 0 ? P.tile0 : (r === 0 ? P.tile2 : P.tile1); };
+const withRail = (f, ry) => (x, y) => y === ry ? P.railS : y === ry - 1 ? P.rail : f(x, y);
+tile(0, 0, (x, y) => slab(x, y));
+tile(1, 0, (x, y) => ((x === y + 3 || x === y + 4) && y > 2 && y < 8) ? P.walkLine : slab(x, y));
+tile(2, 0, (x, y) => y === 13 ? P.kerb : y === 14 ? '#3a424c' : y === 15 ? P.railS : slab(x, y));
+tile(3, 0, (x, y) => y === 0 ? P.railS : y === 1 ? P.kerb : slab(x, y, [2, 10]));
+tile(4, 0, (x, y) => cobble(x, y, P.road1, P.road2, '#161b22'));
+tile(5, 0, () => rnd() < 0.08 ? P.leaf3 : (rnd() < 0.5 ? P.grass : P.grass2));
+tile(6, 0, () => rnd() < 0.3 ? P.flat1 : P.flat0);
+tile(0, 1, (x, y) => cobble(x, y));
+tile(1, 1, (x, y) => cobble(x, y));
+tile(2, 1, withRail(cobble, 13));
+tile(3, 1, withRail(cobble, 11));
+tile(4, 1, withRail((x, y) => y === 2 ? '#0b0d11' : cobble(x, y), 13));
+tile(0, 2, (x, y) => y === 0 ? P.k : y === 1 ? P.tin2 : tin(x, y));
+tile(1, 2, (x, y) => y === 0 ? P.k : y === 1 ? P.tin2 : clay(x, y - 2));
+tile(2, 2, (x, y) => tin(x, y));
+tile(3, 2, (x, y) => clay(x, y));
+tile(4, 2, (x, y) => x === 0 ? P.k : tin(x, y));
+tile(5, 2, (x, y) => x === 0 ? P.k : clay(x, y));
+C.save('tiles/ground_tiles.png');
+
+// ================================================================ FACADE KIT
+// One atlas (+ a glow atlas with only light-emitting pixels) and a generated region table that
+// scripts/world/building.gd reads. A building is drawn module by module (16 px wide).
+const REG = {};
+C = new Canvas(160, 184); G = new Canvas(160, 184);
+const region = (name, x, y, w, h, draw) => { REG[name] = [x, y, w, h]; draw(x, y); };
+const fill = (x0, y0, w, h, fn) => { for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const c = fn(x, y); if (c) px(x0 + x, y0 + y, c); } };
+region('roof_tin', 0, 0, 16, 28, (ox, oy) => fill(ox, oy, 16, 28, (x, y) => y < 6 && x % 8 > 1 ? P.tin0 : tin(x, y)));
+region('roof_tile', 16, 0, 16, 28, (ox, oy) => fill(ox, oy, 16, 28, clay));
+region('roof_flat', 32, 0, 16, 28, (ox, oy) => fill(ox, oy, 16, 28, () => rnd() < 0.3 ? P.flat1 : P.flat0));
+region('eave', 48, 0, 16, 3, (ox, oy) => fill(ox, oy, 16, 3, (x, y) => y === 0 ? P.tin2 : P.k));
+const WALLS = { green: [P.wallA, P.wallA2], ochre: [P.wallB, P.wallB2], blue: [P.wallC, P.wallC2], purple: [P.wallE, P.wallE2],
+  concrete: [P.wallD, P.wallD2], brick: null, umber: [P.wallArch, '#433d37'], beige: ['#4a463e', '#514c43'] };
+Object.entries(WALLS).forEach(([name, cols], i) => region('wall_' + name, i * 16, 32, 16, 65, (ox, oy) => fill(ox, oy, 16, 65, (x, y) => {
+  if (name === 'brick') { const off = Math.floor(y / 3) % 2 ? 4 : 0; return (y % 3 === 2 || (x + off) % 8 === 0) ? P.mortar : (rnd() < 0.15 ? P.brick2 : P.brick); }
+  if (name === 'concrete' && (y === 17 || x === 0)) return '#33383c';
+  return rnd() < 0.12 ? cols[1] : cols[0];
+})));
+region('cornice', 128, 32, 16, 3, (ox, oy) => fill(ox, oy, 16, 3, (x, y) => ['#56605c', '#4a524f', P.shadow][y]));
+region('shadow', 128, 40, 16, 2, (ox, oy) => fill(ox, oy, 16, 2, () => P.shadow));
+region('drainpipe', 144, 32, 3, 65, (ox, oy) => fill(ox, oy, 3, 65, (x, y) => y % 14 === 6 ? '#14181d' : x === 0 ? null : x === 1 ? '#1d2329' : '#272e35'));
+function windowCell(ox, oy, kind) {
+  rect(ox + 2, oy, 12, 20, P.frame);
+  const gx = ox + 3, gy = oy + 1;
+  if (kind === 'dark') { rect(gx, gy, 10, 18, P.glass); px(gx + 2, gy + 2, P.glassHi); px(gx + 3, gy + 3, P.glassHi); px(gx + 2, gy + 3, P.glassHi); }
+  else if (kind === 'boarded') { for (let j = 0; j < 18; j++) hline(gx, gx + 9, gy + j, j % 4 === 3 ? '#2a2018' : '#4a3a2c'); }
+  else {
+    EMIT = 1;
+    for (let j = 0; j < 18; j++) for (let i = 0; i < 10; i++) {
+      let c = kind === 'tv' ? (j < 8 ? P.tv0 : P.tv1) : (j < 5 ? P.warm0 : j < 12 ? P.warm1 : P.warm2);
+      if (kind === 'warm' && (i < 2 || i > 7) && j > 1) c = P.curtain;
+      px(gx + i, gy + j, c);
+    }
+    EMIT = 0;
+  }
+  vline(gx + 5, gy, gy + 17, P.frame); hline(gx, gx + 9, gy + 6, P.frame);
+  hline(ox + 1, ox + 14, oy + 20, '#545c61');
+}
+['dark', 'warm', 'tv', 'plain', 'boarded'].forEach((k, i) => region('win_' + k, i * 16, 100, 16, 21, (ox, oy) => windowCell(ox, oy, k)));
+const GLASS = {
+  cold: j => j < 6 ? P.cold0 : j < 16 ? P.cold1 : P.cold2,
+  warm: j => j < 7 ? P.warm0 : j < 17 ? P.warm1 : P.warm2,
+  amber: j => j < 8 ? '#e0a060' : '#b8743c',
+};
+['cold', 'warm', 'amber', 'dark'].forEach((k, i) => region('glass_' + k, i * 16, 124, 16, 26, (ox, oy) => {
+  hline(ox, ox + 15, oy, P.frame); hline(ox, ox + 15, oy + 25, P.frame);
+  if (k === 'dark') {
+    rect(ox, oy + 1, 16, 24, '#16201f');
+    for (const j of [6, 13, 20]) hline(ox, ox + 15, oy + 1 + j, '#22302d');
+    for (let n = 0; n < 3; n++) px(ox + Math.floor(rnd() * 16), oy + 1 + pick([4, 11, 18]), pick(['#2e4a44', '#3a4a52', '#4a4038']));
+    return;
+  }
+  EMIT = 1;
+  for (let j = 0; j < 24; j++) hline(ox, ox + 15, oy + 1 + j, GLASS[k](j));
+  if (k === 'cold') {
+    for (const j of [6, 13, 20]) hline(ox, ox + 15, oy + 1 + j, P.cold2);
+    for (let n = 0; n < 5; n++) px(ox + Math.floor(rnd() * 16), oy + 1 + pick([4, 5, 11, 12, 18, 19]), pick(['#c44d3f', '#d9a63c', '#e8e0c8', '#5b8fbf']));
+  }
+  EMIT = 0;
+  if (k === 'amber') {
+    rect(ox + 2, oy + 5, 9, 7, '#3b2b22'); rect(ox + 12, oy + 7, 4, 5, '#3b2b22'); hline(ox, ox + 15, oy + 15, '#3b2b22');
+    rect(ox + 3, oy + 17, 7, 7, '#3b2b22'); rect(ox + 11, oy + 19, 5, 5, '#3b2b22');
+    EMIT = 1; px(ox + 4, oy + 10, '#7ad08f'); px(ox + 13, oy + 10, '#ff8a5a'); EMIT = 0;
+  }
+}));
+region('frame_edge', 64, 124, 2, 26, (ox, oy) => rect(ox, oy, 2, 26, P.frame));
+region('door_wood', 0, 152, 16, 26, (ox, oy) => {
+  rect(ox, oy, 16, 26, '#2a201a'); rect(ox + 1, oy + 1, 14, 25, '#4a3122');
+  EMIT = 1; rect(ox + 3, oy + 3, 10, 9, P.warm1); hline(ox + 3, ox + 12, oy + 3, P.warm0); EMIT = 0;
+  px(ox + 13, oy + 15, '#d4b48a');
+});
+region('door_dark', 16, 152, 16, 26, (ox, oy) => {
+  rect(ox, oy, 16, 26, P.frame); rect(ox + 1, oy + 1, 14, 25, '#232b35');
+  EMIT = 1; rect(ox + 3, oy + 3, 10, 9, '#a8743f'); EMIT = 0;
+});
+region('door_glass', 32, 152, 16, 26, (ox, oy) => {
+  rect(ox, oy, 16, 26, P.frame);
+  EMIT = 1; rect(ox + 1, oy + 1, 14, 25, P.cold2); rect(ox + 1, oy + 1, 14, 6, P.cold1); EMIT = 0;
+  vline(ox + 8, oy + 1, oy + 25, P.frame);
+});
+region('door_res', 48, 152, 16, 26, (ox, oy) => {
+  rect(ox, oy, 16, 26, '#14181c'); rect(ox + 1, oy + 1, 14, 25, '#1a1f24'); rect(ox + 1, oy + 1, 14, 2, '#2a3036'); px(ox + 12, oy + 14, '#6a7076');
+});
+region('shutter', 64, 152, 16, 29, (ox, oy) => {
+  hline(ox, ox + 15, oy, P.frame);
+  for (let y = 1; y < 29; y++) hline(ox, ox + 15, oy + y, y % 2 ? '#3c4146' : '#4a5056');
+});
+C.save('kits/facade_kit.png'); G.save('kits/facade_kit_glow.png'); G = null;
+{
+  let gd = '# GENERATED by tools/build_art.js. Do not edit by hand: re-run the tool instead.\n';
+  gd += 'class_name FacadeKitRegions\nextends RefCounted\n\n## Atlas rectangles [x, y, w, h] in res://assets/kits/facade_kit.png (same layout in facade_kit_glow.png).\nconst REGIONS := {\n';
+  for (const [k, v] of Object.entries(REG)) gd += `\t"${k}": [${v.join(', ')}],\n`;
+  gd += '}\n';
+  fs.writeFileSync(path.join(__dirname, '..', 'scripts', 'world', 'facade_kit_regions.gd'), gd);
+}
+
+// ================================================================ DECALS (signs, roof details, courtyard pieces, puddles, prompt)
+function decal(w, h, draw, file) { C = new Canvas(w, h); draw(); C.save('decals/' + file); }
+decal(31, 7, () => { rect(0, 0, 31, 7, P.cold0); text('GROCERY', 2, 1, '#2d5148'); }, 'sign_pood.png');
+decal(19, 5, () => text('HONEY', 0, 0, '#e7c48e'), 'sign_mesi.png');
+decal(24, 15, () => { rect(0, 0, 24, 15, '#141414'); const gl = ['#e44f8b', '#46e0c8', '#e9e15c', '#6a7cff']; for (let r = 0; r < 6; r++) { const s = Math.floor(rnd() * 8); hline(2 + s, Math.min(22, 2 + s + 6 + Math.floor(rnd() * 12)), 2 + r * 2, gl[r % 4]); } }, 'menu_board_broken.png');
+decal(17, 11, () => { ellipse(8, 2, 2, 2, '#3a2418'); rect(5, 5, 7, 5, '#3a2418'); hline(0, 16, 10, '#4a2c1c'); }, 'cafe_customer.png');
+decal(29, 7, () => { rect(0, 0, 29, 7, '#151214'); for (let k = 0; k < 5; k++) if (k !== 2) for (const [dx, dy] of [[-1, 2], [3, 2], [1, -1], [1, 5]]) px(4 + k * 4 + dx, 1 + dy, P.neonHalo); text('RADIO', 4, 1, P.neon, 2, P.neonDim); }, 'sign_raadio_neon.png');
+decal(20, 28, () => { for (let y = 0; y < 28; y++) for (let x = 0; x < 20; x++) { const top = 4 - Math.round(Math.sqrt(Math.max(0, 100 - (x - 9.5) ** 2)) * 0.4); if (y >= top) px(x, y, P.k); } px(9, 4, P.warm0); px(10, 4, P.warm1); }, 'archway.png');
+decal(4, 13, () => { rect(0, 0, 3, 6, '#b08a4a'); rect(0, 8, 3, 4, '#2d3236'); px(1, 9, '#5cd0ff'); }, 'intercom.png');
+decal(23, 5, () => text('BAKERY', 0, 0, '#7d705c'), 'sign_pagari.png');
+decal(46, 17, () => { rect(0, 1, 12, 15, '#b3aa96'); hline(2, 9, 4, '#6d665a'); hline(2, 10, 7, '#6d665a'); hline(2, 7, 10, '#6d665a'); rect(18, 3, 10, 13, '#9a8f7a'); hline(20, 25, 6, '#5e574c'); hline(20, 26, 9, '#5e574c'); rect(36, 0, 9, 9, '#c9b98f'); rect(37, 1, 7, 3, '#8a4a3a'); }, 'posters.png');
+decal(18, 10, () => { line(0, 7, 6, 1, '#7a3b3b'); line(6, 1, 10, 7, '#7a3b3b'); line(10, 7, 16, 0, '#7a3b3b'); hline(1, 17, 9, '#3d6a69'); }, 'graffiti_tag.png');
+decal(31, 10, () => { line(0, 6, 10, 0, '#5a3d6a'); line(10, 0, 16, 8, '#5a3d6a'); line(16, 8, 30, 2, '#5a3d6a'); }, 'graffiti_line.png');
+decal(31, 5, () => text('PHARMACY', 0, 0, '#9ab8a8'), 'sign_apteek.png');
+decal(9, 9, () => { rect(3, 0, 3, 9, '#5fd08a'); rect(0, 3, 9, 3, '#5fd08a'); }, 'pharmacy_cross.png');
+decal(19, 5, () => text('KIOSK', 0, 0, '#e7c48e'), 'sign_kiosk.png');
+decal(12, 14, () => { rect(1, 1, 10, 13, P.tile2); rect(0, 0, 12, 2, '#6e4636'); rect(3, 2, 6, 2, P.k); }, 'chimney.png');
+decal(15, 24, () => { vline(7, 0, 23, P.metal); vline(8, 1, 23, P.metalD); hline(1, 13, 4, P.metal); hline(3, 11, 8, P.metal); hline(4, 10, 12, P.metal); }, 'tv_antenna.png');
+decal(11, 9, () => { ellipse(5, 4, 5, 4, P.metal); ellipse(6, 4, 3, 3, P.metalD); px(9, 8, P.metalD); }, 'satellite_dish.png');
+decal(16, 10, () => { rect(0, 0, 16, 10, P.metalD); hline(0, 15, 0, P.metal); hline(2, 13, 3, P.tin0); hline(2, 13, 6, P.tin0); }, 'roof_vent.png');
+decal(16, 10, () => { rect(0, 0, 16, 10, P.warm1); rect(0, 0, 16, 3, P.warm0); vline(8, 0, 9, P.frame); }, 'skylight_lit.png');
+decal(6, 56, () => { rect(0, 2, 6, 54, '#55504a'); hline(0, 5, 0, '#6a645c'); hline(0, 5, 1, '#6a645c'); vline(5, 2, 55, '#47433e'); hline(0, 5, 55, P.shadow); }, 'gate_pillar.png');
+decal(34, 30, () => { rect(0, 0, 34, 7, P.tin1); hline(0, 33, 0, P.tin2); rect(0, 7, 34, 22, '#14181c'); vline(0, 7, 28, P.tin0); vline(33, 7, 28, P.tin0); ring(8, 22, 4, '#2c333a'); ring(20, 22, 4, '#2c333a'); ring(25, 20, 4, '#262c32'); hline(0, 33, 29, P.shadow); }, 'bike_shed.png');
+decal(86, 12, () => { line(0, 2, 85, 0, '#5b6066'); vline(0, 2, 11, '#3a3f44'); vline(85, 0, 11, '#3a3f44'); for (let i = 0; i < 9; i++) { const x = 6 + i * 8; rect(x, 2 + (i % 3 === 0 ? 0 : 1), 4, 5 + (i % 2), pick(['#7a4a5a', '#5a6a8a', '#c9c2b0', '#6a7a4a', '#8a5a3a'])); } }, 'laundry_line.png');
+decal(22, 12, () => { rect(0, 1, 9, 10, P.binG); hline(0, 8, 1, P.binG2); rect(12, 1, 9, 10, '#3a3f44'); hline(12, 20, 1, '#4b5157'); hline(0, 21, 11, P.shadowA); }, 'courtyard_bins.png');
+decal(36, 7, () => { ellipse(18, 3, 17, 3, '#0f141a'); for (let x = 4; x < 32; x += 2) if (rnd() < 0.4) px(x, 3, '#2c3846'); }, 'puddle_large.png');
+decal(16, 5, () => { ellipse(8, 2, 7, 2, '#0f141a'); for (let x = 3; x < 13; x += 2) if (rnd() < 0.4) px(x, 2, '#2c3846'); }, 'puddle_small.png');
+decal(7, 8, () => { rect(0, 0, 7, 7, '#d8d2c4'); hline(0, 6, 7, '#8a8478'); rect(1, 1, 5, 5, '#e9e4d8'); vline(2, 1, 5, '#2a2a2e'); hline(2, 4, 1, '#2a2a2e'); hline(2, 4, 3, '#2a2a2e'); hline(2, 4, 5, '#2a2a2e'); }, 'prompt_e.png');
+
+// ================================================================ PROPS (origin = ground contact, documented in the scene)
+function prop(w, h, draw, file) { C = new Canvas(w, h); draw(); C.save('props/' + file); }
+prop(14, 44, () => {
+  ellipse(4, 42, 4, 1, P.shadowA);
+  vline(3, 4, 42, '#151a1f'); vline(4, 4, 42, '#262d34'); rect(2, 40, 4, 3, '#151a1f');
+  line(4, 4, 10, 2, '#262d34'); rect(9, 1, 5, 2, '#2a3036'); hline(10, 12, 3, '#ffe2b0');
+}, 'streetlamp.png');
+prop(10, 13, () => {
+  ellipse(4, 11, 5, 1, P.shadowA);
+  rect(0, 2, 9, 9, P.binG); hline(0, 8, 2, P.binG2); hline(1, 7, 1, P.binG2); rect(2, 2, 5, 1, '#14231b'); vline(8, 3, 10, '#22382d');
+}, 'bin.png');
+prop(30, 14, () => {
+  hline(1, 28, 13, P.shadowA); hline(2, 27, 12, P.shadowA);
+  rect(0, 0, 28, 2, P.woodD); rect(0, 4, 28, 4, P.wood); hline(0, 27, 4, P.woodHi);
+  vline(2, 8, 11, P.k); vline(25, 8, 11, P.k); vline(2, 2, 3, P.k); vline(25, 2, 3, P.k);
+}, 'bench.png');
+prop(24, 17, () => {
+  hline(1, 22, 16, P.shadowA);
+  ring(5, 10, 5, '#0b0e11'); ring(18, 10, 5, '#0b0e11');
+  line(5, 10, 10, 4, '#1b2a33'); line(10, 4, 15, 4, '#1b2a33'); line(15, 4, 18, 10, '#1b2a33'); line(10, 4, 11, 10, '#1b2a33'); line(11, 10, 15, 4, '#1b2a33');
+  hline(13, 16, 2, '#0b0e11'); hline(8, 11, 2, '#0b0e11');
+}, 'bicycle.png');
+prop(10, 34, () => {
+  hline(2, 7, 33, P.shadowA);
+  vline(4, 8, 33, '#1b2025'); vline(5, 8, 33, '#2a3036');
+  rect(0, 0, 10, 8, '#e9e2c8'); hline(0, 9, 7, '#b9b29a'); text('4', 3, 1, '#2f5a3a');
+}, 'tram_stop_sign.png');
+prop(50, 19, () => {
+  rect(1, 16, 48, 2, P.shadowA);
+  rect(1, 1, 48, 15, P.car); hline(2, 47, 0, P.car); hline(2, 47, 16, P.carD);
+  rect(13, 3, 22, 11, P.carD); rect(8, 3, 5, 11, P.carGlass); rect(35, 3, 4, 11, P.carGlass);
+  hline(14, 33, 3, '#6a3432');
+  px(1, 2, '#d9d2b8'); px(1, 14, '#d9d2b8'); px(48, 2, '#8a2a24'); px(48, 14, '#8a2a24');
+}, 'car_parked.png');
+prop(12, 30, () => {
+  ellipse(5, 28, 6, 1, P.shadowA);
+  rect(4, 0, 4, 28, P.bark); vline(4, 0, 27, P.barkD); px(3, 26, P.bark); px(8, 26, P.bark); px(2, 27, P.barkD); px(9, 27, P.barkD);
+  px(6, 8, P.barkD); px(5, 15, P.barkD); px(6, 21, P.barkD);
+}, 'linden_trunk.png');
+prop(76, 56, () => {
+  const blobs = [];
+  for (let n = 0; n < 34; n++) {
+    const a = rnd() * 6.283, r = Math.sqrt(rnd());
+    blobs.push([38 + Math.cos(a) * r * 26, 28 + Math.sin(a) * r * 18, 6 + Math.floor(rnd() * 5)]);
+  }
+  for (const [bx, by, br] of blobs) ellipse(Math.round(bx), Math.round(by), br, br - 1, P.leaf0);
+  for (const [bx, by, br] of blobs) ellipse(Math.round(bx), Math.round(by) - 1, br - 2, br - 3, P.leaf1);
+  for (const [bx, by, br] of blobs) ellipse(Math.round(bx) - 1, Math.round(by) - 2, Math.max(1, br - 4), Math.max(1, br - 5), P.leaf2);
+  for (let n = 0; n < 60; n++) { const [bx, by, br] = pick(blobs); px(bx - br / 2 + rnd() * 3, by - br / 2 + rnd() * 2, P.leaf3); }
+}, 'linden_canopy.png');
+
+// ================================================================ CHARACTERS
+// Ari: 12x24 frames, 14 columns x 3 rows. Rows: down, up, side (faces right; flip for left).
+// Columns: 0-1 idle, 2-5 walk, 6-9 run, 10-11 interact, 12-13 phone.
+const ARI = { h: P.jacketD, H: P.jacketHi, s: P.skinLit, e: P.hair, j: P.jacketD, J: P.jacket, b: P.pack, B: P.pack, p: P.packD, k: P.skin,
+  L: P.jeans, l: P.jeansD, D: P.jeansD, W: P.shoe, o: [0, 0, 0, 80], P: '#dff0ff', q: '#a9c8e8' };
+const UPPER = {
+  down: ['....hhhh....', '...hHHHHh...', '..hHHHHHHh..', '..hHssssHh..', '..hHesseHh..', '..hHssssHh..', '...hjssjh...',
+    '..jJbJJbJj..', '.jJJbJJbJJj.', '.jJJJJJJJJj.', '.jJJJJJJJJj.', '.jJJJJJJJJj.', '.kJJJJJJJJk.', '..jJJJJJJj..', '..jjjjjjjj..'],
+  up: ['....hhhh....', '...hHHHHh...', '..hHHHHHHh..', '..hHHHHHHh..', '..hHHHHHHh..', '..hhHHHHhh..', '...hjjjjh...',
+    '..jJBBBBJj..', '.jJBBBBBBJj.', '.jJBBppBBJj.', '.jJBBBBBBJj.', '.jJBBBBBBJj.', '.kJJBBBBJJk.', '..jJJJJJJj..', '..jjjjjjjj..'],
+  side: ['....hhhh....', '...hHHHHhh..', '..hHHHHHss..', '..hHHHHHes..', '..hHHHHHss..', '..hhHHHHs...', '...hhjjh....',
+    '..BBjJJJj...', '.BBBjJJJJj..', '.BBBjJJJJj..', '.BBBjJJJJj..', '.BBBjJJJJj..', '..BBjJJkJj..', '...jJJJJj...', '...jjjjjj...'],
+};
+// Row overrides for poses (row index -> replacement row).
+const POSE = {
+  down: {
+    interact: [{ 10: '.jJkJJJJkJj.', 12: '.jJJJJJJJJj.' }, { 9: '.jJkJJJJkJj.', 12: '.jJJJJJJJJj.' }],
+    phone: [{ 4: '..hHssssHh..', 5: '..hHesseHh..', 11: '.jJJJkPkJJj.', 12: '.jJJJJJJJJj.' }, { 4: '..hHssssHh..', 5: '..hHesseHh..', 11: '.jJJJkqkJJj.', 12: '.jJJJJJJJJj.' }],
+  },
+  up: {
+    interact: [{ 10: '.kJBBBBBBJk.', 12: '.jJJBBBBJJj.' }, { 9: '.kJBBBBBBJk.', 12: '.jJJBBBBJJj.' }],
+    phone: [{ 12: '.jJJBBBBJJj.' }, { 12: '.jJJBBBBJJj.', 0: '.....hhh....' }],
+  },
+  side: {
+    interact: [{ 10: '.BBBjJJJJjk.', 12: '..BBjJJJJj..' }, { 9: '.BBBjJJJJjkk', 12: '..BBjJJJJj..' }],
+    phone: [{ 3: '..hHHHHHss..', 4: '..hHHHHHes..', 10: '.BBBjJJJkP..', 12: '..BBjJJJJj..' }, { 3: '..hHHHHHss..', 4: '..hHHHHHes..', 10: '.BBBjJJJkq..', 12: '..BBjJJJJj..' }],
+  },
+};
+const withRows = (rows, changes) => rows.map((r, i) => changes[i] !== undefined ? changes[i] : r);
+function legsFront(liftL, liftR, amt = 1) {
+  const rows = ['..LLLLLLLL..'];
+  for (let r = 16; r <= 22; r++) {
+    const row = [...'............'];
+    for (const [c0, lift] of [[2, liftL], [7, liftR]]) {
+      const end = lift ? 22 - amt : 22; let ch = null;
+      if (r <= end - 2) ch = 'L'; else if (r === end - 1) ch = 'l'; else if (r === end) ch = 'W';
+      if (ch) for (let c = c0; c < c0 + 3; c++) row[c] = ch;
+    }
+    rows.push(row.join(''));
+  }
+  rows.push('.oooooooooo.');
+  return rows;
+}
+const LEGS_SIDE = {
+  stand: ['...LLLLLL...', '....LLLL....', '....LLLL....', '....LLLL....', '....LLLL....', '....LLLL....', '....llll....', '....WWWWW...', '..oooooooo..'],
+  strideA: ['...LLLLLL...', '....LLLL....', '...DD..LL...', '...DD..LL...', '..DD....LL..', '..DD....LL..', '..DD....ll..', '.WW.....WWW.', '.oooooooooo.'],
+  strideB: ['...LLLLLL...', '....LLLL....', '...LL..DD...', '...LL..DD...', '..LL....DD..', '..LL....DD..', '..ll....DD..', '.WW.....WWW.', '.oooooooooo.'],
+  runA: ['...LLLLLL...', '...LL.LL....', '..DD...LL...', '..DD....LL..', '.DD.....LL..', '.DD......LL.', '.DD......ll.', 'WW.......WWW', '.oooooooooo.'],
+};
+LEGS_SIDE.runB = LEGS_SIDE.runA.map(r => r.replace(/[LDl]/g, c => c === 'L' ? 'D' : 'L'));
+C = new Canvas(14 * 12, 72);
+['down', 'up', 'side'].forEach((dir, row) => {
+  const side = dir === 'side';
+  const stand = side ? LEGS_SIDE.stand : legsFront(0, 0);
+  // [legs, body bob (px down), row overrides, lean (px right, side only)]
+  const frames = [
+    [stand, 0, null, 0], [stand, 1, null, 0],
+    [side ? LEGS_SIDE.strideA : legsFront(1, 0), 0, null, 0], [stand, 1, null, 0], [side ? LEGS_SIDE.strideB : legsFront(0, 1), 0, null, 0], [stand, 1, null, 0],
+    [side ? LEGS_SIDE.runA : legsFront(2, 0, 2), 0, null, 1], [stand, 1, null, 1], [side ? LEGS_SIDE.runB : legsFront(0, 2, 2), 0, null, 1], [stand, 1, null, 1],
+    [stand, 0, POSE[dir].interact[0], 0], [stand, 0, POSE[dir].interact[1], 0],
+    [stand, 0, POSE[dir].phone[0], 0], [stand, 0, POSE[dir].phone[1], 0],
+  ];
+  frames.forEach(([legs, bob, change, lean], col) => {
+    const ox = col * 12, oy = row * 24;
+    sprite(ox, oy + 15, legs, ARI);
+    sprite(ox + (side ? lean : 0), oy + bob, change ? withRows(UPPER[dir], change) : UPPER[dir], ARI);
+  });
+});
+C.save('characters/ari_sheet.png');
+
+// smoker by the café door: 8x21 frames, frame 0 = hand down, frame 1 = cigarette at mouth
+const SMOKER = ['..aaaa..', '.aaaaaa.', '.aSSSSa.', '..SSSS..', '.cCCCCc.', 'cCCCCCCc', 'cCCCCCCc', 'cCCCCCCc', 'cCCCCCCc', '.cCCCCc.', '.cCCCCc.',
+  '..dd.dd.', '..dd.dd.', '..dd.dd.', '..dd.dd.', '..dd.dd.', '..ee.ee.', '..ee.ee.', '..ee.ee.', '..ff.ff.', '.oooooo.'];
+const SM = { a: P.hair, S: P.skin, c: P.coatD, C: P.coat, d: '#2a2a2e', e: '#232327', f: '#101012', o: [0, 0, 0, 80] };
+C = new Canvas(16, 21);
+sprite(0, 0, SMOKER, SM); px(7, 6, P.skin); px(7, 5, '#ff8a3a');
+sprite(8, 0, SMOKER, SM); px(14, 4, P.skin); px(14, 3, '#ff8a3a'); px(15, 1, '#6b7379');
+C.save('characters/smoker_sheet.png');
+
+// ================================================================ LIGHT TEXTURES (stepped + ordered dither)
+for (const N of [32, 48, 64, 96, 128, 192]) {
+  C = new Canvas(N, N);
+  const r = N / 2;
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    const d = Math.hypot(x + 0.5 - r, y + 0.5 - r);
+    if (d >= r) { C.set(x, y, [0, 0, 0, 255]); continue; }
+    const f = Math.pow(1 - d / r, 1.3);
+    const lvl = Math.max(0, Math.min(3, Math.floor(f * 3.4 + BAYER[(y & 3) * 4 + (x & 3)] / 16 - 0.3)));
+    const v = Math.round([0, 0.34, 0.67, 1][lvl] * 255);
+    C.set(x, y, [v, v, v, 255]);
+  }
+  C.save(`lights/light_${N}.png`);
+}
+
+// ================================================================ WET REFLECTION STREAKS (white; tinted in-engine)
+for (const [name, w, len] of [["wide_long", 16, 96], ["wide_short", 16, 56], ["narrow_long", 6, 96], ["narrow_short", 6, 56]]) {
+  C = new Canvas(w, len);
+  seed = w * 7 + len;
+  for (let y = 0; y < len; y++) {
+    const t = y / len;
+    if (y % 2 === 1 && rnd() < 0.5) continue;
+    let x = Math.floor(rnd() * 3) - 1;
+    while (x < w) {
+      const len = 1 + Math.floor(rnd() * 4);
+      if (rnd() < 0.85 - t * 0.6) for (let k = 0; k < len; k++) {
+        const a = Math.round(255 * (1 - t) * (0.6 + 0.4 * rnd()));
+        C.set(x + k, y, [255, 255, 255, a]);
+      }
+      x += len + 1 + Math.floor(rnd() * 3);
+    }
+  }
+  C.save(`fx/reflection_${name}.png`);
+}
+
+// ================================================================ WEATHER SPRITES
+C = new Canvas(3, 5); for (const [x, y] of [[2, 0], [2, 1], [1, 2], [1, 3], [0, 4]]) C.set(x, y, [255, 255, 255, 255]); C.save('fx/rain_drop.png');
+C = new Canvas(3, 2); for (const [x, y] of [[1, 0], [0, 1], [2, 1]]) C.set(x, y, [255, 255, 255, 255]); C.save('fx/rain_splash.png');
+
+// ================================================================ ARI'S APARTMENT (cutaway room 160x128, glow layer, window rain, desk chair)
+C = new Canvas(160, 128); G = new Canvas(160, 128);
+{
+  const AP = { wall: '#3d4438', wall2: '#434a3d', stripe: '#383f34', skirt: '#2a2620', floor0: '#3a2a20', floor1: '#432f23', floorLine: '#2a1e17',
+    rug: '#5a2e2a', rug2: '#6a3a32', rugEdge: '#3e211e', cut: '#16181c', cutTop: '#2a2d33' };
+  // back wall (faded striped wallpaper) and skirting
+  for (let y = 0; y < 44; y++) for (let x = 0; x < 160; x++) px(x, y, x % 8 === 0 ? AP.stripe : (rnd() < 0.1 ? AP.wall2 : AP.wall));
+  hline(0, 159, 42, AP.skirt); hline(0, 159, 43, AP.skirt);
+  // floor planks
+  for (let y = 44; y < 120; y++) for (let x = 0; x < 160; x++) {
+    const row = Math.floor((y - 44) / 5), off = (row * 23) % 40;
+    px(x, y, (y - 44) % 5 === 4 || (x + off) % 40 === 0 ? AP.floorLine : (rnd() < 0.1 ? AP.floor1 : AP.floor0));
+  }
+  // rug
+  rect(84, 72, 36, 30, AP.rugEdge); rect(86, 74, 32, 26, AP.rug);
+  for (let y = 76; y < 98; y += 4) for (let x = 88; x < 116; x += 4) px(x + ((y / 4) % 2 ? 2 : 0), y, AP.rug2);
+  // window onto the courtyard: the opposite building, a few lit windows
+  rect(29, 5, 34, 30, '#2a2620'); rect(31, 7, 30, 26, '#0e141d'); rect(31, 18, 30, 15, '#161b22');
+  EMIT = 1; for (const [wx, wy] of [[34, 21], [41, 27], [52, 21], [55, 27]]) { rect(wx, wy, 4, 4, P.warm1); px(wx, wy, P.warm0); } EMIT = 0;
+  vline(46, 7, 32, '#2a2620'); hline(31, 60, 19, '#2a2620');
+  rect(27, 34, 38, 3, '#4a4038');
+  rect(32, 37, 28, 5, '#8a8f88'); for (let x = 33; x < 60; x += 3) vline(x, 37, 41, '#6a6f68');
+  // shelf: books, the face-down photo, the shoebox with the dead laptop ("not yet")
+  hline(6, 26, 18, '#4a3122'); hline(6, 26, 31, '#4a3122');
+  for (let x = 7, i = 0; x < 20; x += 2, i++) rect(x, 12 + (i % 2), 2, 6 - (i % 2), pick(['#5a3a4a', '#3a4a5a', '#6a5a3a', '#4a5a3a', '#7a4a3a']));
+  rect(21, 15, 5, 3, '#3a3530'); hline(21, 25, 15, '#4a4540');
+  rect(8, 25, 13, 6, '#8a7a5a'); hline(8, 20, 25, '#a89a72'); px(13, 27, '#e9e2c8'); px(14, 27, '#e9e2c8'); px(13, 28, '#e9e2c8');
+  // investigation board (empty for now, one note)
+  rect(64, 2, 32, 19, '#4a3122'); rect(65, 3, 30, 17, '#8a6a42');
+  for (let n = 0; n < 40; n++) px(65 + Math.floor(rnd() * 30), 3 + Math.floor(rnd() * 17), '#7a5c38');
+  rect(69, 6, 7, 6, '#e9e2c8'); px(72, 6, '#c44d3f');
+  // desk, PC, monitor, lamp, keyboard, mug
+  rect(68, 38, 40, 9, '#5a3b2a'); hline(68, 107, 38, '#6e4a33'); rect(68, 47, 40, 8, '#432c20');
+  vline(69, 47, 62, '#2a1e17'); vline(106, 47, 62, '#2a1e17');
+  rect(96, 50, 9, 12, '#1d2128'); EMIT = 1; px(100, 52, '#7ad08f'); EMIT = 0;
+  rect(77, 22, 20, 15, '#1a1d22');
+  EMIT = 1; rect(78, 23, 18, 12, '#5a86b8'); for (let j = 0; j < 4; j++) hline(80, 80 + 6 + Math.floor(rnd() * 8), 25 + j * 2, '#cfe6ff'); rect(80, 33, 5, 1, '#e9e15c'); EMIT = 0;
+  rect(85, 37, 4, 2, '#1a1d22');
+  rect(79, 41, 14, 3, '#2a2d33'); for (let x = 80; x < 92; x += 2) px(x, 42, '#4a4f57');
+  rect(98, 40, 3, 3, '#c9c2b0'); px(99, 40, '#2a1e17');
+  vline(72, 30, 40, '#2a2d33'); line(72, 30, 76, 27, '#2a2d33'); rect(75, 26, 4, 2, '#3a3f44'); EMIT = 1; hline(75, 78, 28, '#ffe2b0'); EMIT = 0;
+  line(100, 62, 108, 70, '#14181c'); line(108, 70, 126, 72, '#14181c');
+  // kitchen corner: cupboard, counter with sink and the broken kettle, fridge
+  rect(114, 12, 28, 14, '#4a5a52'); vline(128, 12, 25, '#3a463f'); hline(114, 141, 25, '#3a463f');
+  rect(114, 38, 30, 8, '#7a7a72'); hline(114, 143, 38, '#9a9a90'); rect(114, 46, 30, 10, '#4a5a52'); for (const x of [123, 133]) vline(x, 46, 55, '#3a463f');
+  rect(118, 39, 9, 5, '#5a6066'); rect(119, 40, 7, 3, '#3a4046'); vline(122, 34, 38, '#8a949b');
+  rect(132, 34, 6, 5, '#2a2d33'); px(138, 36, '#2a2d33');
+  rect(144, 18, 13, 38, '#c9c8c0'); hline(144, 156, 18, '#e0dfd8'); hline(144, 156, 34, '#a9a8a0'); vline(154, 22, 30, '#8a8980'); vline(154, 38, 50, '#8a8980'); hline(144, 156, 56, P.shadow);
+  // mattress with blanket and pillow; clothes pile; record player on a crate; shoes by the door
+  rect(8, 74, 54, 24, '#2a2d33'); rect(8, 72, 54, 22, '#c9c2b0'); hline(8, 61, 72, '#e0dacb');
+  rect(10, 74, 14, 8, '#e9e4d8');
+  rect(22, 76, 40, 18, '#3a5a7a'); for (let x = 24; x < 62; x += 6) vline(x, 77, 93, '#335070'); hline(22, 61, 76, '#4a6a8a');
+  rect(8, 94, 54, 3, '#9a9488'); hline(8, 61, 97, P.shadow);
+  rect(40, 101, 12, 5, '#4a4f57'); rect(43, 99, 7, 3, '#7a4a5a'); hline(40, 51, 106, P.shadow);
+  rect(66, 82, 14, 10, '#6e4a33'); hline(66, 79, 82, '#8a5c3a'); vline(72, 83, 91, '#4a3122');
+  rect(66, 77, 14, 5, '#2a2d33'); ellipse(71, 79, 3, 1, '#0f1216'); px(71, 79, '#c44d3f'); px(77, 78, '#8a949b');
+  EMIT = 1; px(78, 80, '#ff8a3a'); EMIT = 0;
+  rect(110, 110, 4, 3, '#cfc8b8'); rect(115, 111, 4, 3, '#cfc8b8');
+  // cut walls: sides, and the front wall with the doorway
+  rect(0, 0, 3, 120, AP.cut); rect(157, 0, 3, 120, AP.cut);
+  for (let x = 0; x < 160; x++) if (x < 118 || x > 141) { px(x, 120, AP.cutTop); rect(x, 121, 1, 7, AP.cut); }
+  rect(118, 120, 24, 8, '#2a1e17'); hline(118, 141, 120, '#4a3a2c');
+}
+C.save('interiors/ari_apartment_base.png'); G.save('interiors/ari_apartment_glow.png'); G = null;
+// rain running down the window glass: 4 frames of 30x26
+C = new Canvas(120, 26);
+{
+  const drops = []; for (let n = 0; n < 14; n++) drops.push([Math.floor(rnd() * 30), Math.floor(rnd() * 26), 2 + Math.floor(rnd() * 4)]);
+  for (let f = 0; f < 4; f++) for (const [dx, dy, len] of drops) for (let k = 0; k < len; k++) C.set(f * 30 + dx, (dy + f * 7 + k) % 26, [190, 210, 235, 90 + k * 30]);
+}
+C.save('interiors/window_rain.png');
+C = new Canvas(12, 18);
+hline(1, 10, 17, P.shadowA); rect(1, 0, 10, 8, '#2a2d33'); hline(1, 10, 0, '#3a3f44'); rect(0, 8, 12, 4, '#3a3f44'); hline(0, 11, 8, '#4a4f57');
+vline(2, 12, 16, P.k); vline(9, 12, 16, P.k); vline(5, 12, 16, P.k);
+C.save('props/desk_chair.png');
+
+let FONT_CELLS = null;
+// Draws text with the game font. y is the top of the 11 px cell (capitals start 2 rows lower).
+function fontWidth(str, scale = 1) { let w = 0; for (const ch of str) w += (ch === ' ' ? 3 : FONT_CELLS[ch][0].length) * scale + scale; return w - scale; }
+function fontText(str, x, y, color, scale = 1) {
+  for (const ch of str) {
+    if (ch === ' ') { x += 4 * scale; continue; }
+    const cell = FONT_CELLS[ch]; if (!cell) throw new Error('no glyph ' + ch);
+    cell.forEach((row, j) => [...row].forEach((b, i) => { if (b === '#') rect(x + i * scale, y + j * scale, scale, scale, color); }));
+    x += (cell[0].length + 1) * scale;
+  }
+}
+// ================================================================ PIXEL FONT "Kaaru Pixel" (proportional, 11 px cell)
+// Rows 0-1: accents on capitals; rows 2-8: capitals/ascenders (baseline under row 8); rows 4-8: x-height; rows 9-10: descenders.
+// Each glyph is listed from row 2 down. tools/bake_font.gd turns the atlas + JSON into res://assets/fonts/kaaru_pixel.tres.
+{
+  const G7 = s => s.split(' ');
+  const LOW = s => ['', ''].concat(s.split(' ')); // lowercase: starts at row 4
+  const GLYPHS = {
+    A: G7('.###. #...# #...# ##### #...# #...# #...#'), B: G7('####. #...# #...# ####. #...# #...# ####.'),
+    C: G7('.###. #...# #.... #.... #.... #...# .###.'), D: G7('####. #...# #...# #...# #...# #...# ####.'),
+    E: G7('##### #.... #.... ####. #.... #.... #####'), F: G7('##### #.... #.... ####. #.... #.... #....'),
+    G: G7('.###. #...# #.... #.### #...# #...# .####'), H: G7('#...# #...# #...# ##### #...# #...# #...#'),
+    I: G7('### .#. .#. .#. .#. .#. ###'), J: G7('....# ....# ....# ....# ....# #...# .###.'),
+    K: G7('#...# #..#. #.#.. ##... #.#.. #..#. #...#'), L: G7('#.... #.... #.... #.... #.... #.... #####'),
+    M: G7('#...# ##.## #.#.# #.#.# #...# #...# #...#'), N: G7('#...# ##..# #.#.# #.#.# #..## #...# #...#'),
+    O: G7('.###. #...# #...# #...# #...# #...# .###.'), P: G7('####. #...# #...# ####. #.... #.... #....'),
+    Q: G7('.###. #...# #...# #...# #.#.# #..#. .##.#'), R: G7('####. #...# #...# ####. #.#.. #..#. #...#'),
+    S: G7('.###. #...# #.... .###. ....# #...# .###.'), T: G7('##### ..#.. ..#.. ..#.. ..#.. ..#.. ..#..'),
+    U: G7('#...# #...# #...# #...# #...# #...# .###.'), V: G7('#...# #...# #...# #...# .#.#. .#.#. ..#..'),
+    W: G7('#...# #...# #...# #.#.# #.#.# ##.## #...#'), X: G7('#...# #...# .#.#. ..#.. .#.#. #...# #...#'),
+    Y: G7('#...# #...# .#.#. ..#.. ..#.. ..#.. ..#..'), Z: G7('##### ....# ...#. ..#.. .#... #.... #####'),
+    a: LOW('.###. ....# .#### #...# .####'), b: G7('#.... #.... ####. #...# #...# #...# ####.'),
+    c: LOW('.### #... #... #... .###'), d: G7('....# ....# .#### #...# #...# #...# .####'),
+    e: LOW('.###. #...# ##### #.... .###.'), f: G7('..## .#.. #### .#.. .#.. .#.. .#..'),
+    g: LOW('.#### #...# #...# #...# .#### ....# .###.'), h: G7('#.... #.... ####. #...# #...# #...# #...#'),
+    i: G7('# . # # # # #'), j: G7('..# ... ..# ..# ..# ..# ..# #.# .#.'),
+    k: G7('#... #... #..# #.#. ##.. #.#. #..#'), l: G7('#. #. #. #. #. #. .#'),
+    m: LOW('####. #.#.# #.#.# #.#.# #.#.#'), n: LOW('####. #...# #...# #...# #...#'),
+    o: LOW('.###. #...# #...# #...# .###.'), p: LOW('####. #...# #...# #...# ####. #.... #....'),
+    q: LOW('.#### #...# #...# #...# .#### ....# ....#'), r: LOW('#.## ##.. #... #... #...'),
+    s: LOW('.### #... .##. ...# ###.'), t: G7('.#.. .#.. #### .#.. .#.. .#.. ..##'),
+    u: LOW('#...# #...# #...# #...# .####'), v: LOW('#...# #...# #...# .#.#. ..#..'),
+    w: LOW('#...# #...# #.#.# #.#.# .#.#.'), x: LOW('#...# .#.#. ..#.. .#.#. #...#'),
+    y: LOW('#...# #...# #...# #...# .#### ....# .###.'), z: LOW('##### ...#. ..#.. .#... #####'),
+    0: G7('.###. #...# #..## #.#.# ##..# #...# .###.'), 1: G7('.#. ##. .#. .#. .#. .#. ###'),
+    2: G7('.###. #...# ....# ...#. ..#.. .#... #####'), 3: G7('.###. #...# ....# ..##. ....# #...# .###.'),
+    4: G7('...#. ..##. .#.#. #..#. ##### ...#. ...#.'), 5: G7('##### #.... ####. ....# ....# #...# .###.'),
+    6: G7('.###. #.... #.... ####. #...# #...# .###.'), 7: G7('##### ....# ...#. ..#.. ..#.. ..#.. ..#..'),
+    8: G7('.###. #...# #...# .###. #...# #...# .###.'), 9: G7('.###. #...# #...# .#### ....# ....# .###.'),
+    '.': G7('. . . . . . #'), ',': G7('. . . . . . # #'), '!': G7('# # # # # . #'), '?': G7('.###. #...# ....# ...#. ..#.. ..... ..#..'),
+    "'": G7('# #'), '"': G7('#.# #.#'), '-': G7('... ... ... ###'), ':': G7('. . # . . . #'), ';': G7('. . # . . . # #'),
+    '(': G7('.# #. #. #. #. #. .#'), ')': G7('#. .# .# .# .# .# #.'), '/': G7('....# ...#. ...#. ..#.. .#... .#... #....'),
+    '\u2026': G7('..... ..... ..... ..... ..... ..... #.#.#'), '\u2013': G7('.... .... .... ####'), '\u2014': G7('...... ...... ...... ######'),
+    '\u20ac': G7('.### #... ###. #... ###. #... .###'), '%': G7('##..# ##.#. ...#. ..#.. .#... .#.## #..##'),
+    '&': G7('.##.. #..#. #.#.. .#... #.#.# #..#. .##.#'), '+': G7('..... ..#.. ..#.. ##### ..#.. ..#..'),
+    '*': G7('#.# .#. #.#'), '#': G7('.#.#. ##### .#.#. .#.#. ##### .#.#.'), '=': G7('.... .... #### .... ####'),
+    '_': G7('..... ..... ..... ..... ..... ..... #####'), '[': G7('## #. #. #. #. #. ##'), ']': G7('## .# .# .# .# .# ##'),
+    '<': G7('... ..# .#. #.. .#. ..#'), '>': G7('... #.. .#. ..# .#. #..'), '\u00b7': G7('. . . #'),
+  };
+  // Accents: [base, mark rows, mark top row]
+  const DOTS = w => ['.#.#.'.slice(0, w).padEnd(w, '.')];
+  const center = (mark, w) => mark.map(r => r.padStart(Math.floor((w - r.length) / 2) + r.length, '.').padEnd(w, '.'));
+  const ACC = {
+    '\u00e4': ['a', ['.#.#.'], 2], '\u00f6': ['o', ['.#.#.'], 2], '\u00fc': ['u', ['.#.#.'], 2], '\u00f5': ['o', ['.##.#', '#..#.'], 1],
+    '\u0161': ['s', ['#.#', '.#.'], 1], '\u017e': ['z', ['#.#', '.#.'], 1], '\u015b': ['s', ['..#', '.#.'], 1], '\u00e9': ['e', ['..#', '.#.'], 1],
+    '\u00c4': ['A', ['.#.#.'], 0], '\u00d6': ['O', ['.#.#.'], 0], '\u00dc': ['U', ['.#.#.'], 0], '\u00d5': ['O', ['.##.#', '#..#.'], 0],
+    '\u0160': ['S', ['#.#', '.#.'], 0], '\u017d': ['Z', ['#.#', '.#.'], 0], '\u015a': ['S', ['..#', '.#.'], 0],
+  };
+  const cells = {}; // char -> 11 rows
+  for (const [ch, rows] of Object.entries(GLYPHS)) {
+    const w = Math.max(...rows.map(r => r.length));
+    const full = Array(11).fill('.'.repeat(w));
+    rows.forEach((r, i) => { full[2 + i] = r.padEnd(w, '.'); });
+    cells[ch] = full;
+  }
+  for (const [ch, [base, mark, top]] of Object.entries(ACC)) {
+    const full = cells[base].slice(); const w = full[0].length;
+    center(mark, w).forEach((r, i) => { full[top + i] = r; });
+    cells[ch] = full;
+  }
+  // pack
+  const chars = Object.keys(cells);
+  const ATW = 256; let x = 0, y = 0; const meta = {};
+  for (const ch of chars) { const w = cells[ch][0].length; if (x + w > ATW) { x = 0; y += 12; } meta[ch.codePointAt(0)] = [x, y, w]; x += w + 1; }
+  C = new Canvas(ATW, y + 11);
+  for (const ch of chars) { const [gx, gy] = meta[ch.codePointAt(0)]; cells[ch].forEach((r, j) => [...r].forEach((b, i) => { if (b === '#') C.set(gx + i, gy + j, [255, 255, 255, 255]); })); }
+  C.save('fonts/kaaru_pixel.png');
+  FONT_CELLS = cells; // reused to letter art (menu screens) with the game's own font
+  fs.writeFileSync(path.join(ROOT, 'fonts', 'kaaru_pixel.json'), JSON.stringify({ height: 11, ascent: 9, descent: 2, spacing: 1, space: 3, glyphs: meta }));
+}
+
+// ================================================================ ITEM ICONS (12x12) and pickup sprites
+function icon(file, draw) { C = new Canvas(12, 12); draw(); C.save('items/' + file); }
+icon('phone.png', () => { rect(3, 0, 6, 12, '#1a1d22'); rect(4, 1, 4, 9, '#5a86b8'); hline(5, 6, 3, '#cfe6ff'); hline(5, 7, 5, '#cfe6ff'); px(6, 11, '#4a4f57'); });
+icon('keys.png', () => { ring(4, 4, 3, '#b08a4a'); vline(6, 6, 11, '#c9c2b0'); px(7, 9, '#c9c2b0'); px(7, 11, '#c9c2b0'); vline(9, 5, 10, '#8a949b'); px(10, 8, '#8a949b'); px(10, 10, '#8a949b'); px(4, 4, '#5e3820'); });
+icon('coffee.png', () => { rect(3, 2, 7, 1, '#e9e2c8'); rect(3, 3, 6, 8, '#c9c2b0'); rect(3, 5, 6, 3, '#5a3b2a'); hline(4, 7, 11, '#8a8478'); px(1, 0, '#8a949b'); px(2, 1, '#8a949b'); });
+icon('rye_bread.png', () => { ellipse(6, 7, 5, 3, '#5a3422'); ellipse(6, 6, 4, 2, '#6e4030'); px(4, 5, '#8a5a3a'); px(7, 5, '#8a5a3a'); px(9, 6, '#8a5a3a'); });
+icon('rent_letter.png', () => { rect(1, 3, 10, 7, '#d8d2c4'); line(1, 3, 6, 7, '#8a8478'); line(6, 7, 10, 3, '#8a8478'); px(8, 8, '#c44d3f'); });
+C = new Canvas(5, 3); rect(0, 0, 5, 3, '#1a1d22'); EMIT = 0; rect(1, 0, 3, 2, '#5a86b8'); C.save('props/phone_floor.png');
+C = new Canvas(5, 4); ring(1, 1, 1, '#b08a4a'); vline(3, 1, 3, '#c9c2b0'); vline(4, 0, 2, '#8a949b'); C.save('props/keys_counter.png');
+C = new Canvas(7, 5); rect(0, 0, 7, 5, '#d8d2c4'); line(0, 0, 3, 2, '#8a8478'); line(3, 2, 6, 0, '#8a8478'); hline(0, 6, 4, '#a9a294'); C.save('props/envelope.png');
+// Ari asleep: hair and face on the pillow, a hand over the blanket edge (laid over the mattress at the pillow)
+C = new Canvas(16, 10);
+ellipse(6, 4, 5, 4, P.hair); ellipse(7, 5, 3, 2, P.skinLit); px(6, 5, P.hair); px(9, 5, P.hair); rect(11, 7, 4, 2, P.skin);
+C.save('characters/ari_asleep.png');
+// Noora behind the counter: 12x24, 2 frames (idle, looking down at the phone she is fixing)
+{
+  const NO = { h: '#1d1512', H: '#2a1d18', s: '#a8785a', e: '#1d1512', v: '#2f6a5a', V: '#3d8270', w: '#e9e2c8', l: '#2a2d33', W: '#cfc8b8', o: [0, 0, 0, 80] };
+  const up = ['...hhhhhh...', '..hHHHHHHh..', '.hHHHHHHHHh.', '.hHssssssHh.', '.hHesssseHh.', '.hHssssssHh.', '.hhhsssshhh.',
+    '..vVwwwwVv..', '.vVVwwwwVVv.', '.vVVVVVVVVv.', '.vVVVVVVVVv.', '.vVVVVVVVVv.', '.sVVVVVVVVs.', '..vVVVVVVv..', '..vvvvvvvv..'];
+  const legs = ['..llllllll..', '..lll..lll..', '..lll..lll..', '..lll..lll..', '..lll..lll..', '..lll..lll..', '..lll..lll..', '..WWW..WWW..', '.oooooooooo.'];
+  C = new Canvas(24, 24);
+  sprite(0, 0, up, NO); sprite(0, 15, legs, NO);
+  const down = up.slice(); down[4] = '.hHssssssHh.'; down[5] = '.hHesssseHh.'; down[12] = '.vVVVssVVVv.';
+  sprite(12, 1, down, NO); sprite(12, 15, legs, NO);
+  C.save('characters/noora_sheet.png');
+}
+
+// ================================================================ POOD (24h grocery) interior: cutaway 192x128 + glow
+C = new Canvas(192, 128); G = new Canvas(192, 128);
+{
+  const Q = { wall: '#c9d4cc', wall2: '#bccac0', grout: '#a9b8ae', floorA: '#3a4044', floorB: '#4a5054', cut: '#16181c', cutTop: '#2a2d33', shelf: '#5f686f', shelfD: '#454c52' };
+  for (let y = 0; y < 44; y++) for (let x = 0; x < 192; x++) px(x, y, (x % 8 === 0 || y % 8 === 0) ? Q.grout : (rnd() < 0.08 ? Q.wall2 : Q.wall));
+  hline(0, 191, 43, '#6a746e');
+  for (let y = 44; y < 120; y++) for (let x = 0; x < 192; x++) px(x, y, ((Math.floor(x / 8) + Math.floor((y - 44) / 8)) % 2) ? Q.floorA : Q.floorB);
+  // back wall fridges, lit from inside
+  rect(6, 6, 76, 42, '#2a3036'); EMIT = 1;
+  for (let k = 0; k < 4; k++) {
+    const fx = 8 + k * 18; rect(fx, 8, 16, 36, P.cold1); rect(fx, 8, 16, 4, P.cold0);
+    for (const sy of [18, 27, 36]) { hline(fx, fx + 15, sy, P.cold2); for (let i = 0; i < 7; i++) rect(fx + 1 + i * 2, sy - 3, 1, 3, pick(['#e9e2c8', '#c44d3f', '#5b8fbf', '#d9a63c', '#7ad08f'])); }
+  }
+  EMIT = 0;
+  for (let k = 0; k <= 4; k++) vline(7 + k * 18, 8, 43, '#2a3036');
+  // wall sign "POOD 24" above the shelves
+  EMIT = 1; rect(100, 4, 40, 9, '#2d5148'); text('OPEN', 104, 6, P.cold0); text('24', 124, 6, '#e9e15c'); EMIT = 0;
+  // two shelf islands seen from the front (top surface + front face full of products)
+  for (const [sx, sy, sw] of [[20, 62, 64], [20, 86, 64]]) {
+    rect(sx, sy, sw, 4, '#7a848b'); rect(sx, sy + 4, sw, 12, Q.shelfD); hline(sx, sx + sw - 1, sy + 10, Q.shelf);
+    for (let i = 0; i < sw - 2; i += 2) { const c = pick(['#c44d3f', '#d9a63c', '#e9e2c8', '#5b8fbf', '#7a4a5a', '#6a7a4a', '#8a5a3a']); rect(sx + 1 + i, sy + 5, 1, 4, c); rect(sx + 1 + i, sy + 11, 1, 4, pick(['#c44d3f', '#e9e2c8', '#5b8fbf', '#d9a63c'])); }
+    hline(sx, sx + sw - 1, sy + 16, P.shadow);
+  }
+  // counter with register on the right; cigarettes and lottery behind it
+  rect(150, 18, 36, 24, '#3a3f44'); for (let i = 0; i < 16; i++) rect(152 + (i % 8) * 4, 20 + Math.floor(i / 8) * 9, 3, 7, pick(['#e9e2c8', '#c44d3f', '#d9d2b8', '#5b8fbf']));
+  // newspaper rack and a basket stack by the door
+  rect(100, 96, 18, 14, '#5f686f'); for (let i = 0; i < 4; i++) rect(102 + i * 4, 97, 3, 10, pick(['#e9e2c8', '#d9d2b8', '#c9b98f']));
+  for (let i = 0; i < 3; i++) rect(124, 104 - i * 2, 12, 4, '#c44d3f');
+  // cut walls and the front door gap (x 148-172)
+  rect(0, 0, 3, 120, Q.cut); rect(189, 0, 3, 120, Q.cut);
+  for (let x = 0; x < 192; x++) if (x < 148 || x > 171) { px(x, 120, Q.cutTop); rect(x, 121, 1, 7, Q.cut); }
+  rect(148, 120, 24, 8, '#4a5054'); hline(148, 171, 120, '#6a746e');
+}
+C.save('interiors/pood_base.png'); G.save('interiors/pood_glow.png'); G = null;
+// the counter is its own sprite (52x32, origin at its front base) so Noora can stand behind it
+C = new Canvas(52, 32); G = new Canvas(52, 32);
+rect(0, 7, 52, 8, '#8a8f88'); hline(0, 51, 7, '#a9aea6'); rect(0, 15, 52, 16, '#5a6066'); hline(0, 51, 31, P.shadow);
+rect(28, 0, 12, 7, '#2a2d33'); EMIT = 1; rect(29, 1, 10, 4, '#7ad08f'); text('1', 30, 1, '#14231b'); EMIT = 0;
+rect(8, 4, 10, 3, '#c9c2b0'); rect(9, 4, 3, 2, '#2a2d33'); // the phone Noora is fixing, open
+C.save('interiors/pood_counter.png'); G.save('interiors/pood_counter_glow.png'); G = null;
+// TELEFON relief over the substation door (cast concrete)
+C = new Canvas(37, 7); rect(0, 0, 37, 7, '#5a564e'); hline(0, 36, 6, '#3a3630'); text('TELEPHONE', 1, 1, '#8a8478'); C.save('decals/relief_telefon.png');
+
+// ================================================================ M4: PEOPLE (12x24, 2 frames each)
+{
+  const PERSON = (pal, up, legs, file, altRows) => {
+    C = new Canvas(24, 24);
+    sprite(0, 0, up, pal); sprite(0, 15, legs, pal);
+    const alt = up.slice(); for (const [i, r] of Object.entries(altRows)) alt[i] = r;
+    sprite(12, 1, alt, pal); sprite(12, 15, legs, pal);
+    C.save('characters/' + file);
+  };
+  const LEGS = ['..llllllll..', '..lll..lll..', '..lll..lll..', '..lll..lll..', '..lll..lll..', '..lll..lll..', '..lll..lll..', '..WWW..WWW..', '.oooooooooo.'];
+  // Edvin Karro: 60s, grey hair and beard, glasses, brown cardigan
+  PERSON({ h: '#8a8a86', H: '#a8a8a2', s: '#c49a7a', e: '#2a2d33', g: '#5f686f', b: '#9a9a94', c: '#5a3b2a', C: '#6e4a33', w: '#c9c2b0', l: '#2a2d33', W: '#3a2a20', o: [0, 0, 0, 80] },
+    ['....hhhh....', '...hHHHHh...', '..hHHHHHHh..', '..hHssssHh..', '..hgegsegh..', '..hHssssHh..', '...bbbbbb...',
+      '..cCwbbwCc..', '.cCCwwwwCCc.', '.cCCCCCCCCc.', '.cCCCCCCCCc.', '.cCCCCCCCCc.', '.sCCCCCCCCs.', '..cCCCCCCc..', '..cccccccc..'],
+    LEGS, 'edvin_sheet.png', { 4: '..hHssssHh..', 5: '..hgegsegh..', 12: '.cCCCssCCCc.' });
+  // Ülle Mets: 58, red-brown hair in a bun, green blouse, white apron
+  PERSON({ h: '#6a2e22', H: '#8a4030', s: '#d0a888', e: '#2a1d18', v: '#3d6a50', V: '#4d8060', a: '#e9e4d8', A: '#c9c2b0', l: '#3a3530', W: '#2a2420', o: [0, 0, 0, 80] },
+    ['....hhhh....', '...hHHHHh...', '..hHHHHHHh..', '..hHssssHh..', '..hHesseHh..', '..hHssssHh..', '...hssssh...',
+      '..vVaaaaVv..', '.vVVaaaaVVv.', '.vVVaaaaVVv.', '.vVVaaaaVVv.', '.vVAaaaaAVv.', '.sVAaaaaAVs.', '..vAaaaaAv..', '..vAAAAAAv..'],
+    LEGS, 'ulle_sheet.png', { 4: '..hHssssHh..', 5: '..hHesseHh..', 12: '.sVAaaaaAs..' });
+  // Tiina, POOD's day cashier: fair hair, red work vest
+  PERSON({ h: '#c9a868', H: '#e0c080', s: '#d8b89f', e: '#2a1d18', v: '#8a2a24', V: '#a83a30', w: '#e9e2c8', l: '#2a2d33', W: '#cfc8b8', o: [0, 0, 0, 80] },
+    ['...hhhhhh...', '..hHHHHHHh..', '.hHHHHHHHHh.', '.hHssssssHh.', '.hHesssseHh.', '.hHssssssHh.', '.hhhsssshhh.',
+      '..vVwwwwVv..', '.vVVwwwwVVv.', '.vVVVVVVVVv.', '.vVVVVVVVVv.', '.vVVVVVVVVv.', '.sVVVVVVVVs.', '..vVVVVVVv..', '..vvvvvvvv..'],
+    LEGS, 'tiina_sheet.png', { 4: '.hHssssssHh.', 5: '.hHesssseHh.' });
+}
+
+// ================================================================ M4: ICONS
+icon('repair_kit.png', () => { rect(1, 3, 10, 7, '#5a3b2a'); rect(1, 3, 10, 2, '#6e4a33'); rect(4, 1, 4, 2, '#3a2a20'); px(5, 6, '#c9c2b0'); px(6, 6, '#c9c2b0'); hline(2, 9, 9, '#3a2a20'); });
+icon('note.png', () => { rect(2, 1, 8, 10, '#e9e2c8'); for (const y of [3, 5, 7]) hline(3, 8, y, '#8a8478'); px(6, 1, '#c44d3f'); });
+// desktop app icons, 16x16
+function appIcon(file, draw) { C = new Canvas(16, 16); draw(); C.save('ui/' + file); }
+appIcon('app_messages.png', () => { rect(1, 3, 14, 9, '#5a86b8'); hline(2, 13, 2, '#7aa6d8'); rect(3, 12, 3, 2, '#5a86b8'); px(3, 14, '#5a86b8'); for (const y of [5, 7, 9]) hline(3, 12 - (y % 3), y, '#cfe6ff'); });
+appIcon('app_jobs.png', () => { rect(2, 2, 12, 12, '#8a6a42'); rect(3, 3, 10, 10, '#a8865a'); rect(4, 4, 4, 3, '#e9e2c8'); rect(9, 6, 3, 4, '#e9e2c8'); px(6, 4, '#c44d3f'); px(10, 6, '#c44d3f'); });
+appIcon('app_files.png', () => { rect(1, 4, 14, 10, '#c9a24a'); rect(1, 3, 6, 2, '#c9a24a'); hline(1, 14, 4, '#e0bc60'); hline(1, 14, 13, '#8a6a2a'); });
+appIcon('app_drive.png', () => { rect(2, 4, 12, 8, '#5f686f'); hline(2, 13, 4, '#8a949b'); px(11, 9, '#3a2a20'); px(4, 9, '#2a2d33'); hline(3, 6, 10, '#2a2d33'); });
+
+// ================================================================ M4: 2x pixel text for the menu (3x5 font scaled up)
+const MENU_FONT = {
+  H: ['101', '101', '111', '101', '101'], V: ['101', '101', '101', '101', '010'], U: ['101', '101', '101', '101', '111'], C: ['011', '100', '100', '100', '011'],
+  '0': ['111', '101', '101', '101', '111'], '3': ['111', '001', '011', '001', '111'], '5': ['111', '100', '111', '001', '111'], '8': ['111', '101', '111', '101', '111'], '9': ['111', '101', '111', '001', '111'],
+  ',': ['000', '000', '000', '010', '100'], '.': ['000', '000', '000', '000', '010'],
+  Y: ['101', '101', '010', '010', '010'], F: ['111', '100', '110', '100', '100'],
+};
+function bigText(s, x, y, c, scale = 2) {
+  [...s].forEach((ch, k) => {
+    const g = MENU_FONT[ch] || FONT[ch]; if (!g) return;
+    g.forEach((row, j) => [...row].forEach((b, i) => { if (b === '1') rect(x + k * 4 * scale + i * scale, y + j * scale, scale, scale, c); }));
+  });
+}
+// ---- the menu screen for the Recovery puzzle: 240x144, shown 1:1, cut into six 24 px strips.
+// Each strip holds one whole, readable line: title, opening hours, then one dish per strip.
+// What ties the strips together is the honey drip down the left edge and the honeycomb
+// column on the right: both run through every strip edge, and a mirrored strip puts them
+// on the wrong side. (A first version cut the text itself across the edges; at this
+// resolution that made every strip look like broken rendering.)
+C = new Canvas(240, 144);
+{
+  const W = 240, H = 144, HONEY = '#f0b43c', HONEY_D = '#a8701c';
+  rect(0, 0, W, H, '#111318');
+  for (let y = 0; y < H; y += 2) for (let x = 0; x < W; x += 2) if (rnd() < 0.5) px(x, y, '#15181e');
+  // honey drip, left: a wavy band from top to bottom with drops
+  for (let y = 0; y < H; y++) { const x = 9 + Math.round(3 * Math.sin(y / 7)); hline(x - 2, x + 2, y, HONEY); px(x - 3, y, HONEY_D); px(x + 3, y, HONEY_D); }
+  for (const y of [20, 55, 87, 118]) { const x = 9 + Math.round(3 * Math.sin(y / 7)) + 4; rect(x, y, 2, 3, HONEY); px(x, y + 3, HONEY_D); }
+  // honeycomb column, right: cells whose centres drift slowly left, so every edge cuts a cell
+  const hex = (cx, cy) => { hline(cx - 2, cx + 2, cy - 4, HONEY_D); px(cx - 3, cy - 3, HONEY_D); px(cx + 3, cy - 3, HONEY_D); for (let d = -2; d <= 2; d++) { px(cx - 4, cy + d, HONEY_D); px(cx + 4, cy + d, HONEY_D); } px(cx - 3, cy + 3, HONEY_D); px(cx + 3, cy + 3, HONEY_D); hline(cx - 2, cx + 2, cy + 4, HONEY_D); };
+  for (let k = 0; k < 16; k++) hex(229 - (k % 2) * 5 - Math.floor(k / 4), 2 + k * 9);
+  // strip 0: title
+  const title = 'Honey Caf\u00e9', tw = fontWidth(title, 2), tx = Math.floor((W - tw) / 2);
+  fontText(title, tx + 1, 2, '#5a3a10', 2); fontText(title, tx, 1, HONEY, 2);
+  // strip 1: hours and street, with a rule
+  const hours = 'open 8\u201318  \u00b7  Ropewalk', hw = fontWidth(hours);
+  fontText(hours, Math.floor((W - hw) / 2), 26, '#8a8478');
+  hline(26, W - 27, 41, '#2f8f86');
+  // strips 2-5: one dish each
+  const ITEMS = [['Coffee', '\u20ac2.20', 'filter, refills while it lasts', 'cup'], ['Tea', '\u20ac1.80', 'black, green, or whatever is left', 'pot'],
+    ['Pastry', '\u20ac1.50', 'cabbage or meat, warm', 'pastry'], ['Soup', '\u20ac4.50', 'of the day, with rye bread', 'bowl']];
+  const ICON = {
+    cup: (x, y) => { rect(x, y + 2, 6, 5, '#e9e4d8'); px(x + 6, y + 3, '#e9e4d8'); px(x + 7, y + 4, '#e9e4d8'); px(x + 6, y + 5, '#e9e4d8'); hline(x - 1, x + 6, y + 7, '#8a8478'); px(x + 1, y, '#8a8478'); px(x + 3, y - 1, '#8a8478'); },
+    pot: (x, y) => { rect(x + 1, y + 2, 6, 5, '#7ad08f'); hline(x + 2, x + 5, y + 1, '#7ad08f'); px(x + 3, y, '#7ad08f'); px(x, y + 3, '#7ad08f'); px(x - 1, y + 2, '#7ad08f'); px(x + 7, y + 4, '#7ad08f'); hline(x + 1, x + 6, y + 7, '#3a8a5a'); },
+    pastry: (x, y) => { hline(x + 1, x + 6, y + 2, '#e0a050'); rect(x, y + 3, 8, 3, '#c98a3a'); hline(x + 1, x + 6, y + 6, '#8a5a2a'); px(x + 2, y + 4, '#f0c070'); px(x + 5, y + 4, '#f0c070'); },
+    bowl: (x, y) => { hline(x - 1, x + 8, y + 3, '#e9e4d8'); rect(x, y + 4, 8, 2, '#e9e4d8'); hline(x + 1, x + 6, y + 6, '#c9c2b0'); hline(x + 1, x + 6, y + 3, '#e44f8b'); px(x + 2, y + 1, '#8a8478'); px(x + 5, y, '#8a8478'); },
+  };
+  ITEMS.forEach(([name, price, note, icon], k) => {
+    const top = 48 + k * 24;                    // the strip's top edge
+    ICON[icon](26, top + 3);
+    fontText(name, 40, top + 1, '#ece6da');
+    const pw = fontWidth(price); fontText(price, W - 24 - pw, top + 1, HONEY);
+    for (let x = 40 + fontWidth(name) + 4; x < W - 28 - pw; x += 3) px(x, top + 8, '#4b5460');
+    fontText(note, 40, top + 11, '#7d7a72');
+  });
+}
+C.save('puzzles/menu_mesi.png');
+// the paper menu Ülle taped to the counter, as the puzzle's hint: cream paper, pen, a strip of tape
+C = new Canvas(112, 86);
+{
+  rect(2, 4, 108, 80, '#3a3530'); rect(1, 3, 108, 80, '#e9e2c8'); for (let i = 0; i < 160; i++) px(1 + Math.floor(rnd() * 108), 3 + Math.floor(rnd() * 80), '#ddd4b8');
+  rect(44, 0, 24, 7, '#c9d4cf'); hline(44, 67, 0, '#e0e8e4');
+  const ink = '#2a2d4a';
+  fontText('Honey Caf\u00e9', 56 - Math.floor(fontWidth('Honey Caf\u00e9') / 2), 8, ink); hline(12, 98, 21, ink);
+  [['Coffee', '2.20'], ['Tea', '1.80'], ['Pastry', '1.50'], ['Soup', '4.50']].forEach(([n, p], k) => {
+    const y = 24 + k * 13; fontText(n, 10, y, ink); fontText(p, 100 - fontWidth(p), y, ink);
+  });
+  fontText('- \u00dc.', 76, 74, '#6a5a8a');
+}
+C.save('puzzles/menu_mesi_paper.png');
+
+// fixed menu board for the street (same size as menu_board_broken: 24x15)
+C = new Canvas(24, 15);
+rect(0, 0, 24, 15, '#141414'); hline(8, 15, 1, '#e9e15c'); hline(3, 20, 3, '#46e0c8');
+for (const y of [5, 7, 9, 11, 13]) { hline(2, 9 + (y % 3), y, '#e44f8b'); hline(17, 21, y, '#e9e4d8'); }
+C.save('decals/menu_board_fixed.png');
+
+// ================================================================ M4: CAFÉ MESI interior (192x128) + counter sprite
+C = new Canvas(192, 128); G = new Canvas(192, 128);
+{
+  // warm ochre walls with wainscot, wooden floor
+  for (let y = 0; y < 44; y++) for (let x = 0; x < 192; x++) px(x, y, y > 30 ? (x % 6 === 0 ? '#4a3122' : '#5a3b2a') : (rnd() < 0.08 ? P.wallB2 : '#6a5440'));
+  hline(0, 191, 30, '#3a2a20'); hline(0, 191, 43, '#2a1e17');
+  for (let y = 44; y < 120; y++) for (let x = 0; x < 192; x++) { const r = Math.floor((y - 44) / 6), off = (r * 17) % 32; px(x, y, (y - 44) % 6 === 5 || (x + off) % 32 === 0 ? '#3a2a20' : (rnd() < 0.1 ? '#6e4a33' : '#5d3e2c')); }
+  // framed photo of Raul (left wall area) and a calendar
+  rect(14, 8, 16, 14, '#2a1e17'); rect(15, 9, 14, 12, '#7aa0b8'); rect(15, 16, 14, 5, '#4a7a3a'); rect(20, 11, 4, 8, '#2f8a4a'); px(21, 10, '#d0a888'); px(22, 10, '#d0a888'); px(21, 9, '#2a1d18'); px(22, 9, '#2a1d18'); px(21, 13, '#e9e4d8'); px(22, 13, '#e9e4d8');
+  rect(36, 6, 10, 12, '#e9e2c8'); rect(36, 6, 10, 3, '#c44d3f'); for (let i = 0; i < 9; i++) px(37 + (i % 3) * 3, 11 + Math.floor(i / 3) * 2, '#8a8478');
+  // shelf with cups, the espresso machine, cakes in a glass case (back counter)
+  rect(56, 10, 60, 3, '#4a3122'); for (let i = 0; i < 9; i++) rect(58 + i * 6, 6, 4, 4, '#e9e4d8');
+  rect(60, 26, 70, 18, '#4a3122'); hline(60, 129, 26, '#6e4a33');
+  rect(64, 16, 20, 10, '#8a949b'); rect(66, 18, 16, 3, '#5f686f'); px(70, 24, '#2a2d33'); px(78, 24, '#2a2d33'); EMIT = 1; px(80, 17, '#ff5a3a'); EMIT = 0;
+  rect(96, 18, 28, 8, '#b8d0d0'); EMIT = 1; for (let i = 0; i < 5; i++) rect(98 + i * 5, 21, 4, 3, pick(['#e9c890', '#c06a5a', '#f0e0c0'])); EMIT = 0;
+  // the menu controller's wall panel, closed (the open state is a separate sprite)
+  rect(150, 14, 14, 18, '#8a8f88'); hline(150, 163, 14, '#a9aea6'); px(152, 16, '#5f686f'); px(161, 16, '#5f686f'); px(152, 29, '#5f686f'); px(161, 29, '#5f686f'); rect(154, 22, 6, 2, '#c9c2b0');
+  // the window display seen from inside: its dark back and a cable to the panel
+  rect(130, 34, 50, 6, '#1a1d22'); line(156, 32, 156, 34, '#14181c');
+  // tables and chairs
+  for (const [tx, ty] of [[18, 66], [64, 96]]) {
+    rect(tx, ty, 24, 3, '#6e4a33'); rect(tx, ty + 3, 24, 2, '#4a3122'); vline(tx + 11, ty + 5, ty + 12, '#3a2a20'); hline(tx + 6, tx + 17, ty + 12, '#3a2a20');
+    rect(tx - 8, ty + 2, 6, 3, '#4a3122'); vline(tx - 7, ty + 5, ty + 10, '#3a2a20'); vline(tx - 3, ty + 5, ty + 10, '#3a2a20');
+    rect(tx + 26, ty + 2, 6, 3, '#4a3122'); vline(tx + 27, ty + 5, ty + 10, '#3a2a20'); vline(tx + 31, ty + 5, ty + 10, '#3a2a20');
+    rect(tx + 9, ty - 2, 3, 2, '#e9e4d8');
+  }
+  // cut walls and front door gap (x 20-44, the café door is at the west of its front)
+  rect(0, 0, 3, 120, '#16181c'); rect(189, 0, 3, 120, '#16181c');
+  for (let x = 0; x < 192; x++) if (x < 20 || x > 43) { px(x, 120, '#2a2d33'); rect(x, 121, 1, 7, '#16181c'); }
+  rect(20, 120, 24, 8, '#4a3a2c'); hline(20, 43, 120, '#6e4a33');
+}
+C.save('interiors/cafe_mesi_base.png'); G.save('interiors/cafe_mesi_glow.png'); G = null;
+// café counter (64x30, origin at its front base): register, the hand-written paper menu, cake stand
+C = new Canvas(64, 30); G = new Canvas(64, 30);
+rect(0, 6, 64, 8, '#6e4a33'); hline(0, 63, 6, '#8a5c3a'); rect(0, 14, 64, 15, '#4a3122'); for (let x = 4; x < 64; x += 10) vline(x, 15, 28, '#3a2a20'); hline(0, 63, 29, P.shadow);
+rect(44, 0, 10, 6, '#2a2d33'); EMIT = 1; rect(45, 1, 8, 3, '#e9c890'); EMIT = 0;
+rect(8, 3, 9, 4, '#e9e2c8'); for (const y of [4, 5]) hline(9, 15, y, '#8a8478'); // paper menu
+ellipse(30, 4, 4, 1, '#c9c2b0'); rect(27, 2, 6, 2, '#c06a5a');
+C.save('interiors/cafe_counter.png'); G.save('interiors/cafe_counter_glow.png'); G = null;
+// the wall panel opened: the small controller box with its sticker
+C = new Canvas(14, 18); rect(0, 0, 14, 18, '#2a2d33'); rect(2, 3, 10, 9, '#4a4f57'); EMIT = 0; px(4, 5, '#7ad08f'); rect(3, 8, 8, 3, '#e9e2c8'); hline(4, 9, 9, '#8a8478'); vline(7, 12, 17, '#14181c');
+C.save('decals/panel_open.png');
+
+// ================================================================ M4: KARRO RAADIO interior (192x128) + counter sprite
+C = new Canvas(192, 128); G = new Canvas(192, 128);
+{
+  for (let y = 0; y < 44; y++) for (let x = 0; x < 192; x++) px(x, y, rnd() < 0.1 ? P.wallC2 : '#3a4656');
+  hline(0, 191, 43, '#20252c');
+  for (let y = 44; y < 120; y++) for (let x = 0; x < 192; x++) px(x, y, ((x >> 3) + ((y - 44) >> 3)) % 2 ? '#3a3632' : '#423d38');
+  // floor-to-ceiling shelves of old radios, phones, boxes
+  for (const sx of [6, 52]) {
+    rect(sx, 2, 42, 42, '#4a3122'); for (const sy of [12, 24, 36]) hline(sx, sx + 41, sy, '#6e4a33');
+    for (const sy of [4, 16, 28]) for (let i = 0; i < 5; i++) { const w = 5 + Math.floor(rnd() * 3); const x = sx + 2 + i * 8; rect(x, sy, w, 7, pick(['#8a6a42', '#5f686f', '#2a2d33', '#a89a72', '#6a3a32'])); px(x + 1, sy + 2, pick(['#c9c2b0', '#e9e15c', '#2a2d33'])); }
+  }
+  // pegboard with tools, a clock
+  rect(104, 6, 40, 26, '#a8865a'); for (let y = 8; y < 30; y += 3) for (let x = 106; x < 142; x += 3) px(x, y, '#8a6a42');
+  for (const [x, h] of [[110, 10], [116, 12], [124, 8], [131, 11], [137, 9]]) { vline(x, 10, 10 + h, '#5f686f'); px(x, 9, '#2a2d33'); }
+  ellipse(164, 14, 7, 7, '#e9e2c8'); ellipse(164, 14, 6, 6, '#c9c2b0'); vline(164, 9, 14, '#2a2d33'); hline(164, 167, 14, '#2a2d33');
+  // workbench along the back wall with a lamp, scope, open radio
+  rect(100, 34, 86, 6, '#6e4a33'); hline(100, 185, 34, '#8a5c3a'); rect(100, 40, 86, 12, '#4a3122');
+  rect(112, 28, 16, 6, '#5f686f'); EMIT = 1; rect(114, 29, 8, 4, '#3a8a5a'); hline(114, 121, 31, '#7ad08f'); EMIT = 0;
+  rect(140, 30, 12, 4, '#8a6a42'); rect(142, 29, 3, 2, '#2a2d33');
+  vline(172, 22, 34, '#2a2d33'); line(172, 22, 176, 20, '#2a2d33'); rect(175, 19, 5, 2, '#3a3f44'); EMIT = 1; hline(175, 179, 21, '#ffe2b0'); EMIT = 0;
+  // crates and a radio on the floor
+  rect(10, 96, 18, 14, '#8a6a42'); hline(10, 27, 96, '#a8865a'); rect(30, 100, 14, 10, '#8a6a42'); hline(30, 43, 100, '#a8865a');
+  // cut walls; door gap x 84-108 in the front wall
+  rect(0, 0, 3, 120, '#16181c'); rect(189, 0, 3, 120, '#16181c');
+  for (let x = 0; x < 192; x++) if (x < 84 || x > 107) { px(x, 120, '#2a2d33'); rect(x, 121, 1, 7, '#16181c'); }
+  rect(84, 120, 24, 8, '#3a3632'); hline(84, 107, 120, '#5a5650');
+}
+C.save('interiors/karro_raadio_base.png'); G.save('interiors/karro_raadio_glow.png'); G = null;
+// shop counter (56x28): bell, a radio with its back off, a phone Noora is fixing
+C = new Canvas(56, 28); G = new Canvas(56, 28);
+rect(0, 6, 56, 7, '#5f686f'); hline(0, 55, 6, '#8a949b'); rect(0, 13, 56, 14, '#3a3f44'); hline(0, 55, 27, P.shadow);
+rect(4, 1, 14, 5, '#8a6a42'); rect(6, 2, 6, 3, '#2a2d33'); px(14, 3, '#c9c2b0');
+ellipse(28, 4, 2, 1, '#d4b48a'); px(28, 2, '#d4b48a');
+rect(40, 3, 8, 3, '#1a1d22'); EMIT = 1; rect(41, 3, 4, 2, '#5a86b8'); EMIT = 0;
+C.save('interiors/karro_counter.png'); G.save('interiors/karro_counter_glow.png'); G = null;
+
+console.log('art built into', ROOT);

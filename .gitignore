@@ -1,0 +1,8 @@
+# Godot cache and per-machine files
+game/.godot/
+*.import.tmp
+*.translation
+export_presets.cfg
+# OS / editor noise
+Thumbs.db
+.DS_Store

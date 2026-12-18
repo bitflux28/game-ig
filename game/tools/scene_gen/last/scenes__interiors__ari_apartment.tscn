@@ -1,0 +1,343 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/ari_apartment.gd" id="1_ari_apartment"]
+[ext_resource type="Texture2D" path="res://assets/interiors/ari_apartment_base.png" id="2_ari_apartment_base"]
+[ext_resource type="Texture2D" path="res://assets/interiors/ari_apartment_glow.png" id="3_ari_apartment_glow"]
+[ext_resource type="Texture2D" path="res://assets/interiors/window_rain.png" id="4_window_rain"]
+[ext_resource type="Script" path="res://scripts/world/window_rain.gd" id="5_window_rain"]
+[ext_resource type="Texture2D" path="res://assets/characters/ari_asleep.png" id="6_ari_asleep"]
+[ext_resource type="Texture2D" path="res://assets/lights/light_128.png" id="7_light_128"]
+[ext_resource type="Texture2D" path="res://assets/lights/light_96.png" id="8_light_96"]
+[ext_resource type="Texture2D" path="res://assets/lights/light_64.png" id="9_light_64"]
+[ext_resource type="Texture2D" path="res://assets/lights/light_32.png" id="10_light_32"]
+[ext_resource type="PackedScene" path="res://scenes/actors/player.tscn" id="11_player"]
+[ext_resource type="Texture2D" path="res://assets/props/desk_chair.png" id="12_desk_chair"]
+[ext_resource type="Script" path="res://scripts/world/inspectable.gd" id="13_inspectable"]
+[ext_resource type="Script" path="res://scripts/world/computer.gd" id="14_computer"]
+[ext_resource type="Script" path="res://scripts/world/pickup.gd" id="15_pickup"]
+[ext_resource type="Texture2D" path="res://assets/props/phone_floor.png" id="16_phone_floor"]
+[ext_resource type="Texture2D" path="res://assets/props/keys_counter.png" id="17_keys_counter"]
+[ext_resource type="Texture2D" path="res://assets/props/envelope.png" id="18_envelope"]
+[ext_resource type="Script" path="res://scripts/world/door.gd" id="19_door"]
+[ext_resource type="Script" path="res://scripts/world/spawn_point.gd" id="20_spawn_point"]
+
+[sub_resource type="CanvasItemMaterial" id="Mat_unshaded"]
+light_mode = 1
+
+[sub_resource type="RectangleShape2D" id="Rect_10x4"]
+size = Vector2(10, 4)
+
+[sub_resource type="RectangleShape2D" id="Rect_24x8"]
+size = Vector2(24, 8)
+
+[sub_resource type="RectangleShape2D" id="Rect_8x8"]
+size = Vector2(8, 8)
+
+[sub_resource type="RectangleShape2D" id="Rect_10x8"]
+size = Vector2(10, 8)
+
+[sub_resource type="RectangleShape2D" id="Rect_12x8"]
+size = Vector2(12, 8)
+
+[sub_resource type="RectangleShape2D" id="Rect_24x6"]
+size = Vector2(24, 6)
+
+[sub_resource type="RectangleShape2D" id="Rect_24x10"]
+size = Vector2(24, 10)
+
+[sub_resource type="RectangleShape2D" id="Rect_160x50"]
+size = Vector2(160, 50)
+
+[sub_resource type="RectangleShape2D" id="Rect_40x12"]
+size = Vector2(40, 12)
+
+[sub_resource type="RectangleShape2D" id="Rect_43x6"]
+size = Vector2(43, 6)
+
+[sub_resource type="RectangleShape2D" id="Rect_54x28"]
+size = Vector2(54, 28)
+
+[sub_resource type="RectangleShape2D" id="Rect_14x12"]
+size = Vector2(14, 12)
+
+[sub_resource type="RectangleShape2D" id="Rect_4x128"]
+size = Vector2(4, 128)
+
+[sub_resource type="RectangleShape2D" id="Rect_118x8"]
+size = Vector2(118, 8)
+
+[sub_resource type="RectangleShape2D" id="Rect_18x8"]
+size = Vector2(18, 8)
+
+[node name="AriApartment" type="Node2D"]
+script = ExtResource("1_ari_apartment")
+camera_bounds = Rect2i(-160, -71, 480, 270)
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+color = Color(0.55, 0.55, 0.66, 1)
+
+[node name="Room" type="Sprite2D" parent="."]
+texture = ExtResource("2_ari_apartment_base")
+centered = false
+
+[node name="Glow" type="Sprite2D" parent="."]
+modulate = Color(1.18, 1.15, 1.03, 1)
+material = SubResource("Mat_unshaded")
+texture = ExtResource("3_ari_apartment_glow")
+centered = false
+
+[node name="WindowRain" type="Sprite2D" parent="."]
+position = Vector2(31, 7)
+texture = ExtResource("4_window_rain")
+centered = false
+hframes = 4
+script = ExtResource("5_window_rain")
+
+[node name="AriAsleep" type="Sprite2D" parent="."]
+position = Vector2(9, 72)
+texture = ExtResource("6_ari_asleep")
+centered = false
+
+[node name="Lights" type="Node2D" parent="."]
+
+[node name="DeskLamp" type="PointLight2D" parent="Lights"]
+position = Vector2(77, 32)
+color = Color(1, 0.76, 0.48, 1)
+energy = 1.2
+texture = ExtResource("7_light_128")
+
+[node name="Monitor" type="PointLight2D" parent="Lights"]
+position = Vector2(87, 32)
+color = Color(0.55, 0.72, 0.95, 1)
+energy = 0.55
+texture = ExtResource("8_light_96")
+
+[node name="Window" type="PointLight2D" parent="Lights"]
+position = Vector2(46, 40)
+color = Color(0.6, 0.7, 0.85, 1)
+energy = 0.35
+texture = ExtResource("9_light_64")
+
+[node name="StandbyLed" type="PointLight2D" parent="Lights"]
+position = Vector2(100, 52)
+color = Color(0.48, 0.82, 0.56, 1)
+energy = 0.3
+texture = ExtResource("10_light_32")
+
+[node name="YSort" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Player" parent="YSort" instance=ExtResource("11_player")]
+position = Vector2(130, 104)
+
+[node name="DeskChair" type="Sprite2D" parent="YSort"]
+position = Vector2(88, 67)
+texture = ExtResource("12_desk_chair")
+centered = false
+offset = Vector2(-6, -17)
+
+[node name="Body" type="StaticBody2D" parent="YSort/DeskChair"]
+
+[node name="Shape" type="CollisionShape2D" parent="YSort/DeskChair/Body"]
+position = Vector2(0, -2)
+shape = SubResource("Rect_10x4")
+
+[node name="Things" type="Node2D" parent="."]
+
+[node name="Window" type="Area2D" parent="Things"]
+position = Vector2(46, 57)
+script = ExtResource("13_inspectable")
+prompt_offset = Vector2(0, -30)
+lines = PackedStringArray("The courtyard. Somebody's laundry is still out in this.", "Across it, the old exchange substation. TELEPHONE, in concrete letters over a door nobody uses.")
+repeat_lines = PackedStringArray("Still raining.")
+
+[node name="Shape" type="CollisionShape2D" parent="Things/Window"]
+shape = SubResource("Rect_24x8")
+
+[node name="Photo" type="Area2D" parent="Things"]
+position = Vector2(24, 57)
+script = ExtResource("13_inspectable")
+prompt_offset = Vector2(0, -46)
+lines = PackedStringArray("A frame, face down on the shelf.", "Five teenagers on a roof on Telephone Hill, squinting into the sun. The big antenna runs straight through the middle of the picture.", "One face is behind the mast.", "Face down again.")
+repeat_lines = PackedStringArray("Face down. Leave it.")
+sets_flag = "photo_seen"
+
+[node name="Shape" type="CollisionShape2D" parent="Things/Photo"]
+shape = SubResource("Rect_8x8")
+
+[node name="Shoebox" type="Area2D" parent="Things"]
+position = Vector2(12, 57)
+script = ExtResource("13_inspectable")
+prompt_offset = Vector2(0, -32)
+lines = PackedStringArray("A shoebox. Inside, the old laptop. Dead for years.", "A sticky note on the lid, in Ari's own handwriting: \"not yet\".")
+repeat_lines = PackedStringArray("Not yet.")
+
+[node name="Shape" type="CollisionShape2D" parent="Things/Shoebox"]
+shape = SubResource("Rect_10x8")
+
+[node name="Board" type="Area2D" parent="Things"]
+position = Vector2(74, 66)
+script = ExtResource("13_inspectable")
+prompt_offset = Vector2(0, -54)
+lines = PackedStringArray("The board. Empty, except for one note: \"coffee\".")
+
+[node name="Shape" type="CollisionShape2D" parent="Things/Board"]
+shape = SubResource("Rect_10x8")
+
+[node name="Computer" type="Area2D" parent="Things"]
+position = Vector2(100, 66)
+script = ExtResource("14_computer")
+prompt_offset = Vector2(0, -40)
+
+[node name="Shape" type="CollisionShape2D" parent="Things/Computer"]
+shape = SubResource("Rect_12x8")
+
+[node name="Kettle" type="Area2D" parent="Things"]
+position = Vector2(135, 60)
+script = ExtResource("13_inspectable")
+prompt_offset = Vector2(0, -26)
+lines = PackedStringArray("The kettle. Broken since March. Coffee gets made in a pot now, when there is coffee.")
+repeat_lines = PackedStringArray("Still broken.")
+
+[node name="Shape" type="CollisionShape2D" parent="Things/Kettle"]
+shape = SubResource("Rect_10x8")
+
+[node name="Fridge" type="Area2D" parent="Things"]
+position = Vector2(150, 60)
+script = ExtResource("13_inspectable")
+prompt_offset = Vector2(0, -46)
+lines = PackedStringArray("Half a lemon. Mustard.", "The grocery downstairs is open all night.")
+repeat_lines = PackedStringArray("Half a lemon. Mustard. Still.")
+
+[node name="Shape" type="CollisionShape2D" parent="Things/Fridge"]
+shape = SubResource("Rect_10x8")
+
+[node name="RecordPlayer" type="Area2D" parent="Things"]
+position = Vector2(73, 97)
+script = ExtResource("13_inspectable")
+prompt_offset = Vector2(0, -26)
+lines = PackedStringArray("Three albums. The same three, in the same order.")
+repeat_lines = PackedStringArray("Not now.")
+
+[node name="Shape" type="CollisionShape2D" parent="Things/RecordPlayer"]
+shape = SubResource("Rect_12x8")
+
+[node name="Bed" type="Area2D" parent="Things"]
+position = Vector2(35, 103)
+script = ExtResource("13_inspectable")
+prompt_offset = Vector2(0, -26)
+lines = PackedStringArray("Not tired. Not anymore.")
+
+[node name="Shape" type="CollisionShape2D" parent="Things/Bed"]
+shape = SubResource("Rect_24x6")
+
+[node name="Phone" type="Area2D" parent="Things"]
+position = Vector2(58, 104)
+script = ExtResource("15_pickup")
+prompt_offset = Vector2(0, -16)
+lines = PackedStringArray("The phone, on the floor where it fell. 9%.")
+item_id = "phone"
+
+[node name="Shape" type="CollisionShape2D" parent="Things/Phone"]
+shape = SubResource("Rect_10x8")
+
+[node name="Sprite" type="Sprite2D" parent="Things/Phone"]
+position = Vector2(-2, -4)
+texture = ExtResource("16_phone_floor")
+centered = false
+
+[node name="Glow" type="PointLight2D" parent="Things/Phone"]
+position = Vector2(0, -3)
+color = Color(0.55, 0.72, 0.95, 1)
+energy = 0.4
+texture = ExtResource("10_light_32")
+
+[node name="Keys" type="Area2D" parent="Things"]
+position = Vector2(124, 60)
+script = ExtResource("15_pickup")
+prompt_offset = Vector2(0, -32)
+lines = PackedStringArray("Keys.")
+item_id = "keys"
+
+[node name="Shape" type="CollisionShape2D" parent="Things/Keys"]
+shape = SubResource("Rect_10x8")
+
+[node name="Sprite" type="Sprite2D" parent="Things/Keys"]
+position = Vector2(-2, -24)
+texture = ExtResource("17_keys_counter")
+centered = false
+
+[node name="Envelope" type="Area2D" parent="Things"]
+position = Vector2(103, 112)
+script = ExtResource("15_pickup")
+prompt_offset = Vector2(0, -14)
+lines = PackedStringArray("An envelope, pushed under the door.", "Handwritten: \"Rent is late. Please. P. Ignatyev.\" The \"please\" is underlined twice.")
+item_id = "rent_letter"
+
+[node name="Shape" type="CollisionShape2D" parent="Things/Envelope"]
+shape = SubResource("Rect_12x8")
+
+[node name="Sprite" type="Sprite2D" parent="Things/Envelope"]
+position = Vector2(-3, -3)
+texture = ExtResource("18_envelope")
+centered = false
+
+[node name="Exit" type="Area2D" parent="."]
+position = Vector2(130, 118)
+script = ExtResource("19_door")
+prompt_offset = Vector2(0, -32)
+target_scene = "res://scenes/world/kaaru_street.tscn"
+target_spawn = "from_apartment"
+required_item = "keys"
+locked_lines = PackedStringArray("Keys first. Where are the keys.")
+
+[node name="Shape" type="CollisionShape2D" parent="Exit"]
+shape = SubResource("Rect_24x10")
+
+[node name="FromStreet" type="Marker2D" parent="."]
+position = Vector2(130, 112)
+script = ExtResource("20_spawn_point")
+id = "from_street"
+facing = 1
+
+[node name="Walls" type="StaticBody2D" parent="."]
+
+[node name="BackWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(80, 25)
+shape = SubResource("Rect_160x50")
+
+[node name="Desk" type="CollisionShape2D" parent="Walls"]
+position = Vector2(88, 56)
+shape = SubResource("Rect_40x12")
+
+[node name="Kitchen" type="CollisionShape2D" parent="Walls"]
+position = Vector2(135.5, 53)
+shape = SubResource("Rect_43x6")
+
+[node name="Bed" type="CollisionShape2D" parent="Walls"]
+position = Vector2(35, 84)
+shape = SubResource("Rect_54x28")
+
+[node name="Crate" type="CollisionShape2D" parent="Walls"]
+position = Vector2(73, 86)
+shape = SubResource("Rect_14x12")
+
+[node name="SideLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2, 64)
+shape = SubResource("Rect_4x128")
+
+[node name="SideRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(158, 64)
+shape = SubResource("Rect_4x128")
+
+[node name="FrontLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(59, 122)
+shape = SubResource("Rect_118x8")
+
+[node name="FrontRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(151, 122)
+shape = SubResource("Rect_18x8")
+
+[node name="Doorway" type="CollisionShape2D" parent="Walls"]
+position = Vector2(130, 128)
+shape = SubResource("Rect_24x8")

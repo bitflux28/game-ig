@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ClueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/clue_data.gd" id="1_clue"]
+
+[resource]
+script = ExtResource("1_clue")
+id = "raul_pin"
+title = "Raul, no. 17"
+text = "Ülle's nephew Raul installed the menu board. Shirt number 17, champions 2019. Ülle says he uses that team for everything."
+answer_label = "Raul's shirt number and the year"
+answer = "172019"
+tags = PackedStringArray("pin")

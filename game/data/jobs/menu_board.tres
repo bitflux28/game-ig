@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="JobData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/job_data.gd" id="1_job"]
+
+[resource]
+script = ExtResource("1_job")
+id = "menu_board"
+title = "Menu board"
+client = "Ülle Mets"
+place = "Honey Café, Ropewalk"
+pay_cents = 4000
+summary = "The menu display in the café window shows garbage since the power cut. Ülle can't log in. Her nephew Raul installed it."
+work_minutes = 40

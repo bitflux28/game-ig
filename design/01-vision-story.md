@@ -1,0 +1,371 @@
+# Design Bible, Part 1: Vision, Names, Protagonist, Story
+
+Status: **proposal, pending your feedback.** Nothing here is final until you approve it.
+The title and the city name are **not chosen**. Until they are, this document writes `[TITLE]` and `[CITY]`.
+
+---
+
+## Task 1: Analysis of the creative vision
+
+### What is strong
+
+1. **"The future grew on top of the past."** This is your best idea and it solves several problems at once. It gives the art direction a rule (new hardware bolted onto old buildings), it gives hacking a logic (old systems patched into new ones are where the gaps are), and it gives the story a theme (old memories patched over by newer versions of events). I'll use it as the test for every decision: *does this show something new grown over something old?*
+2. **A personal mystery instead of a world-ending one.** It is cheaper to build, easier to write well, and rarer in the genre. Small stakes, felt deeply.
+3. **The apartment as an emotional anchor.** One space the player returns to and that changes as they play. Cheap to build (a single interior) and high payoff.
+4. **A compact, dense starting area.** Exactly right for an indie team. One beloved street is worth more than six empty districts.
+5. **Rain as identity.** A strong visual and audio signature that people will recognise from a screenshot.
+
+### What is weak or risky (honest version)
+
+**1. Scope is far too large for one developer, even with my help.**
+Six districts, combat, stealth, hacking, eight puzzle types, six attributes plus six skill trees, clothing customisation, NPC schedules, day/night, weather, multiple endings, controller support. Each of those is weeks or months of work, and they multiply each other: every mission has to work at every time of day, in every weather, with every approach. Realistically:
+- Vertical slice (one neighbourhood, about 60–90 minutes of play): **6–10 months full-time solo**, longer part-time.
+- Full game as written: **3–5 years** for a solo developer, mostly because of art and writing, not code.
+
+My recommendation: design the whole game now (this document), but **build it as a series of finished, shippable slices**, and treat Districts D–F as "maybe" until the slice proves the fun.
+
+**2. Combat is the weakest fit for the vision.**
+An ordinary, non-heroic protagonist in a grounded story. Real combat (hit detection, enemy AI, animations, balance, weapon variety) is one of the most expensive systems in any game, and in this game it works *against* the tone. I recommend **no firearms at all** and replacing "combat" with a small **scuffle and escape** system: shove, grab, break free, run, plus a few tools (flashlight, pepper spray, a door you lock behind you). Losing a scuffle is not death; you wake up somewhere with consequences. Details in Part 2.
+
+**3. Attributes and skill trees overlap.**
+TECHNICAL vs Computer skills, INTELLIGENCE/PERCEPTION vs Investigation, AGILITY vs Physical, SOCIAL vs Social. Two layers that measure the same thing confuse players and double the balancing work. RESILIENCE is undefined in a game with little combat. I propose **one layer: five skills**, each rank unlocking a concrete new action (Part 2). If you prefer to keep attributes, I'll design them as a light layer, but I'd argue against it.
+
+**4. "An event they barely remember" can slide into the amnesia cliché.**
+Grounded fix: the protagonist doesn't have amnesia. They were 19, it was a bad night, they had been drinking, and for eight years they have told themselves a slightly different version because the real one is shameful. That is how memory actually fails people. The old records were edited by *people*, for human reasons. No memory wipes, no implants.
+
+**5. Hacking can easily become either a boring minigame or a pseudo-tutorial.**
+Fix: in this game, **most hacking is knowing people**. Passwords and answers come from things the player has seen in the world: a dog's name on a photo, a birthday on a child's drawing, a football club on a mug. The minigames are fictional and abstract and handle only the "system" layer. This ties exploration, dialogue and hacking into one loop and keeps everything clearly fictional.
+
+**6. Eight puzzle types is too many to make good.**
+I recommend **four excellent ones** for the full game, introduced one at a time, each tied to a kind of device. Two in the vertical slice.
+
+**7. Clothing customisation has little payoff in a top-down camera.**
+The character is 12×24 pixels. In pixel art, colour swaps and a few overlay layers (jacket, hood, backpack) are cheap; separate trousers, shoes and accessories multiply animation frames. Postpone those.
+
+**8. Day/night × NPC schedules × missions × weather = bugs.**
+A mission that needs a shop owner at 3 AM when the schedule sends them home will break. Rule from day one: **missions declare the time windows they need**, and the schedule system is the single authority on where people are. Weather is mostly visual and never blocks progress.
+
+**9. Writing volume.**
+A dialogue-heavy game with 12 developed characters and branching endings is easily 60–100k words. That's a novel. It is achievable, but writing must be scheduled as a production task, not squeezed in at the end.
+
+**10. Making rain, reflections and lighting convincing in 2D.**
+The game is now pixel art, so the risk is craft, not performance. Wet streets and light at night must look convincing at 480×270 without becoming a smooth modern glow. The technique is stepped, dithered light and broken-dash reflections (Part 2, Task 8, and the test image). It must be proven in Godot in the first milestone.
+
+### Opportunities
+
+- **The investigation board as a real object in the apartment.** Cork board, string, printed photos. Diegetic UI that grows physically on your wall as the story grows.
+- **The player becomes the one who edits records.** Hacking sometimes means cleaning a log so nobody knows you were there. That is exactly what someone did eight years ago. The game quietly counts how often the player does it, and one character notices at the end. The mechanic *is* the theme.
+- **The tram as travel and mood.** Riding is a short, quiet, skippable scene that also acts as fast travel.
+- **The protagonist's dead laptop.** A physical object in the apartment from minute one. Repairing it is a long thread across the game, and each recovered file changes what the player believes.
+- **Silence.** Few games trust quiet. This one can.
+
+---
+
+## Task 2: Ten title ideas (none chosen)
+
+Please check every one for existing games or trademarks on Steam and itch.io before we commit. I can't verify that from here.
+
+| # | Title | Feeling and meaning |
+|---|---|---|
+| 1 | **Old Number** | The story begins with a message from a number that should be dead. Also: an old phone number is a tiny piece of who you used to be. Quiet, specific, a little uneasy. *My favourite.* |
+| 2 | **Last Tram** | The 23:52 home. Loneliness, the city at night, the end of something. A key witness in the story is the driver of that tram. Warm and melancholic. *Strong second.* |
+| 3 | **Kept Copies** | Backups, archives, and the versions of events people hold onto. Literal (data recovery) and emotional (memory). Slightly literary. |
+| 4 | **Small Hours** | The hours after midnight when the game feels most like itself. Familiar phrase, so likely used elsewhere; check. |
+| 5 | **Carrier** | Telephone carrier signal, a carrier of messages, someone who carries guilt. Short and bold, maybe too plain to search for. |
+| 6 | **Read Receipt** | Modern, a little wry. The message was read; nobody answered. Fits the theme of things left unanswered for years. Less atmospheric. |
+| 7 | **Dial Tone** | The sound of an open line waiting for you. Retro-tech without being nostalgic kitsch. |
+| 8 | **Handover** | Shift changes, passing something on, passing blame on. Understated and human. |
+| 9 | **Lowlight** | Evening light, low points in life. Visual and moody, but vaguer than the others. |
+| 10 | **Nobody Home** | An unanswered door, an empty apartment (side mission 5), a person who has left themselves. Slightly sad, slightly funny. |
+
+Shortlist I'd discuss: **Old Number**, **Last Tram**, **Kept Copies**.
+
+---
+
+## Task 3: Five names for the city (none chosen)
+
+A grounding idea first: real Baltic and Central European cities often have **two or three names** from different eras (Tallinn/Reval, Lviv/Lemberg/Lwów). Older residents, old maps and old signs use the old names. That fits the theme perfectly: the same place, different versions depending on who remembers it. Whichever name we choose, it gets an older German-era form.
+
+| # | Name | Old form | Notes |
+|---|---|---|---|
+| 1 | **Velsa** | Welsau | Soft, short, easy to say in any language. A harbour city on the river Velsa. *My recommendation.* |
+| 2 | **Korvel** | Korwell | Harder sound, Hanseatic feel, suits the industrial history. |
+| 3 | **Liesk** | Lieskau | Slavic-leaning, compact. Locals say "Lisk". Slightly harder for English speakers. |
+| 4 | **Ostrel** | Ostrau-am-Meer | River-and-sea city. Close to the real Ostrava; that might be a problem. |
+| 5 | **Haldra** | Haldern | Sounds older and northern, a little Nordic. Most "fictional-feeling" of the five. |
+
+Districts in this document use local-language names in an Estonian-like style, with older residents sometimes using German or Russian-era names. That's adjustable.
+
+---
+
+## Task 4: The protagonist
+
+### Name and identity
+
+- **Ari Kesk**, 27. "Ari" is the default first name and the player can change it; the surname is fixed because characters say it.
+- The player chooses pronouns and appearance at the start. The writing never depends on gender.
+- People from the present call them **Ari**. The old crew called them **Kesk**. Exactly one person called them something else, and when that name appears in a message it lands hard. (The nickname is **"Pliers"**, because at 17 Ari carried a pair of needle-nose pliers everywhere. It is a little silly, and that's the point: it's private.)
+
+### Their past (what's true, with the parts the player learns later marked)
+
+- Grew up in the outer neighbourhood of **Pihlaka**, in a fifth-floor flat with a mother who worked night shifts at the hospital laundry. Father absent, not dramatic, just absent.
+- At 15, started hanging around a retired telephone engineer, **Aleksander Rand**, who fixed radios in the courtyard and let kids help. Rand taught them soldering, patience, and how old switching equipment worked.
+- At 17–19, part of a small group of friends who spent their evenings in a disused room of the **old telephone exchange on Telefonimägi** ("Telephone Hill"), which Rand still had keys to. They repaired donated computers, ran a small local network for the block, made music, argued, and fell in and out of love. Five of them: Ari, Liis, Vera, Danel, and sometimes Lenna.
+- **14 December, eight years ago:** a fire in the exchange's battery room. Liis was hurt. The official report says the building was empty and blames poor maintenance. Rand took early retirement and lost part of his pension.
+- **What Ari believes:** they argued with Danel early that evening, left around 21:00, and heard about the fire the next morning.
+- **What's actually true (revealed in Act 3):** Ari was there. Ari called the ambulance from the payphone outside, then panicked and left on the last tram before anyone arrived. Ari has spent eight years softening that night into a version where they had already gone home. Not amnesia: shame, alcohol, and repetition.
+- After that winter, the group fell apart. Ari dropped out of a technical college course, moved across the city, and stopped answering certain numbers.
+
+### Personality
+
+The player shapes how Ari speaks, but some traits are fixed in how the world sees them:
+- **Good with hands, careful with words.** Ari explains machines easily and people badly.
+- **Avoids rather than lies.** Ari's habit under pressure is to change the subject or leave. The dialogue system leans into this: there's almost always a "leave it" option, and it's often the easy, worse one.
+- **Dry humour** that comes out with people they trust.
+- **Keeps things.** Old cables, broken phones, a box of other people's hard drives they never wiped. A small hoarder of other people's pasts, while avoiding their own.
+
+### Habits and daily life
+
+- Sleeps late, works late. Makes instant coffee in a pot because the kettle broke and they keep meaning to fix it (a tiny, repairable apartment object).
+- Eats at the counter of the grocery store when it's cold out. Knows the cashier's shift pattern without meaning to.
+- Takes the tram even when walking is faster, because the tram is warm and nobody talks to you.
+- Listens to the same three albums. (Music player in the apartment; buying records adds to it.)
+
+### The apartment
+
+Fourth floor of a five-storey 1960s block in Kaaru, no lift. One room plus kitchen corner and a small bathroom.
+- **Desk under the window**: old tower PC, one monitor, cheap mechanical keyboard with two keys that don't match.
+- **The dead laptop**, in a shoebox on the shelf, a sticky note on the lid in Ari's handwriting: "not yet".
+- **A framed photo turned face-down** on the shelf. When the player turns it up: five teenagers on a roof with a big antenna, which cuts right through the middle of the picture. One face is hidden by the antenna mast.
+- Mattress on a low frame, a radiator that knocks, a window that looks across the courtyard at the old exchange substation.
+- Unopened envelope on the floor by the door: a rent reminder from the building management, written by the caretaker by hand.
+
+### Relationships at the start
+
+- **Edvin Karro** (repair shop owner): employer, friend, almost a parent, though neither would say so.
+- **Dora** (bartender): a friendly acquaintance; Ari is a regular who never stays late.
+- **Pavel** (caretaker): mild mutual annoyance, real fondness underneath.
+- **Mother**: alive, lives in Pihlaka, phone calls Ari keeps postponing. The player can visit her. She's not part of the mystery; she's part of Ari's life, and that matters.
+- **The old crew**: no contact for 6–8 years.
+
+### Motivation
+
+At the start: pay rent, keep busy, don't think about it.
+Once the message arrives: find out who sent it. Underneath: find out whether they are the kind of person they've been telling themselves they are.
+
+### Mysteries deliberately left open (even after the ending)
+
+- What Liis said to Ari in the last voicemail she ever left them (the file is too damaged to recover fully, and stays that way).
+- Whether Ari and Liis were more than friends. People remember it differently and the game never decides.
+- Who hid one of the faces in the roof photo, and whether it was on purpose.
+
+---
+
+## Task 5: The main story
+
+### The core truth (the "spine" the player reconstructs)
+
+1. Eight years ago, **Danel** was using the exchange's old battery room to store and charge grey-import phones he was reselling. Dozens of chargers on old wiring. None of the others knew.
+2. On 14 December, **Liis** found his stash. They argued. Ari had already argued with Danel earlier about something unrelated and was drunk in the main room.
+3. An overloaded power strip started a fire. Liis was hurt dragging boxes out (burns to her hands and arms, smoke inhalation). **Ari** called the ambulance from the payphone outside, then left on the last tram. **Vera** stayed with Liis. **Danel** carried out what he could of the phones before the fire service came.
+4. The next day **Vera**, scared for all of them (and for her university place), proposed a story: nobody was there, Liis was walking past and saw smoke. **Rand**, who loved these kids, quietly edited the building's access log (his own old system) to delete their keycard entries and accepted the blame for "negligent maintenance".
+5. **Liis** recovered, refused to take part in the story, and cut everyone off. She later moved to another city and took her mother's surname, becoming **Liis Ender**.
+6. **Now:** the exchange has been sold for redevelopment. Rand is 78, in the early stages of dementia, and in his lucid hours is desperate to put things right before he loses the memory. He kept the phone Liis left at the hospital, with her old SIM. He has been charging it once a week for eight years. He uses it to message Ari, because it is the one number he knows Ari would answer.
+
+**The mystery is not "who did it" but "what did each of us do, and what do we owe each other now".**
+
+### The inciting message (minute ~22 of the game)
+
+Ari's phone shows a contact they haven't seen light up in years: **Liis**.
+
+> Hello Ari. It is about the roof photograph. The one with the antenna in the way.
+> Please keep it safe and do not give it to Danel.
+> The report number is VP-0471. I am sorry it took so long.
+
+Clues hidden in it, for attentive players: Liis never used capital letters or full stops (Lenna and Vera both mention this later). The phrasing is old-fashioned. And who besides the five of them knew about the roof photo? The person who took it: Rand.
+
+### Act 1: Ordinary Days (vertical slice, about 1–1.5 hours)
+
+- Apartment, neighbourhood, Edvin's shop, first jobs (Task 11 has the minute-by-minute).
+- The message arrives. Calling back: it rings out to **Liis's old voicemail greeting**, recorded eight years ago. The carrier never reassigned the number because someone has kept it active.
+- The player can look into it at once or keep working. Either path leads to the same first step: the report number. A library terminal or Edvin's contact at the city archive shows that VP-0471 is the fire report, which lists no people on site.
+- **Act 1 ends** when the player decides to start looking for the old crew. That's a choice on the investigation board ("Find Vera first" or "Find Danel first"), and it changes the order of Act 2.
+
+### Act 2: Old Contacts
+
+The player finds the others. Each reunion is a self-contained story with its own approach options.
+- **Vera Sild**, now a freelance journalist, is already digging into the exchange redevelopment. She is warm, quick, and evasive about 14 December. She wants Ari's help getting into the developer's planning files. (Hacking job in the New Business District.)
+- **Danel Aru** works as a security consultant for the company redeveloping the exchange. He's friendly in a practiced way, and alarmed that Ari got a message. He offers Ari paid work, which is also a way to keep an eye on them.
+- **Siiri Mänd**, a night tram driver, remembers a teenager getting on the last Line 4 tram that night smelling of smoke. She doesn't know who it was. (This is the first crack in Ari's version, but Ari can choose to dismiss it.)
+- **Lenna Sarv**, a musician, lost a recording from that winter (side mission 6). Recovering it gives the player Liis's voice and a hint that Liis knew about "D's phones".
+- The player tries to trace the message. The phone only switches on once a week, on Sunday evenings, from the Pihlaka area.
+- **Act 2 ends** with the player having two incompatible versions of the night (Vera's and Danel's) and a third half-version from Siiri.
+
+### Act 3: Different Versions
+
+- **The dead laptop.** With parts from Gosha and enough Electronics skill, Ari recovers the drive file by file (Recovery puzzles). Among the files: Ari's own messages from that night, timestamped 22:47: "its on fire. calling. i cant go back in". **Ari was there.** The game lets the player sit with that; the journal records Ari's reaction in the tone the player has chosen.
+- **Liis.** She's in town for the redevelopment hearing. Meeting her is the emotional centre of the game. She **didn't send the messages**. She's angry, then tired, then funny, then sad.
+- **The sender.** Using the Sunday window, the player traces the phone to Rand's flat in Pihlaka. Rand's daughter **Marta** stands in the way: she knows her father took the blame and has resented "those kids" for eight years.
+- **Rand.** Some days he's lucid and clear; some days he thinks it's eight years ago and asks Ari how the network is running. His memory is now one more unreliable record, and he knows it, which is the saddest and most human part of the story.
+- **Act 3 ends** when Rand tells Ari, in a lucid moment, that he kept **the original access log** — a printout and a backup tape — hidden in the exchange, "where the antenna points". The roof photo is the map.
+
+### Act 4: What Really Happened
+
+- The exchange is due for demolition in days. Danel's company has security on it. Danel knows what the log would mean for him.
+- **The night at the exchange.** The largest stealth/infiltration sequence in the game, set in District F. Multiple ways in depending on who is helping you (Siiri knows the service tunnel from the tram depot; Vera can get press access; Danel, if you've kept him close, might just let you in; Noora can run a distraction).
+- **No boss fight.** The climax is finding the log and then a conversation with Danel on the roof, beside the antenna, in the rain. He can be persuaded, threatened, forgiven, or left alone.
+- **The decision.** What to do with the log and with the truth.
+
+### Endings (by what the player values, not good vs. bad)
+
+Each ending has variations depending on relationships (who still talks to Ari) and on a few hidden counts (how often Ari edited records, how often they "left it").
+
+1. **The Record.** Give everything to Vera to publish. Rand's name is cleared, publicly and too late for him to understand it fully. Danel loses his job. Vera's own role comes out too, and she knew it would. Ari's part is printed. Honest and costly. Final scene: Ari reading the article in the grocery store, the cashier recognising the photo.
+2. **The Quiet Version.** Take the log to Rand. Read it to him on a lucid afternoon, with Marta present. The public record stays wrong. Rand dies a few months later knowing. The friends who stayed meet once a year. Kind, private, and it leaves the injustice in place.
+3. **Liis Decides.** Give the log to Liis and let her choose (only if her trust is high enough). She chooses based on how the player has behaved: publish, keep it, or burn it. The player has to live with not being the one who decided.
+4. **Your Own Version.** Ari keeps the log, tells no one, and wipes the laptop. The game doesn't judge it; it just ends on Ari alone at their desk at 23:52, the last tram passing below. If the player edited many records during the game, Liis's final message reads: "you do it too, you know. fix the record." (In lowercase. This time it's really her.)
+
+Small variations: Noora (the student) has either learned from Ari's mistakes or repeats them. Edvin may close the shop or hand it to Ari. Ari's mother's last call is either answered or not.
+
+### How choices feed the story (overview)
+
+- **Who you found first** (Act 1 end) sets the order of Act 2 and who trusts you more early on.
+- **Trust values** with Vera, Danel, Liis, Siiri, Marta and Noora decide who helps in Act 4 and which endings are available.
+- **"Left it" count**: every time Ari avoids a hard conversation. Raises tension in later scenes; Liis comments on it.
+- **"Edited records" count**: every time the player cleans a log or alters a record during hacking. Feeds the last line of the game.
+- **Investigation board conclusions**: the player pins what they believe. Wrong conclusions aren't punished; they change what Ari says in confrontations, and sometimes they're corrected by others in painful ways.
+
+---
+
+## Task 5 (continued): Character sheets
+
+Twelve roles from your brief. Each uses the field list from Section 6.
+
+### 1. Edvin Karro, repair shop owner
+- **Age** 61. **Job:** runs "Karro Raadio", a repair shop that still has his father's sign, though it's mostly phones and laptops now.
+- **Personality:** gruff, precise, secretly sentimental. Says "hm" as a full sentence.
+- **History:** took over the shop in 1994 with his partner **Juhan**, who died in 2009. Never explains who Juhan was to him; the town half knows.
+- **Routine:** opens 09:30, coffee from the café at 11, lunch behind the counter 13:00, closes 18:30 (19:30 on Thursdays). Home two streets away.
+- **Relationships:** Ari (employer and friend); Ülle the café owner (old flirtation that's become friendship); Pavel (chess on Sundays).
+- **Motivation:** keep the shop open another few years. **Problem:** rent going up; his eyes are getting worse for soldering.
+- **Secret:** the photos on the old shop computer (side mission 1) are of him and Juhan.
+- **Opinions:** new phones are "made to be thrown away", the tram used to run on time, Ari is wasting their talent.
+- **Reacts to:** Ari's competence (warmer), lateness (colder), prying into Juhan (shuts down, then later, if trust is high, tells the story himself).
+
+### 2. Dorota "Dora" Wiśniewska, bartender
+- **Age** 46. **Job:** runs a small bar, "Kolm Kassi" (Three Cats), in the commercial centre. There are no cats.
+- **Personality:** loud laugh, sharp memory, remembers your drink and not your name. Protective of her regulars.
+- **History:** came from Poland at 20 for a boyfriend, stayed for the city. Has run the bar for 15 years.
+- **Routine:** arrives 15:00, prep until 17:00, open until 01:00 (02:00 Fridays and Saturdays), sleeps until noon.
+- **Relationships:** knows Vera well (Vera interviews people here); serves Danel's company Christmas party every year.
+- **Motivation:** keep the bar from being bought out. **Problem:** her landlord is selling the building.
+- **Secret:** she remembers Vera crying in the bar eight years ago, the night after the fire, and has never asked about it.
+- **Opinions:** people who order cocktails are suspicious; journalists tip well; tech people don't.
+- **Reacts to:** regular visits (trust grows slowly), loud trouble in her bar (bans you for a week).
+
+### 3. Danel Aru, former friend
+- **Age** 28. **Job:** security consultant for Kaldmaa Development, the firm redeveloping the exchange.
+- **Personality:** charming, quick, generous with money, uncomfortable with silence. Calls everyone "man" or "boss".
+- **History:** the poorest of the five. Started reselling phones at 16 to help his family. The fire nearly ended him. He's spent eight years building a respectable life on top of it.
+- **Routine:** gym 07:00, office at the Quay 09:00–19:00, drinks in the business district, home to a nice flat he doesn't like.
+- **Relationships:** avoids Vera, misses Ari, terrified of Liis, sends Rand's family an anonymous envelope of money every Christmas.
+- **Motivation:** protect the life he's built. **Problem:** the log could end it.
+- **Secret:** the fire was his fault, and he's the anonymous envelope.
+- **Opinions:** "Everyone did something that night"; the old neighbourhood is "dying anyway".
+- **Reacts to:** being asked about phones (deflects, then gets angry); kindness (disarms him more than threats do).
+- He is **not a villain.** He's the person the player could most easily become.
+
+### 4. Vera Sild, freelance journalist
+- **Age** 29. **Job:** freelance; writes about housing, infrastructure and city politics for a regional paper and her own newsletter.
+- **Personality:** fast-talking, funny, sincere about public causes and slippery about personal ones.
+- **History:** the planner of the group. Invented the cover story at 20 and has built her career on exposing other people's cover stories since. She's aware of the irony.
+- **Routine:** mornings in the library, afternoons at the coworking space, evenings at Dora's bar interviewing sources.
+- **Relationships:** still in touch with Lenna; hasn't spoken to Liis; has a file on Danel's company.
+- **Motivation:** stop the exchange from being demolished quietly. **Problem:** any honest article about it ends with her own part in the lie.
+- **Secret:** she has always known Ari was there that night. She protected Ari too.
+- **Opinions:** institutions lie; people mostly mean well; Ari "always leaves".
+- **Reacts to:** help with her story (trust up); pressure about 14 December (jokes, deflects, then breaks).
+
+### 5. Georgi "Gosha" Belov, small-time computer dealer
+- **Age** 54. **Job:** runs a cramped second-hand computer shop in a basement off the commercial centre. Buys up estates: dead people's computers, unclaimed office junk.
+- **Personality:** mercenary, talkative, oddly ethical: he never sells drives without wiping them, and he never reads them. Says so often.
+- **History:** worked at the state radio factory until it closed in 1996.
+- **Routine:** opens noon, closes "when I'm tired". Lunch is sunflower seeds.
+- **Relationships:** competitor and friend to Edvin; knew Rand from the factory years.
+- **Motivation:** pay off his daughter's student loan. **Problem:** nobody buys old hardware.
+- **Secret:** he doesn't actually wipe all of them. He keeps a shelf of drives he "couldn't bring himself to" (the source of side mission 4, the old photograph).
+- **Reacts to:** haggling (enjoys it), being called a junk dealer (wounded).
+
+### 6. Pavel Ignatyev, building caretaker
+- **Age** 67. **Job:** caretaker for Ari's block and two neighbouring buildings.
+- **Personality:** complains constantly, fixes everything, misses nothing. Distrusts the new keycard intercom, which breaks more than the old one did.
+- **History:** caretaker here for 31 years. Knows who moved in and out of every flat.
+- **Routine:** 07:00 checks entrances; morning repairs; 12:00 lunch on the bench in the courtyard; afternoons in the boiler room; evenings at home watching ice hockey.
+- **Relationships:** Edvin (Sunday chess), Ari (writes their rent reminders by hand).
+- **Motivation:** keep the buildings running. **Problem:** the management company wants to replace him with a maintenance app.
+- **Secret:** he has a key to every flat, and he uses it in side mission 5. He also keeps a notebook of every resident since 1993.
+- **Reacts to:** Ari helping with repairs (grumbles, then rewards with gossip and keys); noise at night (notes in letterboxes).
+
+### 7. Siiri Mänd, tram driver
+- **Age** 38. **Job:** drives night services on tram Line 4.
+- **Personality:** calm, observant, deadpan. Talks to the tram.
+- **History:** became a driver after leaving a marriage. Likes the night because the city is honest at night.
+- **Routine:** sleeps days; shift 18:00–02:00; coffee at the depot at 22:30.
+- **Relationships:** knows Dora (drops in after shift); knows nothing about the old crew.
+- **Motivation:** move to day shifts to see her son more. **Problem:** seniority.
+- **Secret:** none dramatic. She keeps a notebook of odd things she's seen from the cab, and one entry is about a teenager on 14 December.
+- **Reacts to:** riding her tram often (she starts to nod at you, then talk); rudeness to passengers.
+
+### 8. Oskar Puhk, night-shift security guard
+- **Age** 24. **Job:** guard at an office tower at the Quay.
+- **Personality:** nervous, earnest, funny when relaxed. Studying for accountancy exams on night shift.
+- **History:** grew up in Pihlaka, two blocks from Ari's mother.
+- **Routine:** 20:00–06:00, rounds every 90 minutes, noodles at 01:00.
+- **Motivation:** pass his exams. **Problem:** the building's systems keep doing strange things and he gets blamed (side mission 3).
+- **Secret:** he sleeps on shift sometimes, and the cameras prove it.
+- **Reacts to:** help (becomes a key Act 4 ally for access); being tricked (he reports it, and he's hurt).
+
+### 9. Aleksander Rand, retired telecom engineer
+- **Age** 78. **Job:** retired; once senior engineer at the city telephone exchange.
+- **Personality:** precise, gentle, proud. Now intermittently confused, and painfully aware of it.
+- **History:** maintained the exchange for 35 years. Took the blame for the fire, lost part of his pension, never complained.
+- **Routine:** lives with his daughter Marta in Pihlaka. Mornings are best. Walks to the bus stop every day at 10:00 and doesn't always remember why.
+- **Relationships:** Marta (daughter, carer); Gosha (old colleague); the five kids (his "apprentices").
+- **Motivation:** put the record right while he still can. **Problem:** his memory.
+- **Secret:** he's the one sending the messages, and he kept the original log.
+- **Reacts to:** patience (opens up), being corrected harshly (shuts down, gets frightened).
+
+### 10. Lenna Sarv, local musician
+- **Age** 31. **Job:** synth player in a duo; teaches piano to kids to pay rent; plays the underground venue in the centre.
+- **Personality:** dreamy, blunt, generous. Laughs at the wrong moments.
+- **History:** sometimes part of the old crew. She and Liis wrote songs together; they fell out that winter.
+- **Routine:** teaching 15:00–19:00; practice in a basement studio in the industrial area late.
+- **Motivation:** finish the album she started at 22. **Problem:** the best recording from that winter is on a dead disk (side mission 6).
+- **Secret:** she knew about Danel's phones, because Liis told her the week before the fire, and she said nothing.
+- **Reacts to:** recovering her music (trust jumps); being pushed about Liis (cries, then laughs, then answers).
+
+### 11. Noora Haddad, university student
+- **Age** 20. **Job:** first-year computer science student; part-time at the grocery store.
+- **Personality:** brilliant, impatient, too confident, kind. Asks too many questions.
+- **History:** family came from Lebanon when she was 6; grew up in Kaaru. Hangs around Edvin's shop the way Ari once hung around Rand.
+- **Routine:** lectures mornings; store shifts 16:00–22:00 three days a week; the rest of the time at Edvin's.
+- **Motivation:** become good at this, fast. **Problem:** she's already taking risky jobs she doesn't understand.
+- **Secret:** she's doing small jobs for Danel's company for cash.
+- **Role:** a mirror. The player can teach her, use her, or ignore her, and in the ending she has learned from what Ari did.
+
+### 12. Marta Rand, the one who knows more than she admits
+- **Age** 50. **Job:** pharmacist at the Pihlaka shopping centre.
+- **Personality:** brisk, tired, fiercely protective, dry wit that only appears late.
+- **History:** watched her father take the blame and lose part of his pension. Has cared for him alone since her mother died.
+- **Routine:** pharmacy 08:00–16:00; home by 16:30; never goes out.
+- **Relationships:** knows Liis's new name (Liis has visited Rand every year on 14 December); knows about Danel's envelopes.
+- **Motivation:** protect her father's dignity. **Problem:** she's exhausted and has no help.
+- **Secret:** she's seen the phone in her father's drawer and knows what he's doing with it. She's let him, half hoping.
+- **Reacts to:** honesty (slowly, grudgingly); any attempt to see Rand without her (doors close).
+
+### Supporting cast (non-quest-givers, who simply live there)
+- **Ülle Mets**, 58, runs Café Mesi in Kaaru. Talks to every customer, forgets every password.
+- **Ruslan**, 40s, fixes bicycles in the basement workshop across the courtyard. Barely talks. Radio always on.
+- **Liis Ender** (Liis Varik), 28, the absent centre of the story. Appears in Act 3.
+- **Ari's mother, Kaja Kesk**, 54. Phone calls, one visit, one ending detail.
+- Plus ambient regulars: the smoker on the third-floor entrance step, the delivery cyclist, the man who parks his bike in the wrong place every day, the grocery cashier on night shift.
