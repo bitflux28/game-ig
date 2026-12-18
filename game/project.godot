@@ -6,7 +6,9 @@ config_version=5
 [application]
 
 config/name="Redial"
-config/description="Top-down pixel-art RPG about memory, a city and an old number. Milestone 5 build."
+config/icon="res://assets/icon/icon_256.png"
+config/windows_native_icon="res://assets/icon/redial.ico"
+config/description="Redial: a pixel-art story about a city, an old phone number and the night the exchange burned."
 run/main_scene="res://scenes/ui/title_menu.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 

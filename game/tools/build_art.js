@@ -1599,4 +1599,65 @@ person('smoker_sheet', { hair: 'hood', zip: '#c8d040', pockets: true, glance: tr
 person('doglady_sheet', { height: 'short', hair: 'cap', coat: 'long', buttons: '#c9a24a', wrinkles: true, cane: '#a8302a', glance: true,
   colors: { skin: '#e0b8a0', hair: '#c8c4be', cap: '#6a3a4a', top: '#5a4a3a', legs: '#3a3a40', shoes: '#1d1b22' } });
 
+
+// ================================================================ the game's icon: a handset inside a redial arrow, over the city at night
+{
+  const N = 32;
+  C = new Canvas(N, N);
+  // rounded tile with a night-sky gradient
+  const inTile = (x, y) => { const r = 5, cx = Math.min(Math.max(x, r), N - 1 - r), cy = Math.min(Math.max(y, r), N - 1 - r); return (x - cx) ** 2 + (y - cy) ** 2 <= r * r + 1; };
+  const mix = (a, b, t) => '#' + [0, 1, 2].map(i => Math.round(toRGBA(a)[i] * (1 - t) + toRGBA(b)[i] * t).toString(16).padStart(2, '0')).join('');
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (inTile(x, y)) px(x, y, mix('#0e1220', '#24345a', y / (N - 1)));
+  // the skyline: the exchange with its antenna on the left, blocks to the right, a few lit windows
+  const sky = [[1, 25], [2, 25], [3, 24], [4, 24], [5, 24], [6, 24], [7, 21], [8, 21], [9, 21], [10, 21], [11, 23], [12, 23], [13, 23], [14, 26], [15, 26], [16, 26], [17, 22], [18, 22], [19, 22], [20, 22], [21, 24], [22, 24], [23, 24], [24, 20], [25, 20], [26, 20], [27, 23], [28, 23], [29, 23], [30, 25]];
+  for (const [x, top] of sky) for (let y = top; y < N; y++) if (inTile(x, y)) px(x, y, y > 28 ? '#090b12' : '#0d1018');
+  vline(8, 14, 20, '#0d1018'); px(7, 16, '#0d1018'); px(9, 16, '#0d1018'); px(8, 13, '#ff4a3a');  // the antenna, its red light
+  for (const [x, y] of [[9, 23], [18, 24], [25, 22], [25, 25], [12, 25], [28, 26], [19, 27]]) px(x, y, '#f6b04a');
+  // rain
+  for (const [x, y] of [[4, 4], [11, 3], [24, 5], [28, 10], [3, 13], [27, 16], [14, 2], [20, 3]]) { px(x, y, '#4a5a84'); px(x - 1, y + 1, '#3a4a70'); }
+  // everything bright gets a dark edge first, so it reads at 16 px
+  const stroke = pts => { for (const [x, y] of pts) for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, -1], [1, -1], [-1, 1]]) if (inTile(x + dx, y + dy)) px(x + dx, y + dy, '#06070c'); };
+  // the redial arrow: an arc most of the way round, ending in an arrowhead
+  const cx = 16, cy = 14, R = 11.5, arc = new Map();
+  for (let t = -0.62 * Math.PI; t <= 1.2 * Math.PI; t += 0.005) for (const dr of [-0.8, 0, 0.8]) {
+    const x = Math.round(cx + Math.cos(t) * (R + dr)), y = Math.round(cy + Math.sin(t) * (R + dr));
+    if (!arc.has(x + ',' + y) || dr < 0) arc.set(x + ',' + y, [x, y, dr < 0 ? '#ffd889' : (dr > 0 ? '#d8741e' : '#f5962e')]);
+  }
+  const ax = Math.round(cx + Math.cos(-0.62 * Math.PI) * R), ay = Math.round(cy + Math.sin(-0.62 * Math.PI) * R);
+  for (const [dx, dy] of [[-2, -2], [-1, -2], [-1, -1], [0, -1], [0, 0], [1, 0], [0, 1], [-1, 1], [-1, 2], [-2, 2], [1, -1], [1, 1], [2, 0]]) arc.set((ax + dx + 2) + ',' + (ay + dy), [ax + dx + 2, ay + dy, '#ffd889']);
+  stroke([...arc.values()]);
+  for (const [x, y, c] of arc.values()) px(x, y, c);
+  // the handset, drawn by hand: earpiece top left, mouthpiece bottom right, the handle between
+  const HS = [
+    '...cccccccccc...',
+    '.cclllllllllccc.',
+    'cclccdddddddcccc',
+    'clcc........cccd',
+    'cccc........cccd',
+    'cccd........ccdd',
+    '.dd..........dd.',
+    '..d.............',
+    '.d..............',
+    '..d.............',
+    '.d..............',
+  ];
+  const hp = { c: '#efe8d6', l: '#ffffff', d: '#a89e88' }, hx = 8, hy = 10, pts = [];
+  HS.forEach((row, j) => [...row].forEach((ch, i) => { if (hp[ch]) pts.push([hx + i, hy + j, hp[ch]]); }));
+  stroke(pts);
+  for (const [x, y, c] of pts) px(x, y, c);
+  C.save('icon/icon_32.png');
+  // bigger sizes, nearest-neighbour so the pixels stay sharp, and the .ico with all of them
+  const scaled = k => { const out = new Canvas(N * k, N * k); for (let y = 0; y < N * k; y++) for (let x = 0; x < N * k; x++) { const i = ((y / k | 0) * N + (x / k | 0)) * 4, o = (y * N * k + x) * 4; for (let c = 0; c < 4; c++) out.d[o + c] = C.d[i + c]; } return out; };
+  const half = () => { const out = new Canvas(16, 16); for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) { const o = (y * 16 + x) * 4; for (let c = 0; c < 4; c++) { let s = 0; for (const [dx, dy] of [[0, 0], [1, 0], [0, 1], [1, 1]]) s += C.d[((y * 2 + dy) * N + x * 2 + dx) * 4 + c]; out.d[o + c] = Math.round(s / 4); } } return out; };
+  const sizes = [[16, half()], [32, C], [48, null], [64, scaled(2)], [128, scaled(4)], [256, scaled(8)]];
+  // 48: scale by 1.5 nearest
+  { const out = new Canvas(48, 48); for (let y = 0; y < 48; y++) for (let x = 0; x < 48; x++) { const i = ((y * 2 / 3 | 0) * N + (x * 2 / 3 | 0)) * 4, o = (y * 48 + x) * 4; for (let c = 0; c < 4; c++) out.d[o + c] = C.d[i + c]; } sizes[2][1] = out; }
+  scaled(8).save('icon/icon_256.png');
+  const pngs = sizes.map(([s, cv]) => [s, encodePNG(cv)]);
+  const head = Buffer.alloc(6 + 16 * pngs.length); head.writeUInt16LE(0, 0); head.writeUInt16LE(1, 2); head.writeUInt16LE(pngs.length, 4);
+  let offset = head.length;
+  pngs.forEach(([s, png], k) => { const e = 6 + 16 * k; head[e] = s >= 256 ? 0 : s; head[e + 1] = s >= 256 ? 0 : s; head[e + 2] = 0; head[e + 3] = 0; head.writeUInt16LE(1, e + 4); head.writeUInt16LE(32, e + 6); head.writeUInt32LE(png.length, e + 8); head.writeUInt32LE(offset, e + 12); offset += png.length; });
+  fs.writeFileSync(path.join(ROOT, 'icon/redial.ico'), Buffer.concat([head, ...pngs.map(p => p[1])]));
+}
+
 console.log('art built into', ROOT);
