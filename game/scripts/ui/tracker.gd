@@ -63,6 +63,8 @@ func _on_changed(kind: String, text: String) -> void:
 	match kind:
 		"main":
 			_flash = 2.5
+			_panel.position = Vector2(4, 4)
+			UiAnim.slide_in(_panel, -1, 24.0, 0.35)
 			Audio.sfx("objective")
 		"side_new":
 			Hud.notice("New side mission: " + text)

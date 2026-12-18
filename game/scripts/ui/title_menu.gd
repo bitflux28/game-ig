@@ -40,6 +40,7 @@ func _ready() -> void:
 	items.append({"label": "Settings", "act": func() -> void: await SettingsMenu.open(self)})
 	items.append({"label": "Quit", "act": func() -> void: get_tree().quit()})
 	_list.set_items(items)
+	_intro(title, sub, hint)
 	UiStack.push(self)
 	Audio.music("title_theme", 2.0)
 	Audio.set_ambience("rain_out", 2.0)
@@ -78,3 +79,28 @@ func _input(event: InputEvent) -> void:
 		_busy = false
 	if used and is_inside_tree():
 		get_viewport().set_input_as_handled()
+
+
+## The title comes up out of the dark, then "Chapter One", then the menu.
+## Afterwards the title flickers now and then, like a sign with a bad contact.
+func _intro(title: Label, sub: Label, hint: Label) -> void:
+	for node: CanvasItem in [title, sub, _list, hint]:
+		node.modulate.a = 0.0
+	var t := create_tween()
+	t.tween_interval(0.4)
+	t.tween_property(title, "modulate:a", 1.0, 1.6).set_trans(Tween.TRANS_SINE)
+	t.tween_property(sub, "modulate:a", 1.0, 0.8)
+	t.tween_callback(func() -> void:
+		_list.modulate.a = 1.0
+		_list.intro())
+	t.tween_interval(0.5)
+	t.tween_property(hint, "modulate:a", 1.0, 0.6)
+	await t.finished
+	while is_inside_tree():
+		await get_tree().create_timer(randf_range(4.0, 11.0)).timeout
+		if not is_inside_tree():
+			return
+		var f := create_tween()
+		for i in randi_range(1, 3):
+			f.tween_property(title, "modulate:a", randf_range(0.35, 0.7), 0.04)
+			f.tween_property(title, "modulate:a", 1.0, 0.06)

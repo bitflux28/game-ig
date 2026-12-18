@@ -32,6 +32,10 @@ module.exports = function extras(A, scene) {
     node('Shape', 'CollisionShape2D', `${name}Talk`, { shape: rect(18, 10) });
     if (from !== undefined) for (const p of [`YSort/${name}`, `${name}Talk`]) node('Scheduled', 'Node', p, { script: SCR('world/scheduled'), from_hour: from, to_hour: to });
   };
+  // M11: birds that scatter, and steam out of the drains
+  const flock = (name, x, y, count, gulls = false) =>
+    node(name, 'Node2D', '.', { position: V(x, y), script: SCR('world/flock'), sheet: TEX(gulls ? 'characters/gull_sheet' : 'characters/pigeon_sheet'), count, area: 'Rect2(-24, -5, 48, 10)', z_index: 1 });
+  const steam = (name, x, y) => node(name, 'Node2D', '.', { position: V(x, y), script: SCR('world/steam'), z_index: 5 });
   switch (scene) {
     case 'kaaru_street':
       card(0, 424, 124, 'An old telephone card under the bench. 50 units. The picture on it is the radio tower on Telephone Hill.');
@@ -39,12 +43,17 @@ module.exports = function extras(A, scene) {
       tag(0, 612, 90, 600, 70, ['A small L in silver paint, low on the courtyard wall.', 'Lisa painted this one the night Ari moved in. She said the building needed one.']);
       emit('NeonBuzz', 'neon_buzz', 310, 63, -8, 180);
       emit('PharmacyHum', 'neon_buzz', 799, 64, -14, 140);
+      flock('Pigeons', 300, 120, 5);
+      steam('SteamA', 192, 152);
+      steam('SteamB', 330, 172);
       break;
     case 'turuplats':
       card(2, 446, 104, 'A phone card in a crack between the cobbles. The picture is the statue on this square, before anyone put a cone on it.');
       tag(1, 504, 92, 494, 66, ['An L on the back of the statue\'s plinth.', 'Lisa said the cable man looked lonely up there on his own.']);
       emit('ScreenHum', 'screen_hum', 584, 60, -8, 220);
       emit('KassiNeon', 'neon_buzz', 650, 60, -10, 160);
+      flock('Pigeons', 548, 114, 7);
+      steam('Steam', 278, 196);
       npc('Lena', 'lena_sheet', 300, 112, 'npc/lena', 10, 21);
       break;
     case 'telefonimagi':
@@ -55,11 +64,16 @@ module.exports = function extras(A, scene) {
     case 'pihlaka':
       card(4, 786, 122, 'A phone card pushed behind the bus timetable. The picture is the Pihlaka blocks being built.');
       tag(3, 468, 92, 462, 74, ['An L under the mosaic. This was the first one.', 'Lisa was fourteen and got caught. Mr Reed talked the caretaker out of telling her mum.']);
+      flock('Pigeons', 610, 118, 5);
+      steam('Steam', 300, 170);
       break;
     case 'kolde':
       card(5, 760, 116, 'A phone card in the mud by the scrap yard fence. The picture is a freight train.');
       tag(4, 262, 96, 256, 40, ['An L on the silo, too high to reach without climbing.', 'Ari held the ladder. Lisa made Ari promise not to look down, and then looked down herself and laughed.']);
       emit('Factory', 'machine_thump', 680, 70, -8, 260);
+      flock('Pigeons', 430, 116, 4);
+      steam('SteamA', 208, 172);
+      steam('SteamB', 318, 196);
       // Rocky, hiding under the wagon while Mrs Moss is looking for him
       node('Rocky', 'Sprite2D', 'YSort', { position: V(214, 66), texture: TEX('characters/terrier_sheet'), centered: 'false', offset: V(-6, -9), hframes: 2, script: SCR('npc/ambient_idle') });
       flagVis('YSort/Rocky', ['side:rocky=active'], ['rocky_found']);
@@ -73,6 +87,8 @@ module.exports = function extras(A, scene) {
       emit('HalyardsA', 'halyards', 300, 250, -6, 300);
       emit('HalyardsB', 'halyards', 760, 250, -8, 300);
       emit('AlarmPanelHum', 'screen_hum', 705, 76, -14, 120);
+      flock('Gulls', 610, 226, 4, true);
+      flock('Gulls2', 240, 230, 3, true);
       break;
     case 'ari_apartment':
       emit('Fridge', 'fridge_hum', 150, 60, -12, 140);

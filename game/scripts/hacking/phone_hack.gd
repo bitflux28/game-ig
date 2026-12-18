@@ -123,14 +123,15 @@ func _show(player: Player) -> void:
 			best = d
 			_target = i
 	_action = 0
-	Audio.sfx("ui_select")
+	Audio.sfx("phone_out")
+	UiAnim.pop_in(_panel, 10.0, 0.2)
 	_overlay.visible = true
 	_hint.visible = true
 	_refresh()
 
 
 func _hide() -> void:
-	Audio.sfx("ui_back")
+	Audio.sfx("phone_away")
 	_open = false
 	_overlay.visible = false
 	_panel.visible = false

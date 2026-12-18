@@ -35,7 +35,28 @@ func _ready() -> void:
 	add_child(_prompt)
 
 
+var _float: Tween
+
+
 func set_focused(focused: bool) -> void:
+	if focused and not _prompt.visible:
+		# pops up, then floats one pixel up and down (whole pixels, so it stays crisp)
+		_prompt.scale = Vector2(0.4, 0.4)
+		_prompt.modulate.a = 0.0
+		_prompt.position = prompt_offset
+		var t := create_tween().set_parallel().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		t.tween_property(_prompt, "scale", Vector2.ONE, 0.18)
+		t.tween_property(_prompt, "modulate:a", 1.0, 0.1)
+		if _float != null:
+			_float.kill()
+		_float = create_tween().set_loops()
+		_float.tween_interval(0.45)
+		_float.tween_callback(func() -> void: _prompt.position = prompt_offset + Vector2(0, -1))
+		_float.tween_interval(0.45)
+		_float.tween_callback(func() -> void: _prompt.position = prompt_offset)
+	elif not focused and _float != null:
+		_float.kill()
+		_float = null
 	_prompt.visible = focused
 
 

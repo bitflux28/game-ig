@@ -13,6 +13,14 @@ func _ready() -> void:
 	super()
 	if kind == "card" and GameState.get_flag(_key()):
 		queue_free()
+		return
+	# a phone card catches the light now and then, so it can be spotted
+	var visual := get_node_or_null("Visual") as CanvasItem
+	if visual != null:
+		var t := create_tween().set_loops()
+		t.tween_interval(randf_range(1.8, 3.2))
+		t.tween_property(visual, "modulate", Color(1.9, 1.9, 1.7), 0.08)
+		t.tween_property(visual, "modulate", Color.WHITE, 0.35)
 
 
 func _key() -> String:

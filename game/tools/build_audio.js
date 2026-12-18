@@ -59,12 +59,50 @@ const room = (a, mix = 0.35) => {
 const NOTE = n => 440 * Math.pow(2, (n - 69) / 12);  // MIDI number -> Hz
 const M = { A2: 45, C3: 48, D3: 50, E3: 52, F3: 53, G3: 55, A3: 57, B3: 59, C4: 60, D4: 62, E4: 64, F4: 65, G4: 67, A4: 69, B4: 71, C5: 72, D5: 74, E5: 76, F5: 77, G5: 79, A5: 81 };
 
+const bandpassish = (a, lo, hi) => highpass(lowpass(a, hi), lo);
 // ---------------------------------------------------------------- interface
-save('ui_move', fadeEdges(tone(1250, 0.04, 70, 'tri')), 0.35);
-save('ui_select', fadeEdges(add(tone(880, 0.12, 30, 'tri'), tone(1320, 0.1, 35, 'tri'), 0.04)), 0.45);
-save('ui_back', fadeEdges(add(tone(700, 0.12, 30, 'tri'), tone(470, 0.1, 35, 'tri'), 0.04)), 0.4);
-save('text_blip', fadeEdges(lowpass(tone(520, 0.03, 90, 'square'), 2500)), 0.18);
-save('key_click', fadeEdges(highpass(Float32Array.from(buf(0.018), () => noise() * 0.8), 2000).map((v, i) => v * Math.exp(-i / 60))), 0.3);
+// ---------------------------------------------------------------- interface (M11: softer, more tactile)
+// The menus should sound like handling real things: a switch, a card, paper,
+// a phone. Every UI sound is short, quiet and mostly noise with a little body,
+// never a bare beep.
+{
+  seed = 40;
+  const nz = (sec, amp = 1) => Float32Array.from(buf(sec), () => noise() * amp);
+  const dec = (a, k) => { for (let i = 0; i < a.length; i++) a[i] *= Math.exp(-i / RATE * k); return a; };
+  // a sweep of noise whose brightness follows `curve(t)` (0..1), for whooshes and swishes
+  const sweep = (sec, lo, hi, curve, ampCurve) => {
+    const a = buf(sec); let y = 0, y2 = 0;
+    for (let i = 0; i < a.length; i++) {
+      const t = i / a.length, fc = lo + (hi - lo) * curve(t), k = 1 - Math.exp(-TAU * fc / RATE);
+      y += (noise() - y) * k; y2 += (y - y2) * k * 0.5;
+      a[i] = (y - y2 * 0.6) * ampCurve(t);
+    }
+    return a;
+  };
+  const thock = (f, vol) => add(dec(lowpass(nz(0.03), 1800), 220), tone(f, 0.08, 45, 'sine'), 0, vol);
+  // cursor: a soft detent click, like a good switch
+  save('ui_move', fadeEdges(add(dec(highpass(nz(0.012), 2600), 520), tone(1900, 0.02, 260, 'sine'), 0, 0.25)), 0.22);
+  // confirm: a warm tock and a felt note under it
+  save('ui_select', fadeEdges(add(thock(210, 0.9), room(piano(NOTE(M.E5), 0.35, 0.18), 0.2), 0.012)), 0.42);
+  // back: the same tock, lower, with a small brush of air going away
+  save('ui_back', fadeEdges(add(thock(150, 0.8), sweep(0.12, 1800, 400, t => t, t => (1 - t) * 0.25), 0.005)), 0.34);
+  // switching a tab or page: a card being flicked over
+  save('ui_tab', fadeEdges(add(sweep(0.09, 900, 5200, t => Math.sin(Math.PI * t), t => Math.sin(Math.PI * Math.min(1, t * 1.6)) * (1 - t)), dec(highpass(nz(0.01), 2000), 500), 0.055, 0.5)), 0.3);
+  // a panel opening and closing: air, rising or falling, with a soft landing
+  save('ui_open', fadeEdges(add(sweep(0.22, 250, 3200, t => t * t, t => Math.sin(Math.PI * t) ** 1.5), thock(180, 0.35), 0.17)), 0.3);
+  save('ui_close', fadeEdges(add(sweep(0.16, 2600, 250, t => t, t => Math.sin(Math.PI * t) ** 1.5), thock(140, 0.3), 0.11)), 0.26);
+  // the phone: out of a pocket (fabric, then the screen waking), and back
+  save('phone_out', fadeEdges(add(sweep(0.16, 400, 2200, t => t, t => Math.sin(Math.PI * t) * 0.6), add(tone(1568, 0.09, 35, 'sine'), tone(2349, 0.12, 30, 'sine'), 0.05, 0.6), 0.14, 0.25)), 0.3);
+  save('phone_away', fadeEdges(add(dec(highpass(nz(0.015), 1500), 300), sweep(0.14, 2200, 400, t => t, t => Math.sin(Math.PI * t) * 0.6), 0.02)), 0.26);
+  // a slider being nudged in settings
+  save('ui_slide', fadeEdges(add(dec(bandpassish(nz(0.02), 1500, 4000), 300), tone(1200, 0.02, 200, 'sine'), 0, 0.15)), 0.2);
+  // the text box arriving and leaving
+  save('box_open', fadeEdges(sweep(0.1, 300, 1800, t => t, t => Math.sin(Math.PI * t))), 0.12);
+  // text: a soft, short tap, not a buzz
+  save('text_blip', fadeEdges(add(tone(560, 0.028, 120, 'sine'), dec(highpass(nz(0.006), 3000), 900), 0, 0.15)), 0.14);
+  save('key_click', fadeEdges(add(dec(highpass(nz(0.02), 1800), 380), tone(260, 0.03, 140, 'sine'), 0.002, 0.25)), 0.3);
+}
+
 // ---------------------------------------------------------------- world
 for (const [name, cut, s] of [['step1', 900, 1], ['step2', 1100, 2]]) {
   seed = 100 + s;
@@ -270,5 +308,15 @@ for (const [name, cut, splash, s] of [['step_wet1', 1000, 0.5, 1], ['step_wet2',
   add(a, room(env(bandpass(noiseBuf(1.4, 1), 500, 2500), t => Math.max(0, Math.sin(TAU * 5 * t)) * Math.sin(Math.PI * t / 1.4))), 36.5, 0.12);
   save('lena_song', loopable(room(a, 0.4).slice(0, Math.round(39 * RATE)), 1.0), 0.55); }
 console.log('m10 audio done');
+
+
+// ---- M11: wings (a flock taking off), and a steam hiss for the drains
+{ seed = 95; const a = buf(1.1);
+  for (let b = 0; b < 4; b++) { const t0 = b * 0.05 + rnd() * 0.04, rate = 13 + rnd() * 5;
+    for (let t = t0; t < 1.0; t += 1 / rate) add(a, lowpass(highpass(Float32Array.from(buf(0.05), (v, i) => noise() * Math.sin(Math.PI * i / (0.05 * RATE))), 300), 2500), t, 0.5 * (1 - t) * (0.6 + rnd() * 0.4)); }
+  save('wings', fadeEdges(a, 30), 0.45); }
+{ seed = 96; const a = Float32Array.from(buf(6), () => noise() * 0.5); const b = highpass(lowpass(a, 5000), 1800);
+  for (let i = 0; i < b.length; i++) b[i] *= 0.7 + 0.3 * Math.sin(i / RATE * 1.3);
+  save('steam_hiss', loopable(b, 0.5), 0.2); }
 
 console.log('audio built into', OUT);

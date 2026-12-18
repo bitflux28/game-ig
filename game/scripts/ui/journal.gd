@@ -9,13 +9,16 @@ var _list: VBoxContainer
 var _detail: Label
 var _rows: Array = []
 var _cursor := 0
+var _moved := false
 
 
 static func open(host: Node) -> void:
 	var j := Journal.new()
 	host.get_tree().root.add_child(j)
 	j._build()
+	UiAnim.open_layer(j)
 	await j.closed
+	await UiAnim.close_layer(j)
 	j.queue_free()
 
 
@@ -23,7 +26,7 @@ func _build() -> void:
 	layer = 76
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	UiStack.push(self)
-	Audio.sfx("page")
+	Audio.sfx("ui_open")
 	var dim := ColorRect.new()
 	dim.color = Color(0.02, 0.02, 0.03, 0.8)
 	dim.size = Vector2(480, 270)
@@ -101,6 +104,9 @@ func _show() -> void:
 		if i != _cursor:
 			l.theme_type_variation = "DimLabel"
 		_list.add_child(l)
+		if i == _cursor and _moved:
+			UiAnim.flash(l)
+	_moved = false
 	_detail.text = str(_rows[_cursor][1])
 
 
@@ -108,16 +114,18 @@ func _input(event: InputEvent) -> void:
 	if not UiStack.is_top(self):
 		return
 	if event.is_action_pressed("journal") or event.is_action_pressed("cancel"):
-		Audio.sfx("ui_back")
+		Audio.sfx("ui_close")
 		UiStack.pop(self)
 		closed.emit()
 	elif event.is_action_pressed("move_down"):
 		_cursor += 1
-		Audio.sfx("ui_move")
+		_moved = true
+		Audio.sfx("ui_move", 0.0, 0.06)
 		_show()
 	elif event.is_action_pressed("move_up"):
 		_cursor -= 1
-		Audio.sfx("ui_move")
+		_moved = true
+		Audio.sfx("ui_move", 0.0, 0.06)
 		_show()
 	else:
 		return

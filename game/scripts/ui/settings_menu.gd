@@ -15,7 +15,9 @@ static func open(host: Node) -> void:
 	var menu := SettingsMenu.new()
 	host.get_tree().root.add_child(menu)
 	menu._build()
+	UiAnim.open_layer(menu)
 	await menu.closed
+	await UiAnim.close_layer(menu)
 	menu.queue_free()
 
 
@@ -23,6 +25,7 @@ func _build() -> void:
 	layer = 96
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	UiStack.push(self)
+	Audio.sfx("ui_tab")
 	var dim := ColorRect.new()
 	dim.color = Color(0.02, 0.02, 0.03, 0.85)
 	dim.size = Vector2(480, 270)
@@ -82,7 +85,7 @@ func _input(event: InputEvent) -> void:
 		return
 	if event.is_action_pressed("cancel") or event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
-		Audio.sfx("ui_back")
+		Audio.sfx("ui_close")
 		_close()
 		return
 	_busy = true

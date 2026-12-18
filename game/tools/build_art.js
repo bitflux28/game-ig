@@ -1305,4 +1305,24 @@ decal(8, 9, () => { vline(2, 0, 7, '#c9d4e0'); hline(2, 6, 7, '#c9d4e0'); px(1, 
   sprite(12, 1, alt, pal); sprite(12, 15, LEGS, pal); C.save('characters/lena_sheet.png');
 }
 
+
+// ================================================================ M11: birds (4 frames of 8x6: stand, peck, wings up, wings down)
+{
+  const FR = [
+    ['......h.', '.....hek', '..wwwbn.', '.wwwwbb.', '..bbbb..', '...f.f..'],
+    ['........', '........', '..wwwbb.', '.wwwwbnh', '..bbbbhk', '...f.f..'],
+    ['.w...w..', '..w.w.h.', '..wbbhek', '.bbbbbn.', '..bbb...', '........'],
+    ['........', '......h.', '.bbbbhek', '..bbbbn.', '.ww.ww..', 'w.....w.'],
+  ];
+  const birds = {
+    pigeon_sheet: { h: '#7a808a', e: '#1a1a1e', k: '#c98a6a', w: '#4e535c', b: '#6a6f78', n: '#4a7a6a', f: '#c97a6a' },
+    gull_sheet: { h: '#e9e4d8', e: '#1a1a1e', k: '#e9b84a', w: '#9aa4ac', b: '#d8d4cc', n: '#e9e4d8', f: '#e9a84a' },
+  };
+  for (const [file, pal] of Object.entries(birds)) {
+    C = new Canvas(32, 6);
+    FR.forEach((rows, i) => sprite(i * 8, 0, rows, pal));
+    C.save('characters/' + file + '.png');
+  }
+}
+
 console.log('art built into', ROOT);

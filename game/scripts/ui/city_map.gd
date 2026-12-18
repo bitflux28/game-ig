@@ -48,7 +48,9 @@ static func open(host: Node) -> void:
 	var map := CityMap.new()
 	host.get_tree().root.add_child(map)
 	map._build()
+	UiAnim.open_layer(map)
 	await map.closed
+	await UiAnim.close_layer(map)
 	map.queue_free()
 
 
@@ -56,6 +58,7 @@ func _build() -> void:
 	layer = 76
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	UiStack.push(self)
+	Audio.sfx("ui_open")
 	_here = str(GameState.get_flag("district", ""))
 	GameState.set_flag("looked_at_map")
 	for i in DISTRICTS.size():
@@ -123,7 +126,7 @@ func _input(event: InputEvent) -> void:
 	if not UiStack.is_top(self):
 		return
 	if event.is_action_pressed("map") or event.is_action_pressed("cancel"):
-		Audio.sfx("ui_back")
+		Audio.sfx("ui_close")
 		UiStack.pop(self)
 		closed.emit()
 	elif event.is_action_pressed("move_down") or event.is_action_pressed("move_right"):

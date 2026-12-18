@@ -66,14 +66,19 @@ func _input(event: InputEvent) -> void:
 		_close()
 	elif event.is_action_pressed("move_up"):
 		_selected -= 1
+		Audio.sfx("ui_move", 0.0, 0.06)
 		_refresh()
 	elif event.is_action_pressed("move_down"):
 		_selected += 1
+		Audio.sfx("ui_move", 0.0, 0.06)
 		_refresh()
 	elif event.is_action_pressed("move_left") or event.is_action_pressed("move_right"):
 		_page = Page.NOTES if _page == Page.POCKETS else Page.POCKETS
 		_selected = 0
+		Audio.sfx("ui_tab", 0.0, 0.05)
 		_refresh()
+		UiAnim.stagger(_list, 0.03, 0.12)
+		UiAnim.flash(_title)
 	elif not event.is_action_pressed("interact"):
 		return
 	get_viewport().set_input_as_handled()
@@ -97,12 +102,19 @@ func _process(delta: float) -> void:
 		# top right, under the money, so it never covers the story tab
 		_notice.reset_size()
 		_notice.position = Vector2(476.0 - _notice.size.x, 18.0)
+		UiAnim.slide_in(_notice, 1, 16.0, 0.2)
 		_notice_left = NOTICE_TIME
 
 
+var _money_shown := -1
+
+
 func _show_money() -> void:
+	var up := _money_shown < 0 or GameState.money >= _money_shown
+	_money_shown = GameState.money
 	_money.text = GameState.format_money(GameState.money)
 	_money_left = MONEY_TIME
+	UiAnim.flash(_money, Color(1.2, 1.5, 0.9) if up else Color(1.5, 0.85, 0.8), 0.6)
 
 
 func _on_item_added(item: ItemData, count: int) -> void:
@@ -113,16 +125,22 @@ func _on_item_added(item: ItemData, count: int) -> void:
 func _open() -> void:
 	_selected = 0
 	_page = Page.POCKETS
-	Audio.sfx("ui_select")
+	Audio.sfx("ui_open")
 	_panel.visible = true
 	UiStack.push(self)
 	_refresh()
+	UiAnim.pop_in(_panel)
 
 
 func _close() -> void:
-	Audio.sfx("ui_back")
-	_panel.visible = false
+	Audio.sfx("ui_close")
 	UiStack.pop(self)
+	var at := _panel.position
+	await UiAnim.pop_out(_panel)
+	if not UiStack.is_top(self):
+		_panel.visible = false
+	_panel.position = at
+	_panel.modulate.a = 1.0
 
 
 func _refresh() -> void:

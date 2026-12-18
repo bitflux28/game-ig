@@ -102,12 +102,12 @@ func _input(event: InputEvent) -> void:
 	if _choice_mode:
 		if event.is_action_pressed("move_up"):
 			_choice_index = posmod(_choice_index - 1, _options.size())
-			Audio.sfx("ui_move")
-			_refresh_choices()
+			Audio.sfx("ui_move", 0.0, 0.06)
+			_refresh_choices(true)
 		elif event.is_action_pressed("move_down"):
 			_choice_index = posmod(_choice_index + 1, _options.size())
-			Audio.sfx("ui_move")
-			_refresh_choices()
+			Audio.sfx("ui_move", 0.0, 0.06)
+			_refresh_choices(true)
 		elif event.is_action_pressed("interact") or event.is_action_pressed("ui_accept"):
 			Audio.sfx("ui_select")
 			_advanced.emit()
@@ -131,7 +131,9 @@ func _process(delta: float) -> void:
 		return
 	if not _typing:
 		_blink += delta
-		_more.visible = not _choice_mode and fmod(_blink, 0.8) < 0.5
+		# the "more" mark bobs gently instead of blinking
+		_more.visible = not _choice_mode
+		_more.position.y = 44.0 + (1.0 if fmod(_blink, 0.9) < 0.45 else 0.0)
 		return
 	_wait -= delta
 	while _wait <= 0.0 and _typing:
@@ -163,6 +165,8 @@ func _end() -> void:
 
 
 func _show_page(who: String, text: String) -> void:
+	if who != "" and who != _tag_label.text and _panel.visible:
+		UiAnim.flash(_tag, Color(1.3, 1.2, 1.0), 0.3)
 	_tag.visible = who != ""
 	_tag_label.text = who
 	_text = text
@@ -180,7 +184,7 @@ func _finish_typing() -> void:
 	_blink = 0.0
 
 
-func _refresh_choices() -> void:
+func _refresh_choices(glow := false) -> void:
 	for child in _choice_box.get_children():
 		child.queue_free()
 	for i in _options.size():
@@ -189,11 +193,47 @@ func _refresh_choices() -> void:
 		if i != _choice_index:
 			option.theme_type_variation = "DimLabel"
 		_choice_box.add_child(option)
+		if glow and i == _choice_index:
+			UiAnim.flash(option)
 
 
+var _fade: Tween
+
+
+## Opening slides the box up a few pixels and fades it in; closing fades it out.
 func _set_visible(on: bool) -> void:
-	_panel.visible = on
-	_tag.visible = on and _tag_label.text != ""
+	if _fade != null:
+		_fade.kill()
+		_fade = null
+	var was := _panel.visible and _panel.modulate.a > 0.99
+	_panel.position = Vector2(8, 206)
+	_tag.position = Vector2(14, 194)
+	if on:
+		_panel.visible = true
+		_tag.visible = _tag_label.text != ""
+		if not was:
+			Audio.sfx("box_open", -4.0, 0.05)
+			_panel.modulate.a = 0.0
+			_tag.modulate.a = 0.0
+			_panel.position.y += 5.0
+			_tag.position.y += 5.0
+			_fade = create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+			_fade.tween_property(_panel, "modulate:a", 1.0, 0.13)
+			_fade.tween_property(_tag, "modulate:a", 1.0, 0.13)
+			_fade.tween_property(_panel, "position:y", 206.0, 0.16)
+			_fade.tween_property(_tag, "position:y", 194.0, 0.16)
+		return
+	if not _panel.visible:
+		_tag.visible = false
+		return
+	_fade = create_tween().set_parallel()
+	_fade.tween_property(_panel, "modulate:a", 0.0, 0.1)
+	_fade.tween_property(_tag, "modulate:a", 0.0, 0.1)
+	_fade.chain().tween_callback(func() -> void:
+		_panel.visible = false
+		_tag.visible = false
+		_panel.modulate.a = 1.0
+		_tag.modulate.a = 1.0)
 
 
 func _build() -> void:

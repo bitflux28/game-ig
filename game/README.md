@@ -246,6 +246,23 @@ Frames are rendered frames; presses count physics ticks (60/s). At 300 fps, 600 
 
 ---
 
+## Development log: Milestone 11 (2026-12-18), motion and better interface sounds
+
+### What changed
+- **Interface sounds remade** (tools/build_audio.js): a soft switch click for the cursor, a warm tock with a felt note for confirm, a lower tock for back, a card flick for switching tabs and pages (ui_tab), air rising and falling for panels opening and closing (ui_open, ui_close), the phone coming out of a pocket and going back (phone_out, phone_away), a slider click in Settings (ui_slide), a quiet swish when the text box appears (box_open), and softer text and key sounds. Cursor sounds vary a little in pitch.
+- **UiAnim** (scripts/ui/ui_anim.gd): shared motions. Every panel (pause, settings, journal, city map, computer) settles up into place and fades out when closed; the phone slides up; Pockets pops in, and switching Pockets/Notes flicks the rows in one by one; the selected row in any list glows as the cursor lands on it; notices slide in from the right; money flashes green or red; the story tab slides in when the objective changes.
+- **Text box** slides up and fades in, fades out, and its "more" mark bobs. The speaker's name tag glows when the speaker changes.
+- **Title screen**: the title comes up out of the dark, then "Chapter One", then the menu one row at a time; afterwards the title flickers now and then.
+- **World**: people breathe (a one-pixel rise and fall at their own pace); the [E] prompt pops up and floats; phone cards glint; pigeons peck about on Ropewalk, the Square, Pihlaka and Kolde and gulls on the Quay, and they take off with a clatter of wings when Ari walks up, then come back later (scripts/world/flock.gd); steam rises from drains and hisses quietly (scripts/world/steam.gd).
+
+### Tested (one pass)
+- All six job regressions pass unchanged.
+- Screenshots: the square with pigeons and steam, the pigeons taking off, the title screen after its intro.
+
+### Not tested
+- Listening to the new sounds (test runs are muted).
+- Watching every panel animation in motion (the captures are still frames).
+
 ## Development log: Milestone 10 (2026-12-18), story tab, side missions, sound
 
 ### What changed

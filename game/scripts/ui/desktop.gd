@@ -81,7 +81,9 @@ static func open(host: Node) -> void:
 	var desktop := Desktop.new()
 	host.get_tree().root.add_child(desktop)
 	desktop._build()
+	UiAnim.open_layer(desktop)
 	await desktop.closed
+	await UiAnim.close_layer(desktop)
 	desktop.queue_free()
 
 
@@ -89,6 +91,7 @@ func _build() -> void:
 	layer = 75
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	UiStack.push(self)
+	Audio.sfx("ui_open")
 	var back := ColorRect.new()
 	back.color = Color("#0d1016")
 	back.size = Vector2(480, 270)
@@ -158,6 +161,7 @@ func _input(event: InputEvent) -> void:
 
 
 func _go(screen: String, arg := "") -> void:
+	Audio.sfx("ui_tab")
 	_stack.append(screen)
 	_arg = arg
 	_cursor = 0

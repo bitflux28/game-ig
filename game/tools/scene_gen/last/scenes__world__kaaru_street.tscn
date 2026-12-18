@@ -83,7 +83,10 @@
 [ext_resource type="Texture2D" path="res://assets/decals/phone_card_ground.png" id="81_phone_card_ground"]
 [ext_resource type="Texture2D" path="res://assets/decals/lisa_tag.png" id="82_lisa_tag"]
 [ext_resource type="Script" path="res://scripts/world/sound_emitter.gd" id="83_sound_emitter"]
-[ext_resource type="Script" path="res://scripts/world/rain.gd" id="84_rain"]
+[ext_resource type="Script" path="res://scripts/world/flock.gd" id="84_flock"]
+[ext_resource type="Texture2D" path="res://assets/characters/pigeon_sheet.png" id="85_pigeon_sheet"]
+[ext_resource type="Script" path="res://scripts/world/steam.gd" id="86_steam"]
+[ext_resource type="Script" path="res://scripts/world/rain.gd" id="87_rain"]
 [ext_resource type="TileSet" path="res://assets/tiles/ground_tiles.tres" id="ground_tileset"]
 
 [sub_resource type="CanvasItemMaterial" id="Mat_unshaded"]
@@ -1211,6 +1214,24 @@ volume_db = -14
 max_distance = 140
 require_flag = ""
 
+[node name="Pigeons" type="Node2D" parent="."]
+position = Vector2(300, 120)
+script = ExtResource("84_flock")
+sheet = ExtResource("85_pigeon_sheet")
+count = 5
+area = Rect2(-24, -5, 48, 10)
+z_index = 1
+
+[node name="SteamA" type="Node2D" parent="."]
+position = Vector2(192, 152)
+script = ExtResource("86_steam")
+z_index = 5
+
+[node name="SteamB" type="Node2D" parent="."]
+position = Vector2(330, 172)
+script = ExtResource("86_steam")
+z_index = 5
+
 [node name="Rain" type="Node2D" parent="."]
 z_index = 50
-script = ExtResource("84_rain")
+script = ExtResource("87_rain")

@@ -54,7 +54,9 @@
 [ext_resource type="Texture2D" path="res://assets/decals/phone_card_ground.png" id="52_phone_card_ground"]
 [ext_resource type="Texture2D" path="res://assets/decals/lisa_tag.png" id="53_lisa_tag"]
 [ext_resource type="Script" path="res://scripts/world/sound_emitter.gd" id="54_sound_emitter"]
-[ext_resource type="Script" path="res://scripts/world/rain.gd" id="55_rain"]
+[ext_resource type="Script" path="res://scripts/world/flock.gd" id="55_flock"]
+[ext_resource type="Texture2D" path="res://assets/characters/gull_sheet.png" id="56_gull_sheet"]
+[ext_resource type="Script" path="res://scripts/world/rain.gd" id="57_rain"]
 [ext_resource type="TileSet" path="res://assets/tiles/ground_tiles.tres" id="ground_tileset"]
 
 [sub_resource type="CanvasItemMaterial" id="Mat_unshaded"]
@@ -1014,6 +1016,22 @@ volume_db = -14
 max_distance = 120
 require_flag = ""
 
+[node name="Gulls" type="Node2D" parent="."]
+position = Vector2(610, 226)
+script = ExtResource("55_flock")
+sheet = ExtResource("56_gull_sheet")
+count = 4
+area = Rect2(-24, -5, 48, 10)
+z_index = 1
+
+[node name="Gulls2" type="Node2D" parent="."]
+position = Vector2(240, 230)
+script = ExtResource("55_flock")
+sheet = ExtResource("56_gull_sheet")
+count = 3
+area = Rect2(-24, -5, 48, 10)
+z_index = 1
+
 [node name="Rain" type="Node2D" parent="."]
 z_index = 50
-script = ExtResource("55_rain")
+script = ExtResource("57_rain")
