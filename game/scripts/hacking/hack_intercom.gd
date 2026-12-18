@@ -26,6 +26,6 @@ func shell_command(term: Terminal, cmd: String, argv: Array) -> bool:
 	await term.get_tree().create_timer(0.8).timeout
 	var answer := answers[i] if i < answers.size() else ""
 	if flat == "9" and crossed_job != "" and not JobData.reached(crossed_job, "fixed"):
-		answer = "Mrs Lee (flat 4!): Paul? If that's you again, I'm not coming down. I'm in FOUR."
+		answer = "Mrs Lee (flat 4): Hello? Paul, is that you again? This is flat four."
 	term.println("  " + (answer if answer != "" else "no answer."))
 	return true

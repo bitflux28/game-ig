@@ -43,11 +43,14 @@ Run from `game/`, with the `GODOT` env var set to the Godot console exe:
 ### 3. The whole city: DONE in M6–M8 (see the M6, M7 and M8 logs in game/README.md)
 All six districts can be reached: Kaaru, Market Square, Telephone Hill, Pihlaka, Kolde and the Quay, on Line 4, Line 2, Bus 17 and two walking links. Each has devices, people and (except Telephone Hill) a job. Trams drive past and people walk on every street. The exchange on Telephone Hill stays locked: opening it is the story's job (Acts 3–4), so plan that with the user. Next: save/load, then interiors (Kolm Kassi, Georgie's shop, the depot, Harbour Tower's lobby). The user wants to see building, with fewer playtest runs: test once at the end of a chunk.
 
+### 3b. Redial, Chapter One: DONE in M9 (see the M9 log in game/README.md)
+The game is now called Redial (the user hasn't confirmed the name). It has a title screen, a pause menu, settings, save/load, generated sound and music, and a sadder story with a complete first chapter. All game text was rewritten after the user said it read as AI: follow design/03-writing-style.md for any new text. Next: Chapter Two (Act 2 in design/01: Vera, Daniel, Sophie's memory, Lena's recording), and interiors.
+
 ### 4. Also open, later
 - art quality pass on the rooms and characters (the user has twice criticised the art quality)
 - the stairwell of Ari's building (Paul currently stands on the street)
 - time-of-day lighting (it's always night now)
-- save/load (not done yet; the most needed thing now)
+- save/load: done in M9 (one slot)
 - known issues: Ellen has no collision; Esc during the Recovery puzzle resets the scramble; the tree covers Ari at the exchange door
 
 ## Working conventions that matter

@@ -39,7 +39,7 @@ func shell_command(term: Terminal, cmd: String, argv: Array) -> bool:
 				term.println("  season: WINTER (Nov-Mar). heaters on below +2 C. rail temp -3 C: HEATING.")
 			else:
 				term.println("  season: SUMMER (Apr-Oct). heaters disabled.")
-				term.println("  rail temp -3 C. (it is not summer.)")
+				term.println("  rail temp -3 C.")
 		"clock":
 			if argv.size() > 2 and argv[1] == "sync":
 				var ip_arg: String = argv[2]
@@ -50,7 +50,7 @@ func shell_command(term: Terminal, cmd: String, argv: Array) -> bool:
 				await term.get_tree().create_timer(0.7).timeout
 				GameState.set_flag("points_clock_fixed")
 				term.println("  offset +26 years 11 months. clock set: %s." % Clock.format_day_time())
-				term.println("  schedule re-read: WINTER. heaters ON. a faint tick from the cabinet as the relays close.")
+				term.println("  schedule re-read: WINTER. heaters ON. the relays in the cabinet click on.")
 				if job_id != "" and JobData.reached(job_id, "accepted") and not JobData.reached(job_id, "fixed"):
 					JobData.advance_to(job_id, "fixed")
 					var job := load("res://data/jobs/%s.tres" % job_id) as JobData

@@ -1,6 +1,6 @@
 extends Conversation
-## Paul Ingram, caretaker of Ari's building. Complains about everything,
-## fixes everything, misses nothing. Gives "Buzz Me In" and pays for it.
+## Paul Ingram, caretaker of Ari's building. Formal, tired, complains in full
+## sentences, means well (design/03-writing-style.md). Gives "Buzz Me In".
 
 const JOB := "buzz_me_in"
 
@@ -9,47 +9,48 @@ func run(_player: Player) -> void:
 	if not GameState.get_flag("met:Paul"):
 		GameState.set_flag("met:Paul")
 		await TextBox.say([
-			"Ari. Hold this. No, not that. That.",
-			"The new intercom. Keycards, an app, a company in Helsinki. Every time somebody presses nine, it rings Mrs Lee.",
-			"Mrs Lee lives in four. Mrs Lee now thinks I'm doing it on purpose.",
+			"Good morning, Ari. I'm glad you're up, actually. I need a hand with something.",
+			"It's the new intercom. When somebody presses flat nine, it rings flat four. Mrs Lee is in flat four and she has rung me about it six times since Monday.",
+			"The company that installed it says the fault is in the building. I have told them I am the building. They don't call back.",
 		], "Paul")
 	match job(JOB):
 		"":
-			var pick: int = await TextBox.choose(["I'll look at it.", "Not my building's problem.", ], "The company says it's the building. The building is me.", "Paul", 1)
+			var pick: int = await TextBox.choose(["I'll look at it.", "Not right now."], "Would you have a look? I can pay a little.", "Paul", 1)
 			if pick == 0:
 				JobData.advance_to(JOB, "accepted")
-				await TextBox.say(["Twenty-five euros. Don't tell the other tenants I pay for things."], "Paul")
+				await TextBox.say(["Twenty-five euros. It comes out of the repairs fund, so please don't mention it to the other tenants."], "Paul")
 			else:
-				await TextBox.say(["It's your building too. You just don't fix it."], "Paul")
+				await TextBox.say(["All right. Mrs Lee will be on the phone again by lunch, I expect."], "Paul")
 		"accepted", "opened", "logged_in":
 			if GameState.has_clue("x2_fault") and not GameState.get_flag("told_pavel_x2"):
 				GameState.set_flag("told_pavel_x2")
 				await TextBox.say([
-					["Ari", "The lines go through the old exchange. Across the courtyard. Two pairs crossed in the frame."],
-					"The exchange. That building's been dead since the nineties. The city owns it. Locked, camera, the lot.",
-					"...",
-					"I didn't hear you say you'd go in there.",
+					["Ari", "The lines go through the old exchange across the courtyard. Two pairs are crossed in the frame in there."],
+					"The exchange. That building has been closed for years. The city owns it and there's a camera on the door.",
+					"I'd rather not know how you'd get in, if you don't mind. I'm only the caretaker.",
 				], "Paul")
 			elif GameState.has_clue("x2_fault"):
-				await TextBox.say(["I still didn't hear anything."], "Paul")
+				await TextBox.say(["I haven't asked and you haven't said. That's how I'd like it."], "Paul")
 			else:
-				await TextBox.say(["You're the one with the phone. Ask it where the wires go."], "Paul")
+				await TextBox.say(["You've got that phone of yours. Maybe it can tell you where the wires go. I certainly can't."], "Paul")
 		"fixed":
-			await TextBox.say(["Nine rings nine. Four rings four. Mrs Lee rang me to say so. Twice."], "Paul")
+			await TextBox.say(["Mrs Lee rang to tell me nine rings nine now. I think she was disappointed."], "Paul")
 			if GameState.get_flag("seen_at_exchange") and not GameState.get_flag("pavel_on_seen"):
 				# the exchange door opened on a live camera: somebody noticed
 				GameState.set_flag("pavel_on_seen")
 				await TextBox.say([
-					"A man from the city came by this morning. Asked if anyone here had keys to the exchange.",
-					"I said the exchange has been dead since the nineties. True. He wrote it down.",
-					"Next time you don't go in somewhere, Ari, don't go in on camera.",
+					"A man from the city council came round this morning. He asked whether anyone here had keys to the exchange.",
+					"I told him no, which is true. He wrote it down anyway.",
+					"Be careful, Ari. That camera works.",
 				], "Paul")
 			var job_data := load("res://data/jobs/buzz_me_in.tres") as JobData
 			GameState.earn(job_data.pay_cents)
 			JobData.advance_to(JOB, "paid")
 			await TextBox.say([
-				"Twenty-five. And the rent. Next week is fine.",
-				"This week would be finer.",
+				"Here's the twenty-five. And while I have you, the rent. Next week is all right. I'd rather not have to write another letter.",
 			], "Paul")
 		"paid":
-			await TextBox.say(["Chess on Sunday. Bring your own excuses."], "Paul")
+			if GameState.get_flag("lisa_message"):
+				await TextBox.say(["You've been up and down the stairs a lot today. Is everything all right? You can say if it isn't."], "Paul")
+			else:
+				await TextBox.say(["The intercom's been fine. I keep expecting it not to be."], "Paul")

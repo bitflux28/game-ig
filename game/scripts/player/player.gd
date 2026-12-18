@@ -156,6 +156,8 @@ func _animate(input: Vector2, running: bool, delta: float) -> void:
 		if _anim_time >= frame_time:
 			_anim_time -= frame_time
 			_step_frame = (_step_frame + 1) % 4
+			if _step_frame % 2 == 0:
+				Audio.step()
 		_apply_frame((COL_RUN if running else COL_WALK) + _step_frame)
 	else:
 		_anim_time = 0.0

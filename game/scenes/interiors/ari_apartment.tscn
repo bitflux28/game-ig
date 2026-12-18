@@ -13,13 +13,15 @@
 [ext_resource type="PackedScene" path="res://scenes/actors/player.tscn" id="11_player"]
 [ext_resource type="Texture2D" path="res://assets/props/desk_chair.png" id="12_desk_chair"]
 [ext_resource type="Script" path="res://scripts/world/inspectable.gd" id="13_inspectable"]
-[ext_resource type="Script" path="res://scripts/world/computer.gd" id="14_computer"]
-[ext_resource type="Script" path="res://scripts/world/pickup.gd" id="15_pickup"]
-[ext_resource type="Texture2D" path="res://assets/props/phone_floor.png" id="16_phone_floor"]
-[ext_resource type="Texture2D" path="res://assets/props/keys_counter.png" id="17_keys_counter"]
-[ext_resource type="Texture2D" path="res://assets/props/envelope.png" id="18_envelope"]
-[ext_resource type="Script" path="res://scripts/world/door.gd" id="19_door"]
-[ext_resource type="Script" path="res://scripts/world/spawn_point.gd" id="20_spawn_point"]
+[ext_resource type="Script" path="res://scripts/world/roof_photo.gd" id="14_roof_photo"]
+[ext_resource type="Script" path="res://scripts/world/shoebox.gd" id="15_shoebox"]
+[ext_resource type="Script" path="res://scripts/world/computer.gd" id="16_computer"]
+[ext_resource type="Script" path="res://scripts/world/pickup.gd" id="17_pickup"]
+[ext_resource type="Texture2D" path="res://assets/props/phone_floor.png" id="18_phone_floor"]
+[ext_resource type="Texture2D" path="res://assets/props/keys_counter.png" id="19_keys_counter"]
+[ext_resource type="Texture2D" path="res://assets/props/envelope.png" id="20_envelope"]
+[ext_resource type="Script" path="res://scripts/world/door.gd" id="21_door"]
+[ext_resource type="Script" path="res://scripts/world/spawn_point.gd" id="22_spawn_point"]
 
 [sub_resource type="CanvasItemMaterial" id="Mat_unshaded"]
 light_mode = 1
@@ -148,29 +150,24 @@ shape = SubResource("Rect_10x4")
 position = Vector2(46, 57)
 script = ExtResource("13_inspectable")
 prompt_offset = Vector2(0, -30)
-lines = PackedStringArray("The courtyard. Somebody's laundry is still out in this.", "Across it, the old exchange substation. TELEPHONE, in concrete letters over a door nobody uses.")
-repeat_lines = PackedStringArray("Still raining.")
+lines = PackedStringArray("The courtyard, and the rain. Someone has left their washing out.", "On the other side is the old telephone substation. The word TELEPHONE is set into the concrete over its door.")
+repeat_lines = PackedStringArray("It's still raining.")
 
 [node name="Shape" type="CollisionShape2D" parent="Things/Window"]
 shape = SubResource("Rect_24x8")
 
 [node name="Photo" type="Area2D" parent="Things"]
 position = Vector2(24, 57)
-script = ExtResource("13_inspectable")
+script = ExtResource("14_roof_photo")
 prompt_offset = Vector2(0, -46)
-lines = PackedStringArray("A frame, face down on the shelf.", "Five teenagers on a roof on Telephone Hill, squinting into the sun. The big antenna runs straight through the middle of the picture.", "One face is behind the mast.", "Face down again.")
-repeat_lines = PackedStringArray("Face down. Leave it.")
-sets_flag = "photo_seen"
 
 [node name="Shape" type="CollisionShape2D" parent="Things/Photo"]
 shape = SubResource("Rect_8x8")
 
 [node name="Shoebox" type="Area2D" parent="Things"]
 position = Vector2(12, 57)
-script = ExtResource("13_inspectable")
+script = ExtResource("15_shoebox")
 prompt_offset = Vector2(0, -32)
-lines = PackedStringArray("A shoebox. Inside, the old laptop. Dead for years.", "A sticky note on the lid, in Ari's own handwriting: \"not yet\".")
-repeat_lines = PackedStringArray("Not yet.")
 
 [node name="Shape" type="CollisionShape2D" parent="Things/Shoebox"]
 shape = SubResource("Rect_10x8")
@@ -179,14 +176,14 @@ shape = SubResource("Rect_10x8")
 position = Vector2(74, 66)
 script = ExtResource("13_inspectable")
 prompt_offset = Vector2(0, -54)
-lines = PackedStringArray("The board. Empty, except for one note: \"coffee\".")
+lines = PackedStringArray("A cork board. There's one note pinned to it that says \"coffee\".")
 
 [node name="Shape" type="CollisionShape2D" parent="Things/Board"]
 shape = SubResource("Rect_10x8")
 
 [node name="Computer" type="Area2D" parent="Things"]
 position = Vector2(100, 66)
-script = ExtResource("14_computer")
+script = ExtResource("16_computer")
 prompt_offset = Vector2(0, -40)
 
 [node name="Shape" type="CollisionShape2D" parent="Things/Computer"]
@@ -196,8 +193,8 @@ shape = SubResource("Rect_12x8")
 position = Vector2(135, 60)
 script = ExtResource("13_inspectable")
 prompt_offset = Vector2(0, -26)
-lines = PackedStringArray("The kettle. Broken since March. Coffee gets made in a pot now, when there is coffee.")
-repeat_lines = PackedStringArray("Still broken.")
+lines = PackedStringArray("The kettle has been broken since March. Ari boils water in a pan now.")
+repeat_lines = PackedStringArray("The broken kettle.")
 
 [node name="Shape" type="CollisionShape2D" parent="Things/Kettle"]
 shape = SubResource("Rect_10x8")
@@ -206,8 +203,8 @@ shape = SubResource("Rect_10x8")
 position = Vector2(150, 60)
 script = ExtResource("13_inspectable")
 prompt_offset = Vector2(0, -46)
-lines = PackedStringArray("Half a lemon. Mustard.", "The grocery downstairs is open all night.")
-repeat_lines = PackedStringArray("Half a lemon. Mustard. Still.")
+lines = PackedStringArray("There's not much in the fridge. Some mustard and half a lemon.", "The shop downstairs is open all night.")
+repeat_lines = PackedStringArray("Still nearly empty.")
 
 [node name="Shape" type="CollisionShape2D" parent="Things/Fridge"]
 shape = SubResource("Rect_10x8")
@@ -216,8 +213,8 @@ shape = SubResource("Rect_10x8")
 position = Vector2(73, 97)
 script = ExtResource("13_inspectable")
 prompt_offset = Vector2(0, -26)
-lines = PackedStringArray("Three albums. The same three, in the same order.")
-repeat_lines = PackedStringArray("Not now.")
+lines = PackedStringArray("The record player. Ari has been playing the same few albums for months.")
+repeat_lines = PackedStringArray("Not right now.")
 
 [node name="Shape" type="CollisionShape2D" parent="Things/RecordPlayer"]
 shape = SubResource("Rect_12x8")
@@ -226,16 +223,16 @@ shape = SubResource("Rect_12x8")
 position = Vector2(35, 103)
 script = ExtResource("13_inspectable")
 prompt_offset = Vector2(0, -26)
-lines = PackedStringArray("Not tired. Not anymore.")
+lines = PackedStringArray("Ari isn't tired any more.")
 
 [node name="Shape" type="CollisionShape2D" parent="Things/Bed"]
 shape = SubResource("Rect_24x6")
 
 [node name="Phone" type="Area2D" parent="Things"]
 position = Vector2(58, 104)
-script = ExtResource("15_pickup")
+script = ExtResource("17_pickup")
 prompt_offset = Vector2(0, -16)
-lines = PackedStringArray("The phone, on the floor where it fell. 9%.")
+lines = PackedStringArray("Ari's phone is on the floor next to the bed. 9% battery.")
 item_id = "phone"
 
 [node name="Shape" type="CollisionShape2D" parent="Things/Phone"]
@@ -243,7 +240,7 @@ shape = SubResource("Rect_10x8")
 
 [node name="Sprite" type="Sprite2D" parent="Things/Phone"]
 position = Vector2(-2, -4)
-texture = ExtResource("16_phone_floor")
+texture = ExtResource("18_phone_floor")
 centered = false
 
 [node name="Glow" type="PointLight2D" parent="Things/Phone"]
@@ -254,9 +251,9 @@ texture = ExtResource("10_light_32")
 
 [node name="Keys" type="Area2D" parent="Things"]
 position = Vector2(124, 60)
-script = ExtResource("15_pickup")
+script = ExtResource("17_pickup")
 prompt_offset = Vector2(0, -32)
-lines = PackedStringArray("Keys.")
+lines = PackedStringArray("Ari's keys.")
 item_id = "keys"
 
 [node name="Shape" type="CollisionShape2D" parent="Things/Keys"]
@@ -264,14 +261,14 @@ shape = SubResource("Rect_10x8")
 
 [node name="Sprite" type="Sprite2D" parent="Things/Keys"]
 position = Vector2(-2, -24)
-texture = ExtResource("17_keys_counter")
+texture = ExtResource("19_keys_counter")
 centered = false
 
 [node name="Envelope" type="Area2D" parent="Things"]
 position = Vector2(103, 112)
-script = ExtResource("15_pickup")
+script = ExtResource("17_pickup")
 prompt_offset = Vector2(0, -14)
-lines = PackedStringArray("An envelope, pushed under the door.", "Handwritten: \"Rent is late. Please. P. Ingram.\" The \"please\" is underlined twice.")
+lines = PackedStringArray("An envelope that someone pushed under the door.", "A note from Paul, the caretaker: \"Rent is late. Please come and see me. P. Ingram.\"")
 item_id = "rent_letter"
 
 [node name="Shape" type="CollisionShape2D" parent="Things/Envelope"]
@@ -279,24 +276,24 @@ shape = SubResource("Rect_12x8")
 
 [node name="Sprite" type="Sprite2D" parent="Things/Envelope"]
 position = Vector2(-3, -3)
-texture = ExtResource("18_envelope")
+texture = ExtResource("20_envelope")
 centered = false
 
 [node name="Exit" type="Area2D" parent="."]
 position = Vector2(130, 118)
-script = ExtResource("19_door")
+script = ExtResource("21_door")
 prompt_offset = Vector2(0, -32)
 target_scene = "res://scenes/world/kaaru_street.tscn"
 target_spawn = "from_apartment"
 required_item = "keys"
-locked_lines = PackedStringArray("Keys first. Where are the keys.")
+locked_lines = PackedStringArray("Ari needs the keys first.")
 
 [node name="Shape" type="CollisionShape2D" parent="Exit"]
 shape = SubResource("Rect_24x10")
 
 [node name="FromStreet" type="Marker2D" parent="."]
 position = Vector2(130, 112)
-script = ExtResource("20_spawn_point")
+script = ExtResource("22_spawn_point")
 id = "from_street"
 facing = 1
 

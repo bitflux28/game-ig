@@ -734,7 +734,7 @@ shape = SubResource("Rect_16x10")
 position = Vector2(72, 100)
 script = ExtResource("53_door")
 prompt_offset = Vector2(0, -36)
-locked_lines = PackedStringArray("Pihlaka Centre. A supermarket, a shoe repair, a shop that only sells phone cases.", "Ari bought a first soldering iron in there, from a shop that isn't there any more.")
+locked_lines = PackedStringArray("Pihlaka Centre. A supermarket, a shoe repair place and a phone case shop.", "Ari bought their first soldering iron here, from a shop that has since closed.")
 
 [node name="Shape" type="CollisionShape2D" parent="Doors/Centre"]
 shape = SubResource("Rect_16x10")
@@ -743,7 +743,7 @@ shape = SubResource("Rect_16x10")
 position = Vector2(168, 100)
 script = ExtResource("53_door")
 prompt_offset = Vector2(0, -36)
-locked_lines = PackedStringArray("The pharmacy. A queue of people who all know each other's prescriptions.")
+locked_lines = PackedStringArray("The pharmacy. There's a queue inside.")
 
 [node name="Shape" type="CollisionShape2D" parent="Doors/Pharmacy"]
 shape = SubResource("Rect_16x10")
@@ -752,7 +752,7 @@ shape = SubResource("Rect_16x10")
 position = Vector2(488, 44)
 script = ExtResource("53_door")
 prompt_offset = Vector2(0, -38)
-locked_lines = PackedStringArray("Pihlaka School No. 2. Ari's school. Locked; it's the holidays.", "The same chipped step. Ari's knees remember it before Ari does.")
+locked_lines = PackedStringArray("Pihlaka School No. 2, Ari's old school. It's locked for the holidays.")
 
 [node name="Shape" type="CollisionShape2D" parent="Doors/School"]
 shape = SubResource("Rect_16x10")
@@ -761,7 +761,7 @@ shape = SubResource("Rect_16x10")
 position = Vector2(616, 100)
 script = ExtResource("53_door")
 prompt_offset = Vector2(0, -36)
-locked_lines = PackedStringArray("Block 14. On one letterbox, in a pharmacist's neat capitals: REED, M. & A. - FLAT 31.")
+locked_lines = PackedStringArray("Block 14. One of the letterboxes says REED, M. & A. - FLAT 31.")
 
 [node name="Shape" type="CollisionShape2D" parent="Doors/Block14"]
 shape = SubResource("Rect_16x10")
@@ -770,7 +770,7 @@ shape = SubResource("Rect_16x10")
 position = Vector2(840, 100)
 script = ExtResource("53_door")
 prompt_offset = Vector2(0, -36)
-locked_lines = PackedStringArray("Block 16. Somebody's dog barks at the door every time anyone passes. Every single time.")
+locked_lines = PackedStringArray("Block 16. A dog is barking somewhere inside.")
 
 [node name="Shape" type="CollisionShape2D" parent="Doors/Block16"]
 shape = SubResource("Rect_16x10")
@@ -779,7 +779,7 @@ shape = SubResource("Rect_16x10")
 position = Vector2(752, 100)
 script = ExtResource("53_door")
 prompt_offset = Vector2(0, -36)
-locked_lines = PackedStringArray("Lock-up garages. One has a hand-painted sign: RADIO REPAIR - ASK AT 14/31.", "The paint is very old.")
+locked_lines = PackedStringArray("Lock-up garages. One has an old painted sign: RADIO REPAIR - ASK AT 14/31.", "That was Mr Reed's.")
 
 [node name="Shape" type="CollisionShape2D" parent="Doors/Garages"]
 shape = SubResource("Rect_16x10")
@@ -788,7 +788,7 @@ shape = SubResource("Rect_16x10")
 position = Vector2(328, 98)
 script = ExtResource("54_inspectable")
 prompt_offset = Vector2(0, -36)
-lines = PackedStringArray("The lift's controller, in a grey box in the entrance of block 12. A yellow sticker on it:", "VERTIA LM-3 · serial LM3-0451-77 · wifi LIFT12-VERTIA · key: 7Q4M-29XA-L1F7.", "Printed on the outside. In a public stairwell. Ari reads it twice anyway.")
+lines = PackedStringArray("The lift's controller, in a grey box in the entrance of block 12. A yellow sticker on it:", "VERTIA LM-3 · serial LM3-0451-77 · wifi LIFT12-VERTIA · key: 7Q4M-29XA-L1F7.", "The wifi key is printed right there on the outside, in a public stairwell.")
 repeat_lines = PackedStringArray("LIFT12-VERTIA, key on the sticker. Serial LM3-0451-77.")
 gives_clue = "block12_lift_label"
 
@@ -799,8 +799,8 @@ shape = SubResource("Rect_12x8")
 position = Vector2(488, 76)
 script = ExtResource("54_inspectable")
 prompt_offset = Vector2(0, -46)
-lines = PackedStringArray("The mosaic on the school wall: a sun, a rocket, and two workers stringing a telephone wire between poles.", "Ari used to stand on the bench to touch the wire. Mr Reed said it was made of real copper. It isn't.")
-repeat_lines = PackedStringArray("The telephone wire, in tiles. Not real copper.")
+lines = PackedStringArray("A mosaic on the school wall: two workers putting up a telephone wire between poles.", "Mr Reed used to tell the kids the wire in it was real copper. It isn't.")
+repeat_lines = PackedStringArray("The mosaic of the telephone workers.")
 
 [node name="Shape" type="CollisionShape2D" parent="Doors/MosaicLook"]
 shape = SubResource("Rect_40x8")
@@ -809,7 +809,7 @@ shape = SubResource("Rect_40x8")
 position = Vector2(432, 96)
 script = ExtResource("54_inspectable")
 prompt_offset = Vector2(0, -38)
-lines = PackedStringArray("The swings. The chains are new; the frame is the same one.", "At fifteen this was where you waited for Mr Reed to come down with a box of broken radios.")
+lines = PackedStringArray("The swings. Ari used to wait here for Mr Reed to come down with a box of broken radios.")
 repeat_lines = PackedStringArray("The swings.")
 
 [node name="Shape" type="CollisionShape2D" parent="Doors/Playground"]
@@ -819,9 +819,9 @@ shape = SubResource("Rect_30x8")
 position = Vector2(800, 128)
 script = ExtResource("55_tram_stop")
 prompt_offset = Vector2(0, -44)
-sign_lines = PackedStringArray("Bus 17: Pihlaka – Telephone Hill (back road). Every 40 minutes, roughly. Ari hasn't taken it in eight years.")
+sign_lines = PackedStringArray("Bus 17: Pihlaka – Telephone Hill, by the back road. Every 40 minutes.")
 stops = PackedStringArray("Telephone Hill (Bus 17)|res://scenes/world/telefonimagi.tscn|from_bus|20")
-ride_lines = PackedStringArray("The 17 is late, and then it isn't. Ari gets on before deciding to.", "Up the back road: the allotments, the old fence, the red lights of the tower getting bigger in the window.")
+ride_lines = PackedStringArray("The bus goes up the back road, past the allotments.", "Ari watches the red lights on the radio tower get closer.")
 
 [node name="Shape" type="CollisionShape2D" parent="Doors/BusStop"]
 shape = SubResource("Rect_20x8")

@@ -113,8 +113,8 @@ shape = SubResource("Rect_24x12")
 position = Vector2(158, 58)
 script = ExtResource("11_inspectable")
 prompt_offset = Vector2(0, -30)
-lines = PackedStringArray("A photo on the fridge, held by a magnet shaped like a lemon.", "Ari at fifteen, in the courtyard, holding up a radio with its back off. Behind, out of focus: Mr Reed, laughing.", "Ari doesn't remember anyone taking it.")
-repeat_lines = PackedStringArray("Fifteen, a radio, Mr Reed laughing.")
+lines = PackedStringArray("A photo on the fridge.", "Ari at fifteen in the courtyard, holding up a radio with the back off. Mr Reed is behind, out of focus.")
+repeat_lines = PackedStringArray("Ari at fifteen, with Mr Reed.")
 
 [node name="Shape" type="CollisionShape2D" parent="Photo"]
 shape = SubResource("Rect_16x8")
@@ -123,8 +123,8 @@ shape = SubResource("Rect_16x8")
 position = Vector2(37, 56)
 script = ExtResource("11_inspectable")
 prompt_offset = Vector2(0, -44)
-lines = PackedStringArray("A calendar from the hospital laundry. Every Sunday has a small circle.", "The circles are for phone calls. Most of them have a line through them.")
-repeat_lines = PackedStringArray("Circles. Lines through them.")
+lines = PackedStringArray("Mum's calendar from the hospital laundry. Sundays are circled.", "Those are the days Ari said they would phone. Most of them are crossed out.")
+repeat_lines = PackedStringArray("The Sundays, crossed out.")
 
 [node name="Shape" type="CollisionShape2D" parent="Calendar"]
 shape = SubResource("Rect_14x8")
@@ -133,7 +133,7 @@ shape = SubResource("Rect_14x8")
 position = Vector2(113, 50)
 script = ExtResource("11_inspectable")
 prompt_offset = Vector2(0, -30)
-lines = PackedStringArray("Block 14 across the courtyard, all its kitchens lit. Somebody is ironing. Somebody is watching the same quiz show as somebody else.")
+lines = PackedStringArray("Block 14 across the courtyard. Most of the kitchen lights are on.")
 
 [node name="Shape" type="CollisionShape2D" parent="Window"]
 shape = SubResource("Rect_30x8")

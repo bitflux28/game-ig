@@ -88,7 +88,7 @@ func shell_command(_term: Terminal, _cmd: String, _argv: Array) -> bool:
 
 func actions() -> Array:
 	if ssid == "":
-		return [{"id": "", "label": "Nothing to connect to", "enabled": false, "reason": "No wireless on this one. It's just wires."}]
+		return [{"id": "", "label": "Nothing to connect to", "enabled": false, "reason": "This one has no wireless."}]
 	return [{"id": "shell", "label": "Open terminal", "enabled": true, "reason": ""}]
 
 

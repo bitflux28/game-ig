@@ -680,8 +680,8 @@ position = Vector2(712, 112)
 script = ExtResource("35_inspectable")
 prompt_offset = Vector2(0, -38)
 speaker = "Rose"
-lines = PackedStringArray("Morning, love. I do Harbour Tower, floors one to nine. The robot does the lobby.", "Well. The robot does the lobby at three in the morning and screams the place down. I do the lobby again at seven.")
-repeat_lines = PackedStringArray("The robot. Don't get me started on the robot.")
+lines = PackedStringArray("Morning, love. I clean Harbour Tower, floors one to nine. There's a robot that's meant to do the lobby, but I end up doing it again after it anyway.")
+repeat_lines = PackedStringArray("Morning, love.")
 
 [node name="Shape" type="CollisionShape2D" parent="RoseTalk"]
 shape = SubResource("Rect_18x10")
@@ -710,8 +710,8 @@ position = Vector2(92, 110)
 script = ExtResource("35_inspectable")
 prompt_offset = Vector2(0, -38)
 speaker = "A woman with a shopping bag"
-lines = PackedStringArray("Sadam does a fish soup for nineteen euros. Nineteen! My mother made it for nothing and it was better.")
-repeat_lines = PackedStringArray("Nineteen euros.")
+lines = PackedStringArray("Have you seen the prices in there? Nineteen euros for a fish soup.")
+repeat_lines = PackedStringArray("Nineteen euros!")
 
 [node name="Shape" type="CollisionShape2D" parent="DinerTalk"]
 shape = SubResource("Rect_18x10")
@@ -775,7 +775,7 @@ material = SubResource("Mat_unshaded")
 position = Vector2(56, 100)
 script = ExtResource("44_door")
 prompt_offset = Vector2(0, -36)
-locked_lines = PackedStringArray("Sadam. Opens at noon. Through the glass: white tablecloths, a lobster tank, the lobsters looking out.")
+locked_lines = PackedStringArray("Sadam, the restaurant. It opens at noon.")
 
 [node name="Shape" type="CollisionShape2D" parent="Doors/SadamDoor"]
 shape = SubResource("Rect_16x10")
@@ -784,7 +784,7 @@ shape = SubResource("Rect_16x10")
 position = Vector2(280, 100)
 script = ExtResource("44_door")
 prompt_offset = Vector2(0, -36)
-locked_lines = PackedStringArray("KALDMAA DEVELOPMENT. Reception, a badge gate, a scale model of Telephone Hill under glass with the exchange as glass towers.", "Ari looks at the model for a while. The battery room is a gym.")
+locked_lines = PackedStringArray("KALDMAA DEVELOPMENT. Through the glass there's a model of Telephone Hill, with the exchange turned into glass towers.", "Where the battery room was, the model has a gym.")
 
 [node name="Shape" type="CollisionShape2D" parent="Doors/KaldmaaDoor"]
 shape = SubResource("Rect_16x10")
@@ -793,7 +793,7 @@ shape = SubResource("Rect_16x10")
 position = Vector2(648, 100)
 script = ExtResource("44_door")
 prompt_offset = Vector2(0, -36)
-locked_lines = PackedStringArray("Harbour Tower. Revolving door, badge only. Through it: a lobby, a plant, and a small round robot asleep behind the plant.")
+locked_lines = PackedStringArray("Harbour Tower. The door needs a staff badge. There's a small cleaning robot in the lobby.")
 
 [node name="Shape" type="CollisionShape2D" parent="Doors/TowerDoor"]
 shape = SubResource("Rect_16x10")
@@ -802,7 +802,7 @@ shape = SubResource("Rect_16x10")
 position = Vector2(480, 82)
 script = ExtResource("35_inspectable")
 prompt_offset = Vector2(0, -46)
-lines = PackedStringArray("A steel loop, twisted once. The plaque says CONNECTION, 2019, gift of Kaldmaa Development.", "Somebody has hung a bike lock on it like a love padlock.")
+lines = PackedStringArray("A steel sculpture. The plaque says CONNECTION, 2019, gift of Kaldmaa Development.")
 repeat_lines = PackedStringArray("CONNECTION, 2019.")
 
 [node name="Shape" type="CollisionShape2D" parent="Doors/SculptureLook"]
@@ -812,8 +812,8 @@ shape = SubResource("Rect_26x8")
 position = Vector2(420, 226)
 script = ExtResource("35_inspectable")
 prompt_offset = Vector2(0, -30)
-lines = PackedStringArray("The marina. Halyards ringing against masts, all slightly out of time.", "You can see the old town from here, on its hill across the bay, lit up for nobody.")
-repeat_lines = PackedStringArray("Halyards, ringing.")
+lines = PackedStringArray("The marina. The ropes on the boats knock against the masts in the wind.", "Across the bay you can see the old town.")
+repeat_lines = PackedStringArray("The marina.")
 
 [node name="Shape" type="CollisionShape2D" parent="Doors/WaterLook"]
 shape = SubResource("Rect_60x8")
@@ -852,7 +852,7 @@ face_left = true
 [node name="ArrivalNote" type="Node" parent="."]
 script = ExtResource("48_arrival_note")
 flag = "arrived:the_quay"
-lines = PackedStringArray("The Quay. Everything here is clean, and lit, and watching.")
+lines = PackedStringArray("The Quay. New offices, and cameras everywhere.")
 
 [node name="Hacks" type="Node2D" parent="."]
 
@@ -867,7 +867,7 @@ ssid = "HT-FACILITIES"
 network = "open"
 ip = "10.50.0.31"
 job_id = "ghost_at_three"
-ports = PackedStringArray("8080/tcp http  local api (no auth)", "(it's called DUSTIN. someone named it.)")
+ports = PackedStringArray("8080/tcp http  local api (no auth)")
 
 [node name="AlarmPanelDevice" type="Node2D" parent="Hacks"]
 position = Vector2(705, 76)
@@ -910,13 +910,13 @@ network = "open"
 ip = "10.61.0.3"
 ports = PackedStringArray("80/tcp   http  /live (public)")
 has_web = true
-web_pages = {"/": "Uus-Sadam marina, live! /live", "/live": "Two swans. A man fishing off the end of pontoon C.\nThe man fishing is there every day. He has never caught anything. The webcam has 41 regular viewers."}
+web_pages = {"/": "Uus-Sadam marina, live! /live", "/live": "Two swans, and a man fishing off the end of pontoon C."}
 
 [node name="KaldmaaWifi" type="Node2D" parent="Hacks"]
 position = Vector2(300, 70)
 script = ExtResource("50_hackable")
 label = "Kaldmaa office network"
-subtitle = "WPA2-Enterprise: everyone their own login. Done properly."
+subtitle = "WPA2-Enterprise, with a separate login for each person. No way in."
 box = Rect2(-6, -4, 12, 8)
 device_id = "kaldmaa_corp"
 ssid = "KALDMAA-CORP"

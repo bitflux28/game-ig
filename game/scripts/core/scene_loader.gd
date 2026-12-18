@@ -12,6 +12,8 @@ const FADE_TIME := 0.25
 
 ## Spawn id the next level should use. Read and cleared by Level.
 var pending_spawn := ""
+## Exact position for the next level (loading a save). Read and cleared by Level.
+var pending_position := Vector2.INF
 
 var _busy := false
 var _curtain: ColorRect
@@ -31,7 +33,14 @@ func is_busy() -> bool:
 	return _busy
 
 
-func change_level(path: String, spawn_id := "") -> void:
+## Loads a level without costing game time, and puts Ari at `at` (for saves
+## and the title menu).
+func load_level(path: String, at := Vector2.INF) -> void:
+	pending_position = at
+	await change_level(path, "", false)
+
+
+func change_level(path: String, spawn_id := "", costs_time := true) -> void:
 	if _busy:
 		return
 	if not ResourceLoader.exists(path):
@@ -39,7 +48,8 @@ func change_level(path: String, spawn_id := "") -> void:
 		return
 	_busy = true
 	pending_spawn = spawn_id
-	Clock.advance(1)  # every door costs a minute
+	if costs_time:
+		Clock.advance(1)  # every door costs a minute
 	var fade_out := create_tween()
 	fade_out.tween_property(_curtain, "color:a", 1.0, FADE_TIME)
 	await fade_out.finished

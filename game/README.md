@@ -246,6 +246,46 @@ Frames are rendered frames; presses count physics ticks (60/s). At 300 fps, 600 
 
 ---
 
+## Development log: Milestone 9 (2026-12-18), "Redial": a sad story, menus, sound, saving
+
+The user asked for a sad story, a menu, sound effects, "and things". Midway they said the text "looks too AI" (the example was the rent letter's "please" being "underlined twice").
+
+### What changed
+- **Title: Redial** (my suggestion; the user hadn't picked one). Window title, exe name (`Redial.exe`) and title screen. Changing it is one line in `project.godot`, `TITLE` in `scripts/ui/title_menu.gd` and the export preset.
+- **The story is sadder** (`design/01`, "Revised 2026-12-18"): Lisa died three days after the fire. She went back in for Daniel, who had already left. Ari called the ambulance from the payphone and took the last tram home. Mr Reed, whose memory is going, has charged Lisa's phone every Sunday since and writes to Ari from it.
+- **Chapter One is playable start to end:**
+  1. Prologue (`scenes/ui/prologue.tscn`): the emergency call from the payphone, eight years ago.
+  2. After Ellen pays for the menu board, a message arrives from Lisa's number (`ulle.gd`, `_the_message`). Replies aren't delivered.
+  3. Afterwards Edwin, Mum, Mr Reed, Martha, Dora and Sophie each say something about Lisa or that night, if you go and see them. Gary talks about the fire whenever you ask. The roof photo can be looked at properly (`scripts/world/roof_photo.gd`).
+  4. On Telephone Hill, Ari can call Lisa's number from the same payphone and hears her old voicemail greeting (`scripts/world/payphone.gd`).
+  5. At home, the computer's "old" folder opens and Ari plays the voicemail Lisa left from inside the building. Then the end card (`scripts/ui/chapter_end.gd`), the game saves, and free play continues.
+- **All the game's text was rewritten** so it reads less like AI: fewer punchlines and three-part lists, no cute narrator details, and a different voice for each character. The rules and the voices are in `design/03-writing-style.md`. That covers every NPC script, the inspect and door text in every scene generator, the computer, the map, the jobs and the clues.
+- **Menus:**
+  - Title screen (main scene): Continue, New game, Settings, Quit.
+  - Pause menu (Esc while walking): Resume, Save game, Settings, Quit to title.
+  - Settings: music, sound effects and rain volume, fullscreen, text speed. They're saved to `user://settings.cfg`.
+- **Saving** (`scripts/core/save_game.gd`, one slot, `user://save.json`): the game saves itself after every level change and at the end of the chapter, or from the pause menu. The save holds money, flags, pockets, clues, the clock, the level and Ari's position. Test runs (`--capture`) never save, so they can't overwrite a player's game.
+- **Sound** (`scripts/core/audio.gd`, autoload "Audio"; every sound comes from `tools/build_audio.js`, nothing downloaded):
+  - **Effects:** UI ticks, text blips, footsteps, doors, phone buzz, clue chime, money, job done, terminal keys, trams passing, phone ringing, line click, voicemail hiss.
+  - **Ambience:** rain outside and muffled rain indoors.
+  - **Music:** a slow piano theme in A minor for the title, and a sparser version for the chapter end.
+  - Test runs are muted.
+
+### Tested (one pass)
+- All six job tests pass: `full_slice` €63.40, `buzz_me_in` €48.40, `closed_forever`, `fifth_floor`, `cold_points`, `ghost_at_three`. `full_slice` now includes the message from Lisa's number. Three tests needed new press counts because dialogue length changed.
+- New game: title → prologue → Ari asleep in the flat (`tools/test/new_game.json`).
+- The payphone call sets its flag, and interacting again gives the "doesn't pick it up again" line (`payphone.json`).
+- The voicemail and end card show (`chapter_end.json`, with flags set).
+- Continue loads a save: the right level, position, day, time, money and pockets (tested with a temporary save file, deleted afterwards).
+- The pause menu opens.
+- The exported `Redial.exe` starts and exits without errors.
+
+### Not tested
+- Listening: tests are muted, so I haven't heard the sounds in the game. Volumes may need adjusting.
+- Settings changes, fullscreen, Save game and Quit to title from the pause menu, and autosave writing a real file during play.
+- Mum's, Mr Reed's, Martha's, Dora's, Edwin's, Sophie's and Paul's new Lisa lines, and the roof photo after the message.
+- Reading the whole rewritten text in the game for line wrapping.
+
 ## Development log: Milestone 8 (2026-12-18), "The whole city"
 
 ### What was added

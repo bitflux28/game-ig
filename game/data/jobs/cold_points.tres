@@ -9,5 +9,5 @@ title = "Cold points"
 client = "Sophie Mann, tram driver"
 place = "The tram depot, Kolde (Line 2)"
 pay_cents = 4000
-summary = "The heaters on the depot points have been off for a week. Last night a tram went left when it meant to go right. Sophie says it's the little green box. Sophie is usually right."
+summary = "The heaters on the depot points have been off for a week. Last night a tram went the wrong way at the depot entrance. Sophie thinks it's the green control box by the track."
 work_minutes = 20

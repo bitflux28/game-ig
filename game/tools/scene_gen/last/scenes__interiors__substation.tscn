@@ -100,8 +100,8 @@ shape = SubResource("Rect_44x10")
 position = Vector2(163, 54)
 script = ExtResource("9_inspectable")
 prompt_offset = Vector2(0, -34)
-lines = PackedStringArray("A grey Lumetra box, cable-tied into a frame from 1962. One orange light, one green.", "The new system, standing on the shoulders of the old one, and complaining about it.")
-repeat_lines = PackedStringArray("Lumetra, in the wrong decade.")
+lines = PackedStringArray("A grey Lumetra box, cable-tied into a frame from 1962. One orange light, one green.", "Someone has wired the new intercom system into the old frame.")
+repeat_lines = PackedStringArray("The Lumetra box.")
 
 [node name="Shape" type="CollisionShape2D" parent="Gateway"]
 shape = SubResource("Rect_16x8")
@@ -110,7 +110,7 @@ shape = SubResource("Rect_16x8")
 position = Vector2(32, 54)
 script = ExtResource("9_inspectable")
 prompt_offset = Vector2(0, -50)
-lines = PackedStringArray("Relay racks. Thousands of little switches that once connected every call on Telephone Hill. Silent now.")
+lines = PackedStringArray("Old relay racks. They used to connect every phone call in this part of the city.")
 
 [node name="Shape" type="CollisionShape2D" parent="Racks"]
 shape = SubResource("Rect_44x8")
@@ -119,7 +119,7 @@ shape = SubResource("Rect_44x8")
 position = Vector2(172, 92)
 script = ExtResource("9_inspectable")
 prompt_offset = Vector2(0, -32)
-lines = PackedStringArray("A switchboard ledger, the last page dated 1994.", "The final entry, in careful capitals: \"LINES TRANSFERRED. BUILDING CLOSED. - V.S.\"")
+lines = PackedStringArray("A switchboard ledger, the last page dated 1994.", "The last entry is in capitals: \"LINES TRANSFERRED. BUILDING CLOSED. - V.S.\"")
 repeat_lines = PackedStringArray("\"Building closed. V.S.\"")
 
 [node name="Shape" type="CollisionShape2D" parent="Ledger"]

@@ -6,7 +6,7 @@
 script = ExtResource("1_clue")
 id = "depot_wifi"
 title = "The depot's wifi key"
-text = "Sophie, without blinking: DEPOT-OT, key on a sticker on the mess-room kettle. Everyone at the depot knows it. So does Ari now."
+text = "Sophie says the depot wifi is DEPOT-OT, and the key is on a sticker on the kettle in the mess room."
 answer_label = ""
 answer = ""
 tags = PackedStringArray()

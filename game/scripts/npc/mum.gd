@@ -1,45 +1,70 @@
 extends Conversation
 ## Kay Kemp, Ari's mum, in her kitchen on the fifth floor of block 12,
-## Pihlaka. Not part of the mystery; part of Ari's life (design/01). She
-## remembers how Ari answered "Are you eating?" (flag reply:mum: 0 warm,
-## 1 dry, 2 avoidant), sends soup home, and mentions the lift.
+## Pihlaka. Worries out loud, talks about neighbours and food, never asks the
+## real question (design/03-writing-style.md). She works at the hospital
+## laundry with Lisa's mother, Anne (design/01, the revised story).
+## Remembers how Ari answered "Are you eating?" (flag reply:mum: 0 warm,
+## 1 dry, 2 avoidant).
 
 
 func run(_player: Player) -> void:
 	if not GameState.get_flag("met:Mum"):
 		GameState.set_flag("met:Mum")
 		var tone: Variant = GameState.get_flag("reply:mum", -1)
-		var opener: String = {0: "\"Yes,\" you wrote. Yes you're eating. Sit, then. Prove it.",
-			1: "\"Sort of.\" That's what you wrote your mother. Sit.",
-			2: "\"Mum.\" One word. That's what I got. Sit down before I cry about it."}.get(tone, "You didn't answer my message. That's fine. You came. Sit.")
+		var opener: String = {0: "You said you were eating. I'm going to watch you eat, then, so I know.",
+			1: "\"Sort of,\" you wrote. I didn't like that. Sit down.",
+			2: "You wrote \"Mum\" and nothing else. I didn't know what that meant. Sit down.",
+			}.get(tone, "You didn't answer my message, but never mind, you're here now. Sit down.")
 		await TextBox.say([
-			"Ari. Ari! You didn't say you were coming. I'd have... I don't know what I'd have done. Something.",
+			"Ari! You didn't tell me you were coming. I haven't done anything, the place is a mess.",
 			opener,
-			"It's cabbage. It's always cabbage. You liked it when you were nine and I never stopped.",
-			"The lift doesn't stop on five any more, since the power cut. I walk. It's good for my knees. It isn't.",
+			"There's soup. It's only cabbage. I made too much again, I always make too much.",
+			"You came up the stairs, did you? The lift's not stopping on five. Mrs Hale is doing something about it, she says.",
 		], "Mum")
 		GameState.add_item("soup_jar")
-		await TextBox.say(["Take a jar. Bring the jar back. You won't bring the jar back."], "Mum")
+		await TextBox.say(["Take a jar home with you. And bring the jar back, I'm running out of them."], "Mum")
+		return
+	if GameState.get_flag("lisa_message") and not GameState.get_flag("mum_on_lisa"):
+		await _anne()
 		return
 	var options := ["About the lift.", "Did anyone ask after me?", "I should go."]
 	var pick: int = await TextBox.choose(options, _small_talk(), "Mum", 2)
 	match pick:
 		0:
 			if GameState.get_flag("lift5_fixed"):
-				await TextBox.say(["It stopped at five today. I stood there like it was a parade. Mrs Ots thought I'd had a stroke."], "Mum")
+				await TextBox.say(["It's been stopping at five since you looked at it. I told everyone at work it was you."], "Mum")
 			else:
-				await TextBox.say(["Mrs Hale downstairs has a clipboard and a fund. Ask her. She pays the window cleaner, she can pay my child."], "Mum")
+				await TextBox.say(["Mrs Hale has a fund for things like that. You should talk to her. She's downstairs most days, she's always downstairs."], "Mum")
 		1:
 			GameState.set_flag("mum_mentioned_martha")
 			await TextBox.say([
-				"Martha Reed. From the pharmacy. Her father is... he's not well. You remember Mr Reed. The radios.",
-				"She asked if you still fix things. I said you fix everything except calling your mother.",
+				"Martha Reed, from the pharmacy. Her dad isn't well, you know. Mr Reed. You used to spend all your time with him when you were little, with the radios.",
+				"She asked if you still fixed things. I said yes. I hope that was all right.",
 			], "Mum")
 		_:
-			await TextBox.say(["Go on, then. Call on Sunday. Or don't, and I'll call you, and you won't pick up."], "Mum")
+			await TextBox.say(["All right. Will you call on Sunday? You don't have to. It's just nice when you do."], "Mum")
+
+
+## After the message from Lisa's number. Mum doesn't know Ari was at the
+## exchange that night. She knows Lisa's mother.
+func _anne() -> void:
+	GameState.set_flag("mum_on_lisa")
+	await TextBox.say([
+		"You're quiet today. Quieter, I mean.",
+		"I saw Anne at work this week. Anne Hart. Lisa's mum. She's on my shift again since they moved the rotas.",
+		"She asked after you. She always does, every December. I never know what to tell her, so I tell her you're well.",
+	], "Mum")
+	var pick: int = await TextBox.choose(["How is she?", "I don't want to talk about it."], "", "Mum", 1)
+	if pick == 0:
+		await TextBox.say([
+			"She's all right. She works. She doesn't take her holidays. She gave Lisa's phone to old Mr Reed after the funeral, did you know that? She couldn't have it in the house.",
+			"I don't know why I'm telling you this. Eat your soup.",
+		], "Mum")
+	else:
+		await TextBox.say(["No. All right. I'm sorry, love. Eat your soup."], "Mum")
 
 
 func _small_talk() -> String:
 	if GameState.get_flag("lift5_fixed"):
-		return "Twice in one month. People will talk."
-	return "You're still here. Good. Eat something."
+		return "Twice in one month you've come to see me. I'm not complaining."
+	return "Have you had something to eat today?"

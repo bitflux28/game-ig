@@ -1,19 +1,19 @@
 extends Conversation
-## Ron Price, scrap dealer in Kolde. Pays cash by the kilo. Asks no questions,
-## remembers every answer anyway.
+## Ron Price, scrap dealer in Kolde. Few words. Numbers and prices
+## (design/03-writing-style.md).
 
 func run(_player: Player) -> void:
 	if not GameState.get_flag("met:Ron"):
 		GameState.set_flag("met:Ron")
 		await TextBox.say([
-			"Selling or looking? Copper's four-ten a kilo. Brass, three. Feelings, nothing.",
-			"Don't touch the crane. The crane doesn't like people.",
+			"Buying or selling?",
+			"Copper's four ten a kilo. Brass three. Don't go near the crane.",
 		], "Ron")
 		return
 	var lines := [
-		"Somebody brought me three hundred kilo of old telephone cable last month. Lead jacket, the old stuff. From up the hill, I'd say. I didn't say.",
-		"Georgie from the square sells me dead computers. I sell him dead cables. We're an ecosystem.",
-		"Weighbridge has a wifi thing now. I don't know what it does. It tells me what I weigh, mostly.",
+		"Had three hundred kilo of old phone cable in last month. The lead-covered kind. Paid cash. Didn't ask where from.",
+		"Georgie brings me computers. I give him cable. Works out.",
+		"The weighbridge has wifi now. Don't know why. It was cheaper with it.",
 	]
 	var i := int(GameState.get_flag("ron_line", 0))
 	GameState.set_flag("ron_line", (i + 1) % lines.size())

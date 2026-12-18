@@ -6,7 +6,7 @@
 script = ExtResource("1_clue")
 id = "lumetra_default"
 title = "Lumetra factory login"
-text = "admin / lm-setup-0000. From Lumetra's own manual. Installers are told to change it. Installers don't."
+text = "admin / lm-setup-0000. From Lumetra's own manual. Installers are supposed to change it, but most don't."
 answer_label = "Lumetra factory login"
 answer = "lumetra:admin lm-setup-0000"
 tags = PackedStringArray("login")

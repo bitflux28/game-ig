@@ -725,7 +725,7 @@ shape = SubResource("Rect_8x3")
 position = Vector2(104, 100)
 script = ExtResource("59_door")
 prompt_offset = Vector2(0, -36)
-locked_lines = PackedStringArray("ELEKTRA. Forty phones in rows, all switched on, all playing the same advert.", "Ari doesn't go in. Ari has opinions about Elektra.")
+locked_lines = PackedStringArray("ELEKTRA, the phone shop. Rows of phones in the window, all playing the same advert.")
 
 [node name="Shape" type="CollisionShape2D" parent="Doors/Elektra"]
 shape = SubResource("Rect_16x10")
@@ -734,7 +734,7 @@ shape = SubResource("Rect_16x10")
 position = Vector2(200, 100)
 script = ExtResource("59_door")
 prompt_offset = Vector2(0, -36)
-locked_lines = PackedStringArray("Closed. A card in the window: \"Back at 12. Probably.\"")
+locked_lines = PackedStringArray("Closed. A card in the window says \"Back at 12\".")
 
 [node name="Shape" type="CollisionShape2D" parent="Doors/Records"]
 shape = SubResource("Rect_16x10")
@@ -743,7 +743,7 @@ shape = SubResource("Rect_16x10")
 position = Vector2(296, 100)
 script = ExtResource("59_door")
 prompt_offset = Vector2(0, -36)
-locked_lines = PackedStringArray("The bank. A queue, a number machine, a plant nobody waters.")
+locked_lines = PackedStringArray("The bank. There's a queue inside.")
 
 [node name="Shape" type="CollisionShape2D" parent="Doors/Bank"]
 shape = SubResource("Rect_16x10")
@@ -752,7 +752,7 @@ shape = SubResource("Rect_16x10")
 position = Vector2(488, 52)
 script = ExtResource("59_door")
 prompt_offset = Vector2(0, -38)
-locked_lines = PackedStringArray("Central Library. Closed this morning for \"stocktaking\".", "Through the glass: the public terminals, under dust sheets like furniture in an empty flat.")
+locked_lines = PackedStringArray("The central library. It's closed this morning for stocktaking.", "The public computers inside have sheets over them.")
 
 [node name="Shape" type="CollisionShape2D" parent="Doors/Library"]
 shape = SubResource("Rect_16x10")
@@ -761,7 +761,7 @@ shape = SubResource("Rect_16x10")
 position = Vector2(680, 100)
 script = ExtResource("59_door")
 prompt_offset = Vector2(0, -36)
-locked_lines = PackedStringArray("Kolm Kassi. Three Cats. There are no cats.", "Closed until three. Dora is outside anyway. Dora is always outside.")
+locked_lines = PackedStringArray("Kolm Kassi, the Three Cats bar. It opens at three.")
 
 [node name="Shape" type="CollisionShape2D" parent="Doors/KolmKassi"]
 shape = SubResource("Rect_16x10")
@@ -770,7 +770,7 @@ shape = SubResource("Rect_16x10")
 position = Vector2(755, 104)
 script = ExtResource("59_door")
 prompt_offset = Vector2(0, -36)
-locked_lines = PackedStringArray("OLD PCS, down the steps. A sign on the door: BACK IN 5 MIN.", "It has said that since 2011. Georgie is standing right there.")
+locked_lines = PackedStringArray("Old PCs, down the steps. The sign on the door says BACK IN 5 MIN.", "Georgie is standing just outside.")
 
 [node name="Shape" type="CollisionShape2D" parent="Doors/OldPcs"]
 shape = SubResource("Rect_16x10")
@@ -779,7 +779,7 @@ shape = SubResource("Rect_16x10")
 position = Vector2(808, 100)
 script = ExtResource("59_door")
 prompt_offset = Vector2(0, -36)
-locked_lines = PackedStringArray("Flats above Old PCs. Six names, two of them Georgie's relatives.")
+locked_lines = PackedStringArray("The flats above Old PCs.")
 
 [node name="Shape" type="CollisionShape2D" parent="Doors/OldPcsFlats"]
 shape = SubResource("Rect_16x10")
@@ -797,8 +797,8 @@ shape = SubResource("Rect_16x10")
 position = Vector2(488, 86)
 script = ExtResource("60_inspectable")
 prompt_offset = Vector2(0, -52)
-lines = PackedStringArray("A worker in green bronze, holding a coil of cable over his head like a trophy.", "The plaque: \"To the builders of the city telephone network, 1964.\"", "Somebody has put a traffic cone on his head. Somebody always does.")
-repeat_lines = PackedStringArray("The cable man. Still wearing the cone.")
+lines = PackedStringArray("A bronze statue of a worker holding up a coil of cable.", "The plaque says: \"To the builders of the city telephone network, 1964.\"", "Someone has put a traffic cone on his head.")
+repeat_lines = PackedStringArray("The statue, with the cone on.")
 
 [node name="Shape" type="CollisionShape2D" parent="Doors/StatueLook"]
 shape = SubResource("Rect_18x8")
@@ -807,8 +807,8 @@ shape = SubResource("Rect_18x8")
 position = Vector2(430, 90)
 script = ExtResource("60_inspectable")
 prompt_offset = Vector2(0, -40)
-lines = PackedStringArray("Market stalls, shut. Crates of apples under a tarp, the awning dripping.", "On Saturdays this square smells of smoked fish and nobody can hear anything.")
-repeat_lines = PackedStringArray("Apples under a tarp.")
+lines = PackedStringArray("The market stalls are shut. There are crates of apples under a tarp.")
+repeat_lines = PackedStringArray("The closed stalls.")
 
 [node name="Shape" type="CollisionShape2D" parent="Doors/StallLook"]
 shape = SubResource("Rect_40x8")
@@ -903,7 +903,7 @@ device_id = "ap_turu"
 ip = "10.7.0.1"
 ports = PackedStringArray("80/tcp   http   welcome page", "(client isolation: OFF. every phone on this network can see every other.)")
 has_web = true
-web_pages = {"/": "Welcome to Turuplats Free WiFi!\nBy connecting you accept the terms at /terms.", "/terms": "Terms of use, 41 pages.\n(Ari scrolls to the bottom. Page 38: \"the City may display content supplied by partners on public screens\". That's the big screen.)"}
+web_pages = {"/": "Welcome to Turuplats Free WiFi!\nBy connecting you accept the terms at /terms.", "/terms": "Terms of use, 41 pages.\n(On page 38: \"the City may display content supplied by partners on public screens\". That must mean the big screen.)"}
 ssid = "TURUPLATS-FREE"
 network = "open"
 

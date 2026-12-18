@@ -27,7 +27,8 @@ func run(_player: Player) -> void:
 		await CityMap.open(self)
 		return
 	var t: Array = targets[pick]
-	var ride: Array = Array(ride_lines) if not ride_lines.is_empty() else ["The tram comes out of the rain, bright and nearly empty. Ari sits at the back.", "%d minutes. Ari watches the city go past in the window and doesn't think about anything. Almost." % int(t[3])]
+	var ride: Array = Array(ride_lines) if not ride_lines.is_empty() else ["The tram is nearly empty. Ari sits at the back.", "It takes %d minutes." % int(t[3])]
+	Audio.sfx("tram_pass", -3.0)
 	await TextBox.say(ride)
 	Clock.advance(int(t[3]))
 	SceneLoader.change_level(t[1], t[2])

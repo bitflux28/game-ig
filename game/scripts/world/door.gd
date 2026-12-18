@@ -39,4 +39,5 @@ func interact(player: Player) -> void:
 		else:
 			await TextBox.say(Inspectable.parse_pages(locked_lines), speaker)
 		return
+	Audio.sfx("door", -4.0, 0.05)
 	SceneLoader.change_level(target_scene, target_spawn)

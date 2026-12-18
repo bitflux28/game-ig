@@ -43,7 +43,7 @@ func shell_command(term: Terminal, cmd: String, argv: Array) -> bool:
 			term.println("(still inside the alarm's armed hours. the sensor will still see it.)", Terminal.NOTED)
 			return true
 		GameState.set_flag("robot_rescheduled")
-		term.println("the lobby will be clean before the alarm arms. nobody will see a ghost at three.")
+		term.println("the lobby clean now finishes before the alarm switches on at 23:00.")
 		if job_id != "" and JobData.reached(job_id, "accepted") and not JobData.reached(job_id, "fixed"):
 			JobData.advance_to(job_id, "fixed")
 			var job := load("res://data/jobs/%s.tres" % job_id) as JobData

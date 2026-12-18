@@ -18,13 +18,13 @@ const MESSAGES := {
 	"edvin": {
 		"name": "Edwin",
 		"lines": [
-			["Edwin", "You up? Got work. Ellen's menu thing is broken again. Come by the shop when you're alive."],
+			["Edwin", "Are you up? Ellen's menu board is broken again. Come by the shop when you can."],
 		],
-		"replies": ["On my way.", "What's it pay?", "Five more minutes."],
+		"replies": ["On my way.", "What does it pay?", "Give me an hour."],
 		"answers": [
-			"Good. Bring yourself, I have the tools.",
-			"Forty. Ellen's paying, not me. I pay in advice.",
-			"It's been five more minutes since March.",
+			"Good. I'll put the kettle on.",
+			"Forty, from Ellen.",
+			"Fine. Don't make it two.",
 		],
 	},
 	"mum": {
@@ -34,30 +34,35 @@ const MESSAGES := {
 		],
 		"replies": ["Yes.", "Sort of.", "Mum."],
 		"answers": [
-			"Good. Send a picture of the food.",
-			"Sort of is not a meal.",
-			"I'm only asking. Call on Sunday.",
+			"Good. Send me a picture.",
+			"That means no. Come for dinner on Sunday.",
+			"I'm only asking. Phone me on Sunday.",
 		],
 	},
 }
 const FILES := {
 	"work": ["invoice_carr_oct.txt", "invoice_carr_nov.txt", "router_notes.txt"],
 	"music": ["three_albums.m3u"],
-	"old": ["roof_2016.jpg", "telephone_hill_night.mp4", "voicemail_19.m4a", "untitled (3).txt"],
+	"old": ["roof_2016.jpg", "telephone_hill_night.mp4", "voicemail_14dec.m4a", "notes_dec.txt"],
 }
 ## What a file says when opened, and the clue it teaches (if any).
 const FILE_TEXT := {
 	"invoice_carr_oct.txt": ["Invoice 0031. Carr Radio. Recovered contacts from a dropped phone: €40.", "Paid in cash and a set of screwdrivers."],
-	"invoice_carr_nov.txt": ["Invoice 0034. Carr Radio. Phone screen, battery, \"make it stop restarting\": €55.", "Unpaid. Nora says next week. Nora always says next week."],
+	"invoice_carr_nov.txt": ["Invoice 0034. Carr Radio. Phone screen, battery, \"make it stop restarting\": €55.", "Not paid yet. Nora says she'll pay next week."],
 	"router_notes.txt": [
-		"Notes from setting up other people's things, for when they call again.",
+		"Notes from setting up other people's things.",
 		"Valo light nodes: maintenance mode on from the factory. Nobody turns it off.",
 		"Lumetra (intercoms, door boxes): admin / lm-setup-0000. Same on every model. Told three caretakers to change it.",
 		"None of them did.",
 	],
-	"three_albums.m3u": ["Three albums, on repeat since March. Ari doesn't open the playlist. Ari knows it."],
+	"three_albums.m3u": ["A playlist of three albums."],
+	"roof_2016.jpg": ["The original of the roof photo. It's bigger than the print. You can see the paint on Lisa's sleeve."],
+	"telephone_hill_night.mp4": ["Eleven seconds of video from the exchange roof at night. Wind on the microphone, somebody laughing, then it stops."],
+	"notes_dec.txt": ["A list Ari wrote that December: solder, flux, two network plugs, ask Reed about the key, call L back."],
 }
 const FILE_CLUES := {"router_notes.txt": "lumetra_default"}
+
+const VOICEMAIL := "voicemail_14dec.m4a"
 
 var _stack: Array[String] = ["home"]
 var _arg := ""  # the thread or folder the current screen shows
@@ -129,11 +134,14 @@ func _input(event: InputEvent) -> void:
 		return
 	if event.is_action_pressed("move_up"):
 		_cursor -= 1
+		Audio.sfx("ui_move")
 		_show()
 	elif event.is_action_pressed("move_down"):
 		_cursor += 1
+		Audio.sfx("ui_move")
 		_show()
 	elif event.is_action_pressed("interact"):
+		Audio.sfx("ui_select")
 		var row: Dictionary = _rows[_cursor] if not _rows.is_empty() else {}
 		if row.get("act") is Callable:
 			_busy = true
@@ -142,6 +150,7 @@ func _input(event: InputEvent) -> void:
 			_busy = false
 			_show()
 	elif event.is_action_pressed("cancel"):
+		Audio.sfx("ui_back")
 		_back()
 	else:
 		return
@@ -175,7 +184,7 @@ func _show() -> void:
 		"home":
 			_title.text = "ari@kitchen"
 			_rows = [
-				{"text": "Messages" + _unread_mark(), "detail": "Edwin, Mum.", "act": func() -> void: _go("messages")},
+				{"text": "Messages" + _unread_mark(), "detail": "Edwin, Mum" + (", Lisa." if GameState.get_flag("lisa_message") else "."), "act": func() -> void: _go("messages")},
 				{"text": "Jobs", "detail": "Work around Kaaru. Edwin posts most of it.", "act": func() -> void: _go("jobs")},
 				{"text": "Files", "detail": "Work, music, old.", "act": func() -> void: _go("files")},
 				{"text": "Shut down", "detail": "", "act": func() -> void: _back()},
@@ -187,6 +196,8 @@ func _show() -> void:
 				var waiting := not GameState.get_flag("reply:" + id) is int
 				_rows.append({"text": ("* " if waiting else "  ") + thread["name"], "detail": _thread_text(id),
 					"act": _reply.bind(id) if waiting else null})
+			if GameState.get_flag("lisa_message"):
+				_rows.append({"text": "  Lisa", "detail": _lisa_text(), "act": null})
 		"jobs":
 			_title.text = "Jobs"
 			for job in _jobs():
@@ -198,7 +209,8 @@ func _show() -> void:
 		"folder":
 			_title.text = "Files / " + _arg
 			for file in FILES[_arg]:
-				_rows.append({"text": file, "detail": "", "act": _open_file.bind(file) if FILE_TEXT.has(file) else null})
+				var can_open: bool = FILE_TEXT.has(file) or file == VOICEMAIL
+				_rows.append({"text": file, "detail": "", "act": _open_file.bind(file) if can_open else null})
 	_cursor = posmod(_cursor, maxi(_rows.size(), 1))
 	for child in _list.get_children():
 		child.queue_free()
@@ -286,18 +298,57 @@ func _take_job(job: JobData) -> void:
 # ---------------------------------------------------------------- files
 
 func _open_file(file: String) -> void:
+	if file == VOICEMAIL:
+		await _voicemail()
+		return
 	await TextBox.say(FILE_TEXT[file])
 	if FILE_CLUES.has(file):
 		GameState.learn_clue(FILE_CLUES[file])
 
 
 func _open_folder(folder: String) -> void:
-	if folder == "old":
+	if folder == "old" and not (GameState.get_flag("called_lisa") or GameState.get_flag("chapter1_done")):
 		GameState.set_flag("looked_at_old")
-		await TextBox.say([
-			"roof_2016.jpg. telephone_hill_night.mp4. voicemail_19.m4a.",
-			"Ari's hand stays on the mouse for a while.",
-			"Not yet.",
-		])
+		if GameState.get_flag("lisa_message"):
+			await TextBox.say(["Ari looks at the file called voicemail_14dec.m4a for a long time.", "Not yet."])
+		else:
+			await TextBox.say(["Files Ari copied off the old laptop years ago. Ari hasn't opened the folder since.", "Not yet."])
 		return
 	_go("folder", folder)
+
+
+# ---------------------------------------------------------------- the story
+
+func _lisa_text() -> String:
+	var text := "Lisa: Hello Ari. It is about the roof photograph. The one with the antenna in the way.\nLisa: Please keep it safe. The report number is VP-0471. I am sorry it took so long.\n"
+	var reply := int(GameState.get_flag("lisa_reply", 2))
+	if reply == 0:
+		text += "Ari: Who is this?\n(not delivered)"
+	elif reply == 1:
+		text += "Ari: Lisa?\n(not delivered)"
+	return text
+
+
+## The voicemail Lisa left from inside the exchange at 22:51, eight years ago.
+## The end of Chapter One (design/01).
+func _voicemail() -> void:
+	var first: bool = not GameState.get_flag("chapter1_done")
+	Audio.stop_music(1.5)
+	Audio.set_ambience("", 1.5)
+	if first:
+		await TextBox.say(["Ari puts on headphones and opens the file.", "14 December, 22:51. Forty-one seconds."])
+	Audio.sfx("voicemail_hiss")
+	await TextBox.say([
+		["Lisa", "ari? it's me. i'm still inside. there's a lot of smoke, i can't really see the stairs."],
+		["Lisa", "daniel's not up here. i looked everywhere. i don't know where he went."],
+		["Lisa", "are you outside? i saw you go out the door. good. that's good."],
+		["Lisa", "don't come back in, okay? i mean it. i'm going to try the back way."],
+		["Lisa", "it's really hot in here. i'm going to..."],
+		"The rest is eleven seconds of noise. Then it stops.",
+	])
+	if not first:
+		return
+	await TextBox.say(["Ari plays it again.", "Then Ari sits at the desk for a long time without doing anything."])
+	GameState.set_flag("chapter1_done")
+	await ChapterEnd.show_card(self)
+	SaveGame.save_game()

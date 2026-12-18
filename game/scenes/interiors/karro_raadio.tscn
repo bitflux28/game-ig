@@ -155,8 +155,8 @@ shape = SubResource("Rect_28x10")
 position = Vector2(74, 70)
 script = ExtResource("15_inspectable")
 prompt_offset = Vector2(0, -36)
-lines = PackedStringArray("@Nora: Don't. I'm sorting. If you touch a radio I lose my place.", "A tray of tuning knobs, sorted by colour. Then by size, apparently.")
-repeat_lines = PackedStringArray("@Nora: Still sorting.")
+lines = PackedStringArray("@Nora: Sorry, I'm in the middle of sorting these. Edwin wants them done today.", "A tray of old tuning knobs, sorted by colour.")
+repeat_lines = PackedStringArray("@Nora: Nearly done.")
 
 [node name="Shape" type="CollisionShape2D" parent="NooraTalk"]
 shape = SubResource("Rect_20x10")
@@ -170,8 +170,8 @@ to_hour = 16
 position = Vector2(50, 52)
 script = ExtResource("15_inspectable")
 prompt_offset = Vector2(0, -32)
-lines = PackedStringArray("Radios from four decades. Edwin knows which ones work. None of them have price tags.")
-repeat_lines = PackedStringArray("Radios.")
+lines = PackedStringArray("Shelves of old radios. Edwin knows which ones work. There are no prices on them.")
+repeat_lines = PackedStringArray("Old radios.")
 
 [node name="Shape" type="CollisionShape2D" parent="Shelves"]
 shape = SubResource("Rect_80x6")
@@ -180,7 +180,7 @@ shape = SubResource("Rect_80x6")
 position = Vector2(124, 56)
 script = ExtResource("15_inspectable")
 prompt_offset = Vector2(0, -40)
-lines = PackedStringArray("Every tool has its outline drawn on the board. One outline is empty: the kit he lends out.")
+lines = PackedStringArray("Edwin's tools, each hanging on its own hook.")
 
 [node name="Shape" type="CollisionShape2D" parent="Pegboard"]
 shape = SubResource("Rect_20x6")
@@ -189,7 +189,7 @@ shape = SubResource("Rect_20x6")
 position = Vector2(26, 94)
 script = ExtResource("15_inspectable")
 prompt_offset = Vector2(0, -26)
-lines = PackedStringArray("\"PHONES, OLD\". \"PHONES, OLDER\". \"DO NOT\".")
+lines = PackedStringArray("Crates of old phones waiting to be stripped for parts.")
 
 [node name="Shape" type="CollisionShape2D" parent="Crates"]
 shape = SubResource("Rect_34x6")

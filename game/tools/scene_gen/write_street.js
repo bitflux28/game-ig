@@ -139,11 +139,11 @@ const door = (name, x, y, o) => {
 door('Pagari14', 568, 100, { scene: 'res://scenes/interiors/ari_apartment.tscn', spawn: 'from_street' });
 door('Pood', 120, 100, { scene: 'res://scenes/interiors/pood.tscn', spawn: 'from_street' });
 door('CafeMesi', 232, 100, { scene: 'res://scenes/interiors/cafe_mesi.tscn', spawn: 'from_street', hours: [8, 18], closed: ['Locked. A note taped to the glass: "Closed. 8\u201318. Ellen."'] });
-door('KarroRaadio', 376, 100, { scene: 'res://scenes/interiors/karro_raadio.tscn', spawn: 'from_street', hours: [9, 18], closed: ['CARR RADIO. Edwin\'s shop. Open 9\u201318.', 'Locked. The light in the back is always on; Edwin says it keeps people honest.'] });
-door('Koie9', 456, 100, { locked: ['9 Ropewalk. One name on the intercom has been crossed out and written back in.'] });
+door('KarroRaadio', 376, 100, { scene: 'res://scenes/interiors/karro_raadio.tscn', spawn: 'from_street', hours: [9, 18], closed: ['CARR RADIO. Edwin\'s shop. Open 9\u201318.', 'It\'s locked. There\'s a light on in the back.'] });
+door('Koie9', 456, 100, { locked: ['Number 9. Ari doesn\'t have a key.'] });
 door('Apteek', 792, 100, { locked: ['A paper sign: "Night pharmacy: 3 Market Square."'] });
 door('Koie21', 888, 100, { locked: ['21 Ropewalk. Not Ari\'s building.'] });
-door('Substation', 648, 44, { scene: 'res://scenes/interiors/substation.tscn', spawn: 'from_street', flag: 'substation_unlocked', locked: ['TELEPHONE, in concrete letters over the door.', 'Painted shut so many times the hinges are just paint. Except for a keycard reader beside it, light still on.'], prompt: -38 });
+door('Substation', 648, 44, { scene: 'res://scenes/interiors/substation.tscn', spawn: 'from_street', flag: 'substation_unlocked', locked: ['TELEPHONE, in concrete letters over the door.', 'The door has been painted over many times. There\'s a keycard reader next to it, and its light is still on.'], prompt: -38 });
 N('FromApartment', 'Marker2D', '.', { position: V(568, 106), script: res('Script', 'res://scripts/world/spawn_point.gd'), id: '"from_apartment"' });
 N('FromPood', 'Marker2D', '.', { position: V(120, 106), script: res('Script', 'res://scripts/world/spawn_point.gd'), id: '"from_pood"' });
 N('FromSubstation', 'Marker2D', '.', { position: V(648, 52), script: res('Script', 'res://scripts/world/spawn_point.gd'), id: '"from_substation"' });
@@ -155,7 +155,7 @@ const look = (name, x, y, w, h, lines, prompt, repeat) => {
   N(name, 'Area2D', 'Doors', p);
   N('Shape', 'CollisionShape2D', 'Doors/' + name, { shape: rectShape(w, h) });
 };
-look('Smoker', 219, 106, 16, 10, ['The smoker from the third floor nods. Ari nods back.', 'Eleven years of this. Neither of them has ever said a word.'], -34, ['A nod.']);
+look('Smoker', 219, 106, 16, 10, ['The man from the third floor is out for a cigarette. He nods at Ari.'], -34, ['He nods again.']);
 N('TramStop', 'Area2D', 'Doors', { position: V(432, 127), script: res('Script', 'res://scripts/world/tram_stop.gd'), prompt_offset: V(0, -40),
   sign_lines: LINES(['Line 4: Kaaru \u2013 Market Square \u2013 Telephone Hill.']), stops: LINES(['Market Square|res://scenes/world/turuplats.tscn|from_tram|7', 'Telephone Hill|res://scenes/world/telefonimagi.tscn|from_tram|14', 'Pihlaka (end of the line)|res://scenes/world/pihlaka.tscn|from_tram|25']) });
 N('Shape', 'CollisionShape2D', 'Doors/TramStop', { shape: rectShape(14, 8) });
@@ -188,7 +188,7 @@ N('Hacks', 'Node2D', '.');
 N('IntercomKoie9', 'Node2D', 'Hacks', { position: V(469, 80), script: H('hackable'), label: Q('Intercom, 9 Ropewalk'), subtitle: Q('analogue, 1987'), box: R2(-4, -5, 8, 10) });
 N('IntercomKoie21', 'Node2D', 'Hacks', { position: V(902, 80), script: H('hack_intercom'), label: Q('Intercom, 21 Ropewalk'), subtitle: Q('Lumetra BK-14 intercom'), box: R2(-4, -5, 8, 10),
   device_id: Q('bk14_21'), ssid: Q('LUMETRA-BK14-91C0'), network: Q('wpa2'), wifi_key_clue: Q('never'), ip: Q('192.168.4.1') });
-const MANUAL = 'Lumetra BK-14 installation guide, rev C.\n4.2 First login: user admin, password lm-setup-0000.\n4.3 Change the password and disable the setup network after installation.\n(Both of those are optional. Nobody does 4.3.)';
+const MANUAL = 'Lumetra BK-14 installation guide, rev C.\n4.2 First login: user admin, password lm-setup-0000.\n4.3 Change the password and disable the setup network after installation.';
 N('IntercomPagari', 'Node2D', 'Hacks', { position: V(582, 80), script: H('hack_intercom'), label: Q('Intercom, Ari\'s building'), subtitle: Q('Lumetra BK-14 intercom'), box: R2(-4, -5, 8, 10),
   device_id: Q('bk14_ari'), ssid: Q('LUMETRA-BK14-3F2A'), network: Q('open'), ip: Q('192.168.4.1'),
   ports: LINES(['80/tcp   http   Lumetra web admin 2.1.3', '23/tcp   telnet filtered', '5060/udp sip    lines to the flats']),
@@ -201,7 +201,7 @@ N('IntercomPagari', 'Node2D', 'Hacks', { position: V(582, 80), script: H('hack_i
   flats: LINES(['1', '4', '7', '9']), answers: LINES(['Mr Sayer: Sayer. Who? No.', 'Mrs Lee: Paul, I know it\'s you.', '', 'Mrs Lee: this is flat four.']), crossed_job: Q('buzz_me_in') });
 N('TramDisplay', 'Node2D', 'Hacks', { position: V(432, 92), script: H('hackable'), label: Q('Tram stop display'), subtitle: Q('Infoskilt 300 display'), box: R2(-5, -5, 10, 8),
   device_id: Q('tram04'), ssid: Q('TRAM-DISP-04'), network: Q('open'), ip: Q('10.4.0.2'), ports: LINES(['80/tcp   http   timetable', '8443/tcp https  /debug (login)']),
-  has_web: 'true', web_pages: DICT({ '/': 'Line 4 to Telephone Hill: 7 min. Then 22 min. Then "check app".\nDebug console: /debug', '/debug': 'Infoskilt debug console. Login required.\n(Ari closes the tab. A tram stop is not a toy. Mostly.)' }),
+  has_web: 'true', web_pages: DICT({ '/': 'Line 4 to Telephone Hill: 7 min. Then 22 min. Then "check app".\nDebug console: /debug', '/debug': 'Infoskilt debug console. Login required.' }),
   needs_login: 'true', auth_vendor: Q('infoskilt'), auth_user: Q('debug'), auth_pass: Q('unknown-to-ari') });
 const CAM_NET = { network: Q('open'), ssid: Q('cam0417-maint') };
 N('SubstationCam', 'Node2D', 'Hacks', Object.assign({ position: V(665, 16), script: H('hack_camera'), label: Q('Camera'), subtitle: Q('Ostro C4 camera, city CCTV'), box: R2(-6, -3, 12, 8),

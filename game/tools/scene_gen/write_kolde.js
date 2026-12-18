@@ -54,24 +54,24 @@ K.prop('ScrapC', 'props/scrap_pile', 920, 86, [-15, -21], [26, 6], [0, -3]);
 K.prop('TramStopSign', 'props/tram_stop_sign2', 330, 123, [-5, -33], [4, 3], [0, -1]);
 K.person('Sophie', 'sophie_sheet', 530, 104, 0, 24, 'sophie');
 K.person('Ron', 'ron_sheet', 784, 104, 8, 18, 'ron');
-K.person('Worker', 'walker_hivis', 640, 106, 0, 24, { speaker: 'A cable worker', lines: ['Smoke break. Don\'t tell the foreman. He\'s also on a smoke break.', 'We still make telephone cable, you know. Somebody in Finland buys it. Don\'t ask me what for.'], repeat: ['Smoke break.'] });
+K.person('Worker', 'walker_hivis', 640, 106, 0, 24, { speaker: 'A cable worker', lines: ['Just on my break. We still make phone cable in there, believe it or not. Most of it goes abroad.'], repeat: ['Still on my break.'] });
 K.walkers([['walker_hivis', 40, 920, 24], ['walker_hood', 100, 700, 20]]);
 K.tram('Tram2', 'line2', 192, 4);
 K.tram('Tram2b', 'line2', 160, 22);
 
 S.node('Doors', 'Node2D', '.');
-S.door('WarehouseDoor', 'Doors', 104, 100, 16, 10, { locked: ['Warehouse 3. TO LET. The sign is older than the lock.'], prompt: [0, -36] });
-S.door('DepotDoor', 'Doors', 504, 100, 16, 10, { locked: ['The depot. Through the gap in the shutter: trams asleep in rows, pantographs down, like horses.'], prompt: [0, -36] });
-S.door('FactoryDoor', 'Doors', 648, 100, 16, 10, { locked: ['Kolde Cable. Night shift in, day shift out. A machine inside winds copper all day and nobody looks at it.'], prompt: [0, -36] });
-S.inspect('SilosLook', 'Doors', 288, 94, 40, 8, ['The grain silos. Empty for twenty years. Kids climb them in summer and somebody always has to be fetched down.', 'Someone has painted HELLO in letters two metres high, very neatly, near the top.'], { prompt: [0, -40], repeat: ['HELLO, two metres high.'] });
-S.inspect('WagonLook', 'Doors', 200, 64, 50, 8, ['A freight wagon on a siding, rust and chalk. Somebody has drawn a cat on it.', 'The cat has been here longer than the wagon\'s last journey.'], { prompt: [0, -36], repeat: ['The chalk cat.'] });
-S.inspect('TunnelLook', 'Doors', 560, 110, 24, 8, ['A steel door in the depot wall, painted shut: CABLE TUNNEL 4. NO ACCESS.', 'Ari has been told about these tunnels. By whom, Ari can\'t remember. That\'s not true. Ari can.'], { prompt: [0, -40], repeat: ['CABLE TUNNEL 4.'] });
+S.door('WarehouseDoor', 'Doors', 104, 100, 16, 10, { locked: ['Warehouse 3. TO LET.'], prompt: [0, -36] });
+S.door('DepotDoor', 'Doors', 504, 100, 16, 10, { locked: ['The tram depot. Through a gap in the shutter Ari can see trams parked in rows.'], prompt: [0, -36] });
+S.door('FactoryDoor', 'Doors', 648, 100, 16, 10, { locked: ['Kolde Cable. You can hear the machines from out here.'], prompt: [0, -36] });
+S.inspect('SilosLook', 'Doors', 288, 94, 40, 8, ['Old grain silos. They\'ve been empty for years.'], { prompt: [0, -40], repeat: ['The silos.'] });
+S.inspect('WagonLook', 'Doors', 200, 64, 50, 8, ['A rusty freight wagon on a siding, with a number chalked on the side.'], { prompt: [0, -36], repeat: ['The freight wagon.'] });
+S.inspect('TunnelLook', 'Doors', 560, 110, 24, 8, ['A steel door in the depot wall: CABLE TUNNEL 4. NO ACCESS.', 'Lisa used to say the tunnels went all the way up to the exchange.'], { prompt: [0, -40], repeat: ['CABLE TUNNEL 4.'] });
 K.stop('TramStop', 'Doors', 330, ['Line 2: Kolde. To Market Square; to the Quay.'],
   ['Market Square|res://scenes/world/turuplats.tscn|from_tram|9', 'The Quay|res://scenes/world/the_quay.tscn|from_tram|6']);
 S.spawn('FromTram', '.', 330, 116, 'from_tram');
 K.edge('ToQuay', 6, 'res://scenes/world/the_quay.tscn', 'from_kolde');
 S.spawn('FromQuay', '.', 30, 112, 'from_quay', 2, false);
-K.arrival('arrived:kolde', ['Kolde. Sodium light and diesel. The air tastes of pennies.']);
+K.arrival('arrived:kolde', ['Kolde. Orange streetlights and the smell of diesel.']);
 
 S.node('Hack', 'Node2D', 'Lights/LampWest', { script: K.H('hack_streetlight'), label: K.Q('Streetlight'), subtitle: K.Q('Valo LN-2 light node (sodium retrofit)'), box: K.R2(-9, -22, 10, 6),
   device_id: K.Q('light60'), ssid: K.Q('lightnode-60'), network: K.Q('open'), ip: K.Q('172.16.60.1'), ports: S.lines(['8080/tcp  maintenance api (no auth: maintenance mode on)']) });

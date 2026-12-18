@@ -5,9 +5,9 @@ config_version=5
 
 [application]
 
-config/name="Kaaru (working title)"
+config/name="Redial"
 config/description="Top-down pixel-art RPG about memory, a city and an old number. Milestone 5 build."
-run/main_scene="res://scenes/interiors/ari_apartment.tscn"
+run/main_scene="res://scenes/ui/title_menu.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 
 [autoload]
@@ -20,6 +20,8 @@ SceneLoader="*res://scripts/core/scene_loader.gd"
 PhoneHack="*res://scripts/hacking/phone_hack.gd"
 TextBox="*res://scripts/ui/text_box.gd"
 Hud="*res://scripts/ui/hud.gd"
+Audio="*res://scripts/core/audio.gd"
+SaveGame="*res://scripts/core/save_game.gd"
 DebugOverlay="*res://scenes/ui/debug_overlay.tscn"
 
 [display]

@@ -160,11 +160,11 @@ script = ExtResource("14_shop_counter")
 prompt_offset = Vector2(0, -34)
 clerk = "Nora"
 stock = Array[ExtResource("15_item_data")]([ExtResource("16_coffee"), ExtResource("17_rye_bread")])
-first_lines = [["Nora", "Evening. One sec, I've nearly got this."], ["Ari", "That's a pentalobe screw. You're stripping it."], ["Nora", "It was stripped when I got it."], ["Nora", "...Okay. What do you want?"]]
+first_lines = [["Nora", "Hi. Hang on, I've nearly got this open."], ["Ari", "That's the wrong screwdriver. You'll strip it."], ["Nora", "It was already like that."], ["Nora", "Okay. What can I get you?"]]
 greeting = "You again. What do you want?"
 nothing_line = "Okay. Good talk."
 short_line = "That's short. I can't, sorry, the till counts itself."
-thanks_lines = PackedStringArray("The machine makes it worse than whatever you have at home. Just so you know.", "Last loaf. Lucky.")
+thanks_lines = PackedStringArray("It's from the machine, so it's not great.", "That's the last loaf.")
 
 [node name="Shape" type="CollisionShape2D" parent="CounterTalk"]
 position = Vector2(0, 15)
@@ -181,11 +181,11 @@ script = ExtResource("14_shop_counter")
 prompt_offset = Vector2(0, -34)
 clerk = "Tina"
 stock = Array[ExtResource("15_item_data")]([ExtResource("16_coffee"), ExtResource("17_rye_bread")])
-first_lines = [["Tina", "Morning. Nora's on nights this week, if you're looking for her."], ["Ari", "I wasn't."], ["Tina", "Sure."]]
+first_lines = [["Tina", "Morning. Nora's on nights this week, if you wanted her."], ["Ari", "No, it's fine."]]
 greeting = "Hi again."
 nothing_line = "Okay. Bye."
 short_line = "Sorry, that's not enough."
-thanks_lines = PackedStringArray("From the machine. It's hot, at least.", "Fresh this morning. Well. This morning somewhere.")
+thanks_lines = PackedStringArray("From the machine. It's hot.", "It came in this morning.")
 
 [node name="Shape" type="CollisionShape2D" parent="TiinaCounter"]
 position = Vector2(0, 15)
@@ -200,8 +200,8 @@ to_hour = 16
 position = Vector2(44, 56)
 script = ExtResource("18_inspectable")
 prompt_offset = Vector2(0, -34)
-lines = PackedStringArray("Milk, kefir, three kinds of the same yoghurt.", "Nothing here costs less than it did last year.")
-repeat_lines = PackedStringArray("Cold.")
+lines = PackedStringArray("Milk, kefir, yoghurt.", "Everything has gone up again since last year.")
+repeat_lines = PackedStringArray("The fridges.")
 
 [node name="Shape" type="CollisionShape2D" parent="Fridges"]
 shape = SubResource("Rect_60x8")
@@ -210,7 +210,7 @@ shape = SubResource("Rect_60x8")
 position = Vector2(52, 84)
 script = ExtResource("18_inspectable")
 prompt_offset = Vector2(0, -26)
-lines = PackedStringArray("Pasta, tins, instant noodles in a flavour that is just \"orange\".")
+lines = PackedStringArray("Pasta, tinned things and instant noodles.")
 
 [node name="Shape" type="CollisionShape2D" parent="Shelves"]
 shape = SubResource("Rect_60x6")
@@ -219,7 +219,7 @@ shape = SubResource("Rect_60x6")
 position = Vector2(109, 114)
 script = ExtResource("18_inspectable")
 prompt_offset = Vector2(0, -26)
-lines = PackedStringArray("Today's Velsa Daily. Front page: the tram line extension, again.")
+lines = PackedStringArray("Today's paper. The front page is about the tram line extension.")
 
 [node name="Shape" type="CollisionShape2D" parent="Newspapers"]
 shape = SubResource("Rect_18x6")

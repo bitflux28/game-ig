@@ -170,8 +170,8 @@ shape = SubResource("Rect_16x8")
 position = Vector2(22, 50)
 script = ExtResource("18_inspectable")
 prompt_offset = Vector2(0, -40)
-lines = PackedStringArray("A framed photo. A boy in a green football kit, holding a cup over his head with both hands.", "Written on the mount: \"Ryan, no. 17, champions 2019\".")
-repeat_lines = PackedStringArray("Ryan, no. 17, champions 2019.")
+lines = PackedStringArray("A framed photo. A boy in a green football kit, holding a cup over his head with both hands.", "Written underneath: \"Ryan, no. 17, champions 2019\".")
+repeat_lines = PackedStringArray("Ryan, number 17, champions 2019.")
 gives_clue = "raul_pin"
 
 [node name="Shape" type="CollisionShape2D" parent="RaulPhoto"]
@@ -181,7 +181,7 @@ shape = SubResource("Rect_18x8")
 position = Vector2(112, 86)
 script = ExtResource("18_inspectable")
 prompt_offset = Vector2(0, -36)
-lines = PackedStringArray("The paper menu, hand-written, taped to the counter since the power cut.", "HONEY at the top, then a line. Coffee 2.20. Tea 1.80. Pastry 1.50. Soup 4.50. In that order.")
+lines = PackedStringArray("The paper menu, hand-written, taped to the counter since the power cut.", "It says HONEY at the top, then coffee 2.20, tea 1.80, pastry 1.50 and soup 4.50.")
 repeat_lines = PackedStringArray("Coffee, tea, pastry, soup.")
 sets_flag = "read_paper_menu"
 
@@ -192,7 +192,7 @@ shape = SubResource("Rect_14x10")
 position = Vector2(110, 50)
 script = ExtResource("18_inspectable")
 prompt_offset = Vector2(0, -30)
-lines = PackedStringArray("Three slices of cinnamon twist and a cake nobody has explained.")
+lines = PackedStringArray("Cinnamon buns and a chocolate cake.")
 
 [node name="Shape" type="CollisionShape2D" parent="Cakes"]
 shape = SubResource("Rect_20x6")
@@ -201,7 +201,7 @@ shape = SubResource("Rect_20x6")
 position = Vector2(41, 50)
 script = ExtResource("18_inspectable")
 prompt_offset = Vector2(0, -40)
-lines = PackedStringArray("A calendar from a tyre shop. Every Tuesday is circled. Nobody knows why, including Ellen.")
+lines = PackedStringArray("A free calendar from a tyre shop.")
 
 [node name="Shape" type="CollisionShape2D" parent="Calendar"]
 shape = SubResource("Rect_10x8")

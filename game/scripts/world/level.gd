@@ -34,6 +34,11 @@ func _ready() -> void:
 
 
 func _place_player(player: Player) -> void:
+	if SceneLoader.pending_position != Vector2.INF:
+		player.global_position = SceneLoader.pending_position
+		SceneLoader.pending_position = Vector2.INF
+		SceneLoader.pending_spawn = ""
+		return
 	var wanted := SceneLoader.pending_spawn
 	SceneLoader.pending_spawn = ""
 	if wanted == "":
@@ -47,12 +52,19 @@ func _place_player(player: Player) -> void:
 	push_warning("%s: no SpawnPoint with id '%s'; Ari stays at the scene's start position." % [name, wanted])
 
 
-## M (gamepad Back) opens the city map whenever Ari is free to walk.
+## M (gamepad Back) opens the city map, Esc (gamepad B) the pause menu,
+## whenever Ari is free to walk.
 func _unhandled_input(event: InputEvent) -> void:
-	if not event.is_action_pressed("map") or not UiStack.is_empty() or SceneLoader.is_busy():
+	var map := event.is_action_pressed("map")
+	var pause := event.is_action_pressed("cancel")
+	if not (map or pause) or not UiStack.is_empty() or SceneLoader.is_busy():
 		return
 	var player := get_tree().get_first_node_in_group("player") as Player
 	if player != null and player.phone_out:
 		return
 	get_viewport().set_input_as_handled()
-	await CityMap.open(self)
+	if map:
+		Audio.sfx("ui_select")
+		await CityMap.open(self)
+	else:
+		await PauseMenu.open(self)

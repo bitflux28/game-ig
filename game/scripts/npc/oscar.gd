@@ -1,6 +1,7 @@
 extends Conversation
-## Oscar Pike, 24, night guard at Harbour Tower on the Quay, just off a double
-## shift. Grew up in Pihlaka, two blocks from Ari's mum. Gives "Ghost at three".
+## Oscar Pike, 24, night guard at Harbour Tower on the Quay. Polite,
+## anxious, says sorry too much (design/03-writing-style.md). Grew up in
+## Pihlaka near Ari's mum. Gives "Ghost at three".
 
 const JOB := "ghost_at_three"
 
@@ -9,32 +10,32 @@ func run(_player: Player) -> void:
 	if not GameState.get_flag("met:Oscar"):
 		GameState.set_flag("met:Oscar")
 		await TextBox.say([
-			"Ari? Ari Kemp, from block 12? It's Oscar. Pike. I used to sit on your mum's stairs. You had a soldering iron. I thought you were a wizard.",
-			"I'm a guard now. Night shift. Studying accountancy between rounds. Don't laugh.",
-			"Every night at three the lobby alarm goes. I run down. Nobody. Nine nights. The company says I'm letting someone in. Or asleep.",
-			"I'm not asleep. Mostly.",
+			"Sorry, are you... are you Ari? Ari Kemp from block 12? It's Oscar. Oscar Pike. I lived in block 14. You won't remember me, I was a lot younger.",
+			"I work here now, nights. Security. Sorry, I've just finished a double shift, I'm not making much sense.",
+			"Can I ask you something? The lobby alarm keeps going off at three in the morning. Every night for nine nights. I go down and there's nobody there.",
+			"My manager thinks I'm letting someone in, or that I'm asleep and making it up. I'm not. I really need this job.",
 		], "Oscar")
 	match job(JOB):
 		"":
-			var pick: int = await TextBox.choose(["I'll find your ghost.", "Sounds like a ghost."], "You do computers. Can you look? Please. I need this job.", "Oscar", 1)
+			var pick: int = await TextBox.choose(["I'll have a look.", "I can't, sorry."], "Is that the kind of thing you could look at? Sorry to ask.", "Oscar", 1)
 			if pick == 0:
 				JobData.advance_to(JOB, "accepted")
-				await TextBox.say(["Thirty. The manager put up a reward for \"whoever explains it\". He meant me, I think, as in fired. Facilities wifi is open, by the way. I've told them. Twice."], "Oscar")
+				await TextBox.say(["Thank you. Really. The manager said there's thirty euros for whoever works it out. The building's facilities wifi is open, by the way. I've told them about that. Twice."], "Oscar")
 			else:
-				await TextBox.say(["It's not funny at three in the morning. It's a bit funny now."], "Oscar")
+				await TextBox.say(["No, that's fine. Sorry. I'll figure something out."], "Oscar")
 		"accepted", "opened", "logged_in":
 			if GameState.has_clue("alarm_hours"):
-				await TextBox.say(["Armed eleven to six, yeah. And it always goes at three. What moves at three?"], "Oscar")
+				await TextBox.say(["The alarm's set from eleven to six. And it's always just after three. Is something going on at three? Sorry, you probably know that already."], "Oscar")
 			else:
-				await TextBox.say(["The alarm panel's on the facilities network too. Everything is. Even the coffee machine."], "Oscar")
+				await TextBox.say(["The alarm panel is on the facilities network as well, I think. Most things here are. Sorry, I don't really know how it works."], "Oscar")
 		"fixed":
 			var job_data := load("res://data/jobs/%s.tres" % JOB) as JobData
 			GameState.earn(job_data.pay_cents)
 			JobData.advance_to(JOB, "paid")
 			await TextBox.say([
-				"The ROBOT? Dustin? I talk to Dustin! I gave him a name!",
-				"Nine nights. It was the robot. Thirty, from the manager, and he has to say sorry in writing. I'm framing it.",
-				"Say hi to your mum. She used to give me biscuits for sitting quietly.",
+				"The cleaning robot? It was the robot the whole time? I say hello to that robot every night.",
+				"Here's the thirty. I'm going to show my manager the schedule. Thank you, Ari. I mean it.",
+				"Say hello to your mum from me. She used to give me biscuits when I sat on your stairs.",
 			], "Oscar")
 		"paid":
-			await TextBox.say(["No ghosts since. Dustin cleans at nine now. I wave."], "Oscar")
+			await TextBox.say(["No alarms since. The robot cleans at nine now. Thank you again."], "Oscar")

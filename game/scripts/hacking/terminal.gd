@@ -117,6 +117,7 @@ func _build() -> void:
 	_line.add_theme_stylebox_override("normal", empty)
 	_line.add_theme_stylebox_override("focus", empty)
 	_line.text_submitted.connect(_on_submit)
+	_line.text_changed.connect(func(_t: String) -> void: Audio.sfx("key_click", -4.0, 0.15))
 	# keep typing after Enter (by default a LineEdit stops editing on submit)
 	_line.keep_editing_on_text_submit = true
 	add_child(_line)

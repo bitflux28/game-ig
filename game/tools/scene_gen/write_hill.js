@@ -43,31 +43,31 @@ for (const [n, x, y] of [['BirchA', 40, 60], ['BirchB', 160, 84], ['BirchC', 70,
 K.prop('CableDrum', 'props/cable_drum', 620, 86, [-10, -17], [16, 4], [0, -2]);
 K.person('Gary', 'gary_sheet', 690, 104, 0, 24, 'gary');
 K.person('DogLady', 'doglady_sheet', 842, 112, 9, 13, { speaker: 'Mrs Moss', lines: [
-  'Morning. Rocky growls at the exchange. Every day, same spot. Dogs know things.', 'Or he\'s an idiot. Both, probably. Come on, Rocky.'], repeat: ['Rocky still doesn\'t like the exchange.'] });
+  'Morning. Don\'t mind Rocky, he barks at the exchange every time we come past. I don\'t know what it is about it.', 'Come on, Rocky.'], repeat: ['Come on, Rocky, leave it.'] });
 K.prop('Terrier', 'characters/terrier_sheet', 856, 114, [-6, -9], null, null, { hframes: 2, script: S.res('Script', 'res://scripts/npc/ambient_idle.gd') });
 S.node('Scheduled', 'Node', 'YSort/Terrier', { script: S.res('Script', 'res://scripts/world/scheduled.gd'), from_hour: 9, to_hour: 13 });
 K.walkers([['walker_umbrella', 60, 900, 18], ['walker_hood', 200, 760, 26]]);
 K.tram('Tram4', 'line4', 160, 6);
 
 S.node('Doors', 'Node2D', '.');
-S.inspect('ExchangeGate', 'Doors', 424, 118, 18, 8, ['The gate in the hoarding: a padlock, a chain, a sign. SITE CLOSED. KALDMAA SECURITY PATROLS THIS SITE.',
-  'Through the gap: the exchange\'s front steps, a drift of dead leaves against the door, the word TELEPHONE cut into the lintel.', 'Ari\'s hands are in their pockets. Ari didn\'t put them there.'],
-  { prompt: [0, -42], repeat: ['SITE CLOSED. The leaves on the steps.'] });
-S.inspect('HoardingLook', 'Doors', 340, 118, 40, 8, ['EXCHANGE LOFTS. 2028. Glass towers printed on plywood, taller than anything on the hill.', 'Someone has written under it, in marker: AND WHERE DO THE OLD PHONES GO.'], { prompt: [0, -42], repeat: ['EXCHANGE LOFTS. 2028.'] });
-S.inspect('PayphoneLook', 'Doors', 580, 110, 14, 8, ['A payphone. Who still keeps payphones?', 'The city, apparently. Coins or card. The receiver is cold and smells of rain.',
-  'Ari puts it back on the hook carefully, like it might mind.'], { prompt: [0, -44], repeat: ['The payphone outside the exchange. Ari doesn\'t pick it up.'] });
-S.inspect('VaultLook', 'Doors', 598, 82, 20, 8, ['A cable vault hatch, chained. Under it: the tunnels that carried every phone line in the city, once.', 'The chain is new. The padlock is newer.'], { prompt: [0, -28], repeat: ['A new padlock on an old hatch.'] });
-S.inspect('TowerLook', 'Doors', 96, 98, 20, 8, ['The relay tower. As a kid Ari could see its red lights from the bedroom window in Pihlaka.', 'Mr Reed said it talked to Helsinki. It talks to a phone company in Helsinki now.'], { prompt: [0, -40], repeat: ['Red lights, slow, like breathing.'] });
-S.door('HutDoor', 'Doors', 200, 100, 16, 10, { locked: ['TELECOM SERVICE. Rust on the hinges, a new lock.'], prompt: [0, -36] });
-S.door('AnnexDoor', 'Doors', 712, 100, 16, 10, { locked: ['Annex B. A badge reader. Gary is the badge reader, mostly.'], prompt: [0, -36] });
+S.inspect('ExchangeGate', 'Doors', 424, 118, 18, 8, ['The gate in the fence is padlocked. A sign says SITE CLOSED. KALDMAA SECURITY PATROLS THIS SITE.',
+  'Through the gap Ari can see the front steps of the exchange, covered in dead leaves.'],
+  { prompt: [0, -42], repeat: ['The locked gate.'] });
+S.inspect('HoardingLook', 'Doors', 340, 118, 40, 8, ['The developer\'s fence, with pictures of glass towers printed on it. EXCHANGE LOFTS, 2028.', 'Someone has written on it in black marker: SHE WAS 19.'], { prompt: [0, -42], repeat: ['SHE WAS 19.'] });
+S.node('PayphoneLook', 'Area2D', 'Doors', { position: S.V(580, 110), script: S.res('Script', 'res://scripts/world/payphone.gd'), prompt_offset: S.V(0, -44) });
+S.node('Shape', 'CollisionShape2D', 'Doors/PayphoneLook', { shape: S.rect(14, 8) });
+S.inspect('VaultLook', 'Doors', 598, 82, 20, 8, ['A hatch into the cable tunnels under the hill. It has a new chain and padlock on it.'], { prompt: [0, -28], repeat: ['The locked hatch.'] });
+S.inspect('TowerLook', 'Doors', 96, 98, 20, 8, ['The radio tower. When Ari was small they could see its red lights from their bedroom window in Pihlaka.'], { prompt: [0, -40], repeat: ['The radio tower.'] });
+S.door('HutDoor', 'Doors', 200, 100, 16, 10, { locked: ['TELECOM SERVICE. Locked.'], prompt: [0, -36] });
+S.door('AnnexDoor', 'Doors', 712, 100, 16, 10, { locked: ['Annex B. There\'s a badge reader on the door.'], prompt: [0, -36] });
 K.stop('TramStop', 'Doors', 240, ['Line 4: Telephone Hill. To Market Square and Kaaru; to Pihlaka.'],
   ['Market Square|res://scenes/world/turuplats.tscn|from_tram|8', 'Kaaru (Ropewalk)|res://scenes/world/kaaru_street.tscn|from_tram|14', 'Pihlaka (end of the line)|res://scenes/world/pihlaka.tscn|from_tram|11']);
 K.stop('BusStop', 'Doors', 880, ['Bus 17, back road: Telephone Hill \u2013 allotments \u2013 Pihlaka.'],
   ['Pihlaka (Bus 17)|res://scenes/world/pihlaka.tscn|from_bus|20'],
-  ['The 17 comes round the corner like it\'s surprised to see anyone. The driver doesn\'t look up.', 'Twenty minutes down the back road. Allotments, a fence, the lights of Pihlaka coming up like a held breath let go.']);
+  ['The 17 takes twenty minutes down the back road to Pihlaka. Ari is the only passenger.']);
 S.spawn('FromTram', '.', 240, 116, 'from_tram');
 S.spawn('FromBus', '.', 880, 116, 'from_bus');
-K.arrival('arrived:telefonimagi', ['Telephone Hill. Ari hasn\'t been up here in eight years.', 'The hill is smaller than it was. The exchange is bigger.']);
+K.arrival('arrived:telefonimagi', ['Telephone Hill. Ari hasn\'t been up here since the fire.']);
 
 S.node('Hack', 'Node2D', 'Lights/LampEast', { script: K.H('hack_streetlight'), label: K.Q('Streetlight'), subtitle: K.Q('Valo LN-2 light node'), box: K.R2(-9, -22, 10, 6),
   device_id: K.Q('light50'), ssid: K.Q('lightnode-50'), network: K.Q('open'), ip: K.Q('172.16.50.1'), ports: S.lines(['8080/tcp  maintenance api (no auth: maintenance mode on)']) });
@@ -82,7 +82,7 @@ K.hack('SiteCamera', 'Hacks', 520, 68, { label: 'Site camera, Exchange Lofts', s
   page_clues: { '/timelapse/12-17': 'battery_door' } });
 K.hack('AnnexCamera', 'Hacks', 766, 66, { label: 'Camera, Annex B', subtitle: 'Ostro C6 camera, private', box: K.R2(-6, -4, 12, 8),
   device_id: 'annex_cam', ssid: 'ANNEX-B-SEC', network: 'wpa2', wifi_key_clue: 'never', ip: '10.31.0.6' });
-K.hack('PayphoneDevice', 'Hacks', 580, 86, { label: 'Payphone', subtitle: 'city payphone, copper line. no wifi, no app, no log to reach.', box: K.R2(-6, -14, 12, 16) });
+K.hack('PayphoneDevice', 'Hacks', 580, 86, { label: 'Payphone', subtitle: 'city payphone, copper line. Nothing to connect to.', box: K.R2(-6, -14, 12, 16) });
 
 S.walls('Walls', [
   ['BehindHutExchange', 376, 44, 368, 88], ['BehindAnnex', 720, 44, 160, 88], ['AlleyBack', 600, 22, 80, 44], ['YardBack', 96, 4, 192, 8],

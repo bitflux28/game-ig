@@ -6,7 +6,7 @@
 script = ExtResource("1_clue")
 id = "vertia_default"
 title = "Vertia service login"
-text = "Vertia's status page says it out loud: the service password is the unit's serial number, from the label. Which is stuck to the box. In a public stairwell."
+text = "Vertia's status page says the service password is the unit's serial number. The serial is on the label on the box."
 answer_label = "Vertia service login (the serial)"
 answer = "vertia:service LM3-0451-77"
 tags = PackedStringArray("login")

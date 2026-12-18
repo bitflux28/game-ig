@@ -27,6 +27,7 @@ func _process(delta: float) -> void:
 		if _wait <= 0.0:
 			_running = true
 			visible = true
+			Audio.sfx("tram_pass", -9.0, 0.05)
 			flip_h = _dir < 0.0
 			for child in get_children():
 				if child is Sprite2D:

@@ -114,22 +114,22 @@ S.node('Glow', 'Sprite2D', 'YSort/Tram4', { texture: S.res('Texture2D', 'res://a
 S.node('Doors', 'Node2D', '.');
 S.door('Block12', 'Doors', 312, 100, 16, 10, { scene: 'res://scenes/interiors/mum_flat.tscn', spawn: 'from_street', prompt: [0, -36] });
 const door = (name, x, y, locked, prompt) => S.door(name, 'Doors', x, y, 16, 10, { locked, prompt: [0, prompt || -36] });
-door('Centre', 72, 100, ['Pihlaka Centre. A supermarket, a shoe repair, a shop that only sells phone cases.', 'Ari bought a first soldering iron in there, from a shop that isn\'t there any more.']);
-door('Pharmacy', 168, 100, ['The pharmacy. A queue of people who all know each other\'s prescriptions.']);
-door('School', 488, 44, ['Pihlaka School No. 2. Ari\'s school. Locked; it\'s the holidays.', 'The same chipped step. Ari\'s knees remember it before Ari does.'], -38);
-door('Block14', 616, 100, ['Block 14. On one letterbox, in a pharmacist\'s neat capitals: REED, M. & A. - FLAT 31.']);
-door('Block16', 840, 100, ['Block 16. Somebody\'s dog barks at the door every time anyone passes. Every single time.']);
-door('Garages', 752, 100, ['Lock-up garages. One has a hand-painted sign: RADIO REPAIR - ASK AT 14/31.', 'The paint is very old.']);
+door('Centre', 72, 100, ['Pihlaka Centre. A supermarket, a shoe repair place and a phone case shop.', 'Ari bought their first soldering iron here, from a shop that has since closed.']);
+door('Pharmacy', 168, 100, ['The pharmacy. There\'s a queue inside.']);
+door('School', 488, 44, ['Pihlaka School No. 2, Ari\'s old school. It\'s locked for the holidays.'], -38);
+door('Block14', 616, 100, ['Block 14. One of the letterboxes says REED, M. & A. - FLAT 31.']);
+door('Block16', 840, 100, ['Block 16. A dog is barking somewhere inside.']);
+door('Garages', 752, 100, ['Lock-up garages. One has an old painted sign: RADIO REPAIR - ASK AT 14/31.', 'That was Mr Reed\'s.']);
 S.inspect('LiftLabel', 'Doors', 328, 98, 12, 8, ['The lift\'s controller, in a grey box in the entrance of block 12. A yellow sticker on it:',
-  'VERTIA LM-3 \u00b7 serial LM3-0451-77 \u00b7 wifi LIFT12-VERTIA \u00b7 key: 7Q4M-29XA-L1F7.', 'Printed on the outside. In a public stairwell. Ari reads it twice anyway.'],
+  'VERTIA LM-3 \u00b7 serial LM3-0451-77 \u00b7 wifi LIFT12-VERTIA \u00b7 key: 7Q4M-29XA-L1F7.', 'The wifi key is printed right there on the outside, in a public stairwell.'],
   { prompt: [0, -36], clue: 'block12_lift_label', repeat: ['LIFT12-VERTIA, key on the sticker. Serial LM3-0451-77.'] });
-S.inspect('MosaicLook', 'Doors', 488, 76, 40, 8, ['The mosaic on the school wall: a sun, a rocket, and two workers stringing a telephone wire between poles.', 'Ari used to stand on the bench to touch the wire. Mr Reed said it was made of real copper. It isn\'t.'],
-  { prompt: [0, -46], repeat: ['The telephone wire, in tiles. Not real copper.'] });
-S.inspect('Playground', 'Doors', 432, 96, 30, 8, ['The swings. The chains are new; the frame is the same one.', 'At fifteen this was where you waited for Mr Reed to come down with a box of broken radios.'], { prompt: [0, -38], repeat: ['The swings.'] });
+S.inspect('MosaicLook', 'Doors', 488, 76, 40, 8, ['A mosaic on the school wall: two workers putting up a telephone wire between poles.', 'Mr Reed used to tell the kids the wire in it was real copper. It isn\'t.'],
+  { prompt: [0, -46], repeat: ['The mosaic of the telephone workers.'] });
+S.inspect('Playground', 'Doors', 432, 96, 30, 8, ['The swings. Ari used to wait here for Mr Reed to come down with a box of broken radios.'], { prompt: [0, -38], repeat: ['The swings.'] });
 S.node('BusStop', 'Area2D', 'Doors', { position: V(800, 128), script: S.res('Script', 'res://scripts/world/tram_stop.gd'), prompt_offset: V(0, -44),
-  sign_lines: lines(['Bus 17: Pihlaka \u2013 Telephone Hill (back road). Every 40 minutes, roughly. Ari hasn\'t taken it in eight years.']),
+  sign_lines: lines(['Bus 17: Pihlaka \u2013 Telephone Hill, by the back road. Every 40 minutes.']),
   stops: lines(['Telephone Hill (Bus 17)|res://scenes/world/telefonimagi.tscn|from_bus|20']),
-  ride_lines: lines(['The 17 is late, and then it isn\'t. Ari gets on before deciding to.', 'Up the back road: the allotments, the old fence, the red lights of the tower getting bigger in the window.']) });
+  ride_lines: lines(['The bus goes up the back road, past the allotments.', 'Ari watches the red lights on the radio tower get closer.']) });
 S.node('Shape', 'CollisionShape2D', 'Doors/BusStop', { shape: S.rect(20, 8) });
 S.spawn('FromBus', '.', 800, 120, 'from_bus');
 S.node('TramStop', 'Area2D', 'Doors', { position: V(80, 127), script: S.res('Script', 'res://scripts/world/tram_stop.gd'), prompt_offset: V(0, -40),

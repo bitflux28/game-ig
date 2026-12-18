@@ -76,7 +76,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	get_viewport().set_input_as_handled()
 	if not GameState.has_item("phone"):
-		TextBox.say(["The phone's not on Ari. Still on the floor at home, probably."])
+		TextBox.say(["Ari doesn't have the phone. It's still at home."])
 		return
 	_show(player)
 
@@ -123,12 +123,14 @@ func _show(player: Player) -> void:
 			best = d
 			_target = i
 	_action = 0
+	Audio.sfx("ui_select")
 	_overlay.visible = true
 	_hint.visible = true
 	_refresh()
 
 
 func _hide() -> void:
+	Audio.sfx("ui_back")
 	_open = false
 	_overlay.visible = false
 	_panel.visible = false

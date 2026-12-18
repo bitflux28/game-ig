@@ -51,29 +51,28 @@ K.prop('YachtB', 'props/yacht', 700, 266, [-36, -30], null);
 K.prop('Motorboat', 'props/motorboat', 420, 258, [-20, -20], null);
 K.prop('MotorboatB', 'props/motorboat', 900, 262, [-20, -20], null);
 K.person('Oscar', 'oscar_sheet', 622, 104, 0, 24, 'oscar');
-K.person('Rose', 'rose_sheet', 712, 106, 0, 24, { speaker: 'Rose', lines: ['Morning, love. I do Harbour Tower, floors one to nine. The robot does the lobby.',
-  'Well. The robot does the lobby at three in the morning and screams the place down. I do the lobby again at seven.'], repeat: ['The robot. Don\'t get me started on the robot.'] });
-K.person('Diner', 'walker_bag', 92, 104, 11, 15, { speaker: 'A woman with a shopping bag', lines: ['Sadam does a fish soup for nineteen euros. Nineteen! My mother made it for nothing and it was better.'], repeat: ['Nineteen euros.'] });
+K.person('Rose', 'rose_sheet', 712, 106, 0, 24, { speaker: 'Rose', lines: ['Morning, love. I clean Harbour Tower, floors one to nine. There\'s a robot that\'s meant to do the lobby, but I end up doing it again after it anyway.'], repeat: ['Morning, love.'] });
+K.person('Diner', 'walker_bag', 92, 104, 11, 15, { speaker: 'A woman with a shopping bag', lines: ['Have you seen the prices in there? Nineteen euros for a fish soup.'], repeat: ['Nineteen euros!'] });
 K.walkers([['walker_umbrella', 30, 930, 20], ['walker_bag', 100, 860, 24], ['walker_hood', 300, 900, 28]]);
 K.tram('Tram2', 'line2', 160, 8);
 
 S.node('Doors', 'Node2D', '.');
-S.door('SadamDoor', 'Doors', 56, 100, 16, 10, { locked: ['Sadam. Opens at noon. Through the glass: white tablecloths, a lobster tank, the lobsters looking out.'], prompt: [0, -36] });
-S.door('KaldmaaDoor', 'Doors', 280, 100, 16, 10, { locked: ['KALDMAA DEVELOPMENT. Reception, a badge gate, a scale model of Telephone Hill under glass with the exchange as glass towers.', 'Ari looks at the model for a while. The battery room is a gym.'], prompt: [0, -36] });
-S.door('TowerDoor', 'Doors', 648, 100, 16, 10, { locked: ['Harbour Tower. Revolving door, badge only. Through it: a lobby, a plant, and a small round robot asleep behind the plant.'], prompt: [0, -36] });
-S.inspect('SculptureLook', 'Doors', 480, 82, 26, 8, ['A steel loop, twisted once. The plaque says CONNECTION, 2019, gift of Kaldmaa Development.', 'Somebody has hung a bike lock on it like a love padlock.'], { prompt: [0, -46], repeat: ['CONNECTION, 2019.'] });
-S.inspect('WaterLook', 'Doors', 420, 226, 60, 8, ['The marina. Halyards ringing against masts, all slightly out of time.', 'You can see the old town from here, on its hill across the bay, lit up for nobody.'], { prompt: [0, -30], repeat: ['Halyards, ringing.'] });
+S.door('SadamDoor', 'Doors', 56, 100, 16, 10, { locked: ['Sadam, the restaurant. It opens at noon.'], prompt: [0, -36] });
+S.door('KaldmaaDoor', 'Doors', 280, 100, 16, 10, { locked: ['KALDMAA DEVELOPMENT. Through the glass there\'s a model of Telephone Hill, with the exchange turned into glass towers.', 'Where the battery room was, the model has a gym.'], prompt: [0, -36] });
+S.door('TowerDoor', 'Doors', 648, 100, 16, 10, { locked: ['Harbour Tower. The door needs a staff badge. There\'s a small cleaning robot in the lobby.'], prompt: [0, -36] });
+S.inspect('SculptureLook', 'Doors', 480, 82, 26, 8, ['A steel sculpture. The plaque says CONNECTION, 2019, gift of Kaldmaa Development.'], { prompt: [0, -46], repeat: ['CONNECTION, 2019.'] });
+S.inspect('WaterLook', 'Doors', 420, 226, 60, 8, ['The marina. The ropes on the boats knock against the masts in the wind.', 'Across the bay you can see the old town.'], { prompt: [0, -30], repeat: ['The marina.'] });
 K.stop('TramStop', 'Doors', 460, ['Line 2: the Quay, end of the line. To Kolde and Market Square.'],
   ['Kolde|res://scenes/world/kolde.tscn|from_tram|6', 'Market Square|res://scenes/world/turuplats.tscn|from_tram|15']);
 S.spawn('FromTram', '.', 460, 116, 'from_tram');
 K.edge('ToKolde', 954, 'res://scenes/world/kolde.tscn', 'from_quay');
 S.spawn('FromKolde', '.', 930, 112, 'from_kolde', 2, true);
-K.arrival('arrived:the_quay', ['The Quay. Everything here is clean, and lit, and watching.']);
+K.arrival('arrived:the_quay', ['The Quay. New offices, and cameras everywhere.']);
 
 S.node('Hacks', 'Node2D', '.');
 const FAC = { ssid: 'HT-FACILITIES', network: 'open' };
 K.hack('CleaningRobot', 'Hacks', 598, 88, Object.assign({ script: 'hack_robot', label: 'Cleaning robot, Harbour Tower lobby', subtitle: 'Polaris R2 floor robot', box: K.R2(-7, -5, 14, 8),
-  device_id: 'polaris', ip: '10.50.0.31', job_id: 'ghost_at_three', ports: ['8080/tcp http  local api (no auth)', '(it\'s called DUSTIN. someone named it.)'] }, FAC));
+  device_id: 'polaris', ip: '10.50.0.31', job_id: 'ghost_at_three', ports: ['8080/tcp http  local api (no auth)'] }, FAC));
 K.hack('AlarmPanelDevice', 'Hacks', 705, 76, Object.assign({ label: 'Alarm panel, Harbour Tower', subtitle: 'Securo IP-8 intruder alarm', box: K.R2(-15, -7, 30, 14),
   device_id: 'securo', ip: '10.50.0.10', ports: ['80/tcp   http   status (read-only, no login)', '443/tcp  https  admin (login)'],
   web: { '/': 'Securo IP-8. Harbour Tower. Status page: /status (read-only).', '/status': 'Zone LOBBY (motion): armed 23:00-06:00 daily.\nLast alarms: 03:02 03:01 03:04 03:02 03:03 03:02 03:01 03:05 03:02\nAll acknowledged by: O. PIKE' },
@@ -84,8 +83,8 @@ K.hack('GarageBarrier', 'Hacks', 836, 100, { label: 'Garage barrier', subtitle: 
   file_clues: { 'plates.log': 'daniel_car' } });
 K.hack('MarinaCam', 'Hacks', 600, 190, { label: 'Marina webcam', subtitle: 'tourist board webcam', box: K.R2(-5, -5, 10, 10),
   device_id: 'marinacam', ssid: 'MARINA-CAM', network: 'open', ip: '10.61.0.3', ports: ['80/tcp   http  /live (public)'],
-  web: { '/': 'Uus-Sadam marina, live! /live', '/live': 'Two swans. A man fishing off the end of pontoon C.\nThe man fishing is there every day. He has never caught anything. The webcam has 41 regular viewers.' } });
-K.hack('KaldmaaWifi', 'Hacks', 300, 70, { label: 'Kaldmaa office network', subtitle: 'WPA2-Enterprise: everyone their own login. Done properly.', box: K.R2(-6, -4, 12, 8),
+  web: { '/': 'Uus-Sadam marina, live! /live', '/live': 'Two swans, and a man fishing off the end of pontoon C.' } });
+K.hack('KaldmaaWifi', 'Hacks', 300, 70, { label: 'Kaldmaa office network', subtitle: 'WPA2-Enterprise, with a separate login for each person. No way in.', box: K.R2(-6, -4, 12, 8),
   device_id: 'kaldmaa_corp', ssid: 'KALDMAA-CORP', network: 'wpa2', wifi_key_clue: 'never', ip: '10.80.0.1' });
 
 S.walls('Walls', [

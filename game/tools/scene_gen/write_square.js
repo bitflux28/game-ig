@@ -117,16 +117,16 @@ person('Georgie', 'gosha_sheet', 778, 104, 9, 20);
 // ---------------------------------------------------------------- doors, talk, things to read
 S.node('Doors', 'Node2D', '.');
 const door = (name, x, y, locked, prompt) => S.door(name, 'Doors', x, y, 16, 10, { locked, prompt: [0, prompt || -36] });
-door('Elektra', 104, 100, ['ELEKTRA. Forty phones in rows, all switched on, all playing the same advert.', 'Ari doesn\'t go in. Ari has opinions about Elektra.']);
-door('Records', 200, 100, ['Closed. A card in the window: "Back at 12. Probably."']);
-door('Bank', 296, 100, ['The bank. A queue, a number machine, a plant nobody waters.']);
-door('Library', 488, 52, ['Central Library. Closed this morning for "stocktaking".', 'Through the glass: the public terminals, under dust sheets like furniture in an empty flat.'], -38);
-door('KolmKassi', 680, 100, ['Kolm Kassi. Three Cats. There are no cats.', 'Closed until three. Dora is outside anyway. Dora is always outside.']);
-door('OldPcs', 755, 104, ['OLD PCS, down the steps. A sign on the door: BACK IN 5 MIN.', 'It has said that since 2011. Georgie is standing right there.']);
-door('OldPcsFlats', 808, 100, ['Flats above Old PCs. Six names, two of them Georgie\'s relatives.']);
+door('Elektra', 104, 100, ['ELEKTRA, the phone shop. Rows of phones in the window, all playing the same advert.']);
+door('Records', 200, 100, ['Closed. A card in the window says "Back at 12".']);
+door('Bank', 296, 100, ['The bank. There\'s a queue inside.']);
+door('Library', 488, 52, ['The central library. It\'s closed this morning for stocktaking.', 'The public computers inside have sheets over them.'], -38);
+door('KolmKassi', 680, 100, ['Kolm Kassi, the Three Cats bar. It opens at three.']);
+door('OldPcs', 755, 104, ['Old PCs, down the steps. The sign on the door says BACK IN 5 MIN.', 'Georgie is standing just outside.']);
+door('OldPcsFlats', 808, 100, ['The flats above Old PCs.']);
 door('Turu7', 888, 100, ['7 Market Square. NO ADVERTS on the letterbox, in four languages.']);
-S.inspect('StatueLook', 'Doors', 488, 86, 18, 8, ['A worker in green bronze, holding a coil of cable over his head like a trophy.', 'The plaque: "To the builders of the city telephone network, 1964."', 'Somebody has put a traffic cone on his head. Somebody always does.'], { prompt: [0, -52], repeat: ['The cable man. Still wearing the cone.'] });
-S.inspect('StallLook', 'Doors', 430, 90, 40, 8, ['Market stalls, shut. Crates of apples under a tarp, the awning dripping.', 'On Saturdays this square smells of smoked fish and nobody can hear anything.'], { prompt: [0, -40], repeat: ['Apples under a tarp.'] });
+S.inspect('StatueLook', 'Doors', 488, 86, 18, 8, ['A bronze statue of a worker holding up a coil of cable.', 'The plaque says: "To the builders of the city telephone network, 1964."', 'Someone has put a traffic cone on his head.'], { prompt: [0, -52], repeat: ['The statue, with the cone on.'] });
+S.inspect('StallLook', 'Doors', 430, 90, 40, 8, ['The market stalls are shut. There are crates of apples under a tarp.'], { prompt: [0, -40], repeat: ['The closed stalls.'] });
 S.node('DoraTalk', 'Area2D', '.', { position: V(656, 110), script: S.res('Script', 'res://scripts/npc/dora.gd'), prompt_offset: V(0, -38) });
 S.node('Shape', 'CollisionShape2D', 'DoraTalk', { shape: S.rect(20, 10) });
 S.schedule('DoraTalk', 10, 24);
@@ -154,7 +154,7 @@ S.node('Hacks', 'Node2D', '.');
 const FREE = { ssid: Q('TURUPLATS-FREE'), network: Q('open') };
 S.node('FreeWifi', 'Node2D', 'Hacks', Object.assign({ position: V(214, 70), script: H('hackable'), label: Q('Free wifi access point'), subtitle: Q('Ostro AP-2, city free wifi'), box: R2(-4, -3, 8, 6),
   device_id: Q('ap_turu'), ip: Q('10.7.0.1'), ports: LINES(['80/tcp   http   welcome page', '(client isolation: OFF. every phone on this network can see every other.)']),
-  has_web: 'true', web_pages: DICT({ '/': 'Welcome to Turuplats Free WiFi!\nBy connecting you accept the terms at /terms.', '/terms': 'Terms of use, 41 pages.\n(Ari scrolls to the bottom. Page 38: "the City may display content supplied by partners on public screens". That\'s the big screen.)' }) }, FREE));
+  has_web: 'true', web_pages: DICT({ '/': 'Welcome to Turuplats Free WiFi!\nBy connecting you accept the terms at /terms.', '/terms': 'Terms of use, 41 pages.\n(On page 38: "the City may display content supplied by partners on public screens". That must mean the big screen.)' }) }, FREE));
 S.node('SquareScreen', 'Node2D', 'Hacks', Object.assign({ position: V(584, 56), script: H('hack_signage'), label: Q('Big screen, Market Square'), subtitle: Q('Signa DS-40 display player'), box: R2(-25, -12, 50, 24),
   device_id: Q('signa_turu'), ip: Q('10.7.0.40'), ports: LINES(['80/tcp   http   Signa player 3.2 (status)', '445/tcp  smb    share "content": guest read + WRITE']),
   has_web: 'true', web_pages: DICT({ '/': 'Signa DS-40. Playing: playlist.m3u (4 slots, 15 s each).\nContent comes from the share \\\\10.7.0.40\\content. Guests welcome.' }),

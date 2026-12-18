@@ -15,7 +15,7 @@ func shell_command(term: Terminal, cmd: String, argv: Array) -> bool:
 			var arg: String = argv[1] if argv.size() > 1 else ""
 			if arg == "off" or arg == "flicker":
 				term.println("lights %s: ..." % arg)
-				term.println("Ari's thumb stops over Enter. Aircraft fly by these. Ari deletes the line.", Terminal.NOTED)
+				term.println("Ari stops. Planes need these lights. Ari deletes the command.", Terminal.NOTED)
 				return true
 			term.println("  obstruction lights: 3 levels, red, flashing 40/min. lamp hours 27 941. all OK.")
 			term.println("  (lights off | flicker  -- maintenance only)")

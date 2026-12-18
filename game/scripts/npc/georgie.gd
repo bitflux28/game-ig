@@ -1,34 +1,37 @@
 extends Conversation
-## George "Georgie" Bell, Old PCs, the basement shop off Market Square. Buys
-## dead people's computers, says he never reads the drives. Says it often.
+## George "Georgie" Bell, Old PCs, the basement shop off Market Square.
+## Nervous, over-explains, repeats himself (design/03-writing-style.md).
 ## If Ari knows his laptop wrote CLOSED FOREVER, he talks.
+
 
 func run(_player: Player) -> void:
 	if not GameState.get_flag("met:Georgie"):
 		GameState.set_flag("met:Georgie")
 		await TextBox.say([
-			"Edwin's kid. Not a kid. Edwin's... whatever you are. Come down sometime, I've got a box of hard drives. Estates.",
-			"Wiped. All wiped. I never read them. Never.",
-			"I say that a lot because people ask a lot.",
+			"Oh, hello. You work for Edwin, don't you? I've seen you. I've got a lot of old hard drives in at the moment, if you ever need parts. From house clearances, mostly.",
+			"They're all wiped, by the way. I wipe them. I don't look at what's on them. People always ask, so I just say it now.",
 		], "Georgie")
 		return
 	if GameState.has_clue("screen_uploader") and not GameState.get_flag("georgie_confessed"):
 		GameState.set_flag("georgie_confessed")
 		await TextBox.say([
-			["Ari", "GEORGIE-T420. Two fourteen this morning. The square's screen."],
-			"...",
-			"She banned me. One week. For a joke about her mojitos. I've been drinking in that room since it was a shoe shop.",
-			"The share was open! Read and write, for guests. I didn't hack anything. I just... wrote.",
+			["Ari", "Your laptop put CLOSED FOREVER on the square's screen. Two fourteen this morning."],
+			"Ah.",
+			"Look, Dora banned me for a week, all right? Over one joke. I've been drinking in that bar since before it was hers.",
+			"And the folder was open. Anyone on the free wifi could write to it. I didn't break anything. I just put a picture in it. It was a stupid thing to do. I know that.",
 		], "Georgie")
-		var pick: int = await TextBox.choose(["I won't tell her.", "Tell her yourself."], "You won't tell her. Will you.", "Georgie", 1)
+		var pick: int = await TextBox.choose(["I won't tell her.", "Tell her yourself."], "You're not going to tell her, are you?", "Georgie", 1)
 		GameState.set_flag("georgie_asked_secret", pick == 0)
-		await TextBox.say(["A gentleman." if pick == 0 else "Ha. Easier to fight the council."], "Georgie")
+		if pick == 0:
+			await TextBox.say(["Thank you. Really. Thank you."], "Georgie")
+		else:
+			await TextBox.say(["Yes. I probably should. I probably won't, though."], "Georgie")
 		return
 	match JobData.state_of("closed_forever"):
 		"paid":
 			if GameState.get_flag("told_dora_georgie"):
-				await TextBox.say(["A month. A MONTH. You've got a big mouth for someone so quiet."], "Georgie")
+				await TextBox.say(["She's banned me for a month. A month. You could have kept that to yourself, you know."], "Georgie")
 			else:
-				await TextBox.say(["The screen says open again. Shame. Good letters, those were."], "Georgie")
+				await TextBox.say(["The screen's back to normal, then. Good. Good."], "Georgie")
 		_:
-			await TextBox.say(["Hard drives, two euros. Wiped. I never read them."], "Georgie")
+			await TextBox.say(["Hard drives are two euros each. All wiped. I don't look at them."], "Georgie")

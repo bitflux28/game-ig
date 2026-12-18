@@ -105,12 +105,14 @@ func _on_item_added(item: ItemData, count: int) -> void:
 func _open() -> void:
 	_selected = 0
 	_page = Page.POCKETS
+	Audio.sfx("ui_select")
 	_panel.visible = true
 	UiStack.push(self)
 	_refresh()
 
 
 func _close() -> void:
+	Audio.sfx("ui_back")
 	_panel.visible = false
 	UiStack.pop(self)
 

@@ -163,6 +163,35 @@ Once the message arrives: find out who sent it. Underneath: find out whether the
 
 ## Task 5: The main story
 
+### Revised 2026-12-18: Lisa died (this version replaces the older one wherever they disagree)
+
+The user asked for a sadder story. The spine below changes; the cast, places and the four endings stay, adjusted.
+
+- **The fire, 14 December, eight years ago.** Daniel had been charging grey-import phones in the battery room. Ari was drunk and asleep on the sofa in the main room. Lisa found the fire, woke Ari, got them outside, and went back in because she thought Daniel was still upstairs. He wasn't. He had already gone out the back with a box of phones.
+- **Ari** called the ambulance from the payphone outside the exchange. Then Ari got on the last Line 4 tram and went home. Ari has told themself for eight years that they left at nine, before any of it.
+- **Lisa** was carried out by the fire service. She died in hospital three days later, on 17 December. She was nineteen.
+- At 22:51 that night, from inside the building, Lisa called Ari. Ari didn't pick up. The voicemail (41 seconds) is on the dead laptop, in a folder called "old". Ari has never played it.
+- **The official report (VP-0471)** says one person was in the building: a young woman who had gone in alone. Vera's story, agreed the next morning. Reed deleted their keycard entries from the access log and accepted the blame for poor maintenance. He lost most of his pension.
+- **Lisa's mother**, Anne Hart, still works at the hospital laundry, on the same shift as Ari's mum. The two women talk about everything except this.
+- **Now.** Reed is 78 and his memory is going. After the funeral, Anne couldn't keep Lisa's phone in the house, so Reed took it. He has charged it every Sunday for eight years. In his bad hours he thinks it is still that winter, and he writes to Ari from it, in his own careful, old-fashioned way, because it's the one number Ari would always answer.
+- Ari's mother doesn't know Ari was there that night. She knows Ari stopped being a person who answers the phone, and she has never asked why.
+
+**What changes in the acts:** Act 3's meeting with Lisa becomes a meeting with her mother, Anne, at the laundry. Reed's lucid hours get rarer through Act 3, and by Act 4 he no longer knows Ari. The voicemail is the last thing the player hears in every ending.
+
+**Endings, revised:** all four still exist. In each, Ari finally plays the voicemail. The Quiet Version now ends with Ari reading the log to Reed, who listens politely and asks, "And how is the network running, Kemp?" Lisa Decides becomes Anne Decides.
+
+### Chapter One in the game ("Redial")
+What is playable now, as a complete first chapter:
+1. **Prologue:** the payphone, 22:58, eight years ago. Text and sound only.
+2. **Ordinary day:** the jobs, the city.
+3. **The message:** after Ari is paid for Ellen's menu board, Ari's phone shows a message from Lisa's number. Replies don't get delivered.
+4. **People know:** Mum, Gary and Mr Reed each say something about Lisa, if Ari goes to see them. The photo on Ari's shelf can now be turned over.
+5. **The payphone:** on Telephone Hill, Ari can call Lisa's number from the same payphone. It goes to her old voicemail greeting.
+6. **The voicemail:** back at the computer, the "old" folder opens. Ari plays the voicemail. End of Chapter One. The game saves, and free play continues afterwards.
+
+
+### The older version (kept for reference)
+
 ### The core truth (the "spine" the player reconstructs)
 
 1. Eight years ago, **Daniel** was using the exchange's old battery room to store and charge grey-import phones he was reselling. Dozens of chargers on old wiring. None of the others knew.

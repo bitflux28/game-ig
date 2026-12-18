@@ -27,23 +27,19 @@ const GLOW = 'Color(1.18, 1.15, 1.03, 1)';
 
   S.node('Things', 'Node2D', '.');
   S.inspect('Window', 'Things', 46, 57, 24, 8, [
-    'The courtyard. Somebody\'s laundry is still out in this.',
-    'Across it, the old exchange substation. TELEPHONE, in concrete letters over a door nobody uses.'], { repeat: ['Still raining.'], prompt: [0, -30] });
-  S.inspect('Photo', 'Things', 24, 57, 8, 8, [
-    'A frame, face down on the shelf.',
-    'Five teenagers on a roof on Telephone Hill, squinting into the sun. The big antenna runs straight through the middle of the picture.',
-    'One face is behind the mast.',
-    'Face down again.'], { repeat: ['Face down. Leave it.'], flag: 'photo_seen', prompt: [0, -46] });
-  S.inspect('Shoebox', 'Things', 12, 57, 10, 8, [
-    'A shoebox. Inside, the old laptop. Dead for years.',
-    'A sticky note on the lid, in Ari\'s own handwriting: "not yet".'], { repeat: ['Not yet.'], prompt: [0, -32] });
-  S.inspect('Board', 'Things', 74, 66, 10, 8, ['The board. Empty, except for one note: "coffee".'], { prompt: [0, -54] });
+    'The courtyard, and the rain. Someone has left their washing out.',
+    'On the other side is the old telephone substation. The word TELEPHONE is set into the concrete over its door.'], { repeat: ['It\'s still raining.'], prompt: [0, -30] });
+  S.node('Photo', 'Area2D', 'Things', { position: S.V(24, 57), script: S.res('Script', 'res://scripts/world/roof_photo.gd'), prompt_offset: S.V(0, -46) });
+  S.node('Shape', 'CollisionShape2D', 'Things/Photo', { shape: S.rect(8, 8) });
+  S.node('Shoebox', 'Area2D', 'Things', { position: S.V(12, 57), script: S.res('Script', 'res://scripts/world/shoebox.gd'), prompt_offset: S.V(0, -32) });
+  S.node('Shape', 'CollisionShape2D', 'Things/Shoebox', { shape: S.rect(10, 8) });
+  S.inspect('Board', 'Things', 74, 66, 10, 8, ['A cork board. There\'s one note pinned to it that says "coffee".'], { prompt: [0, -54] });
   S.node('Computer', 'Area2D', 'Things', { position: S.V(100, 66), script: S.res('Script', 'res://scripts/world/computer.gd'), prompt_offset: S.V(0, -40) });
   S.node('Shape', 'CollisionShape2D', 'Things/Computer', { shape: S.rect(12, 8) });
-  S.inspect('Kettle', 'Things', 135, 60, 10, 8, ['The kettle. Broken since March. Coffee gets made in a pot now, when there is coffee.'], { repeat: ['Still broken.'], prompt: [0, -26] });
-  S.inspect('Fridge', 'Things', 150, 60, 10, 8, ['Half a lemon. Mustard.', 'The grocery downstairs is open all night.'], { repeat: ['Half a lemon. Mustard. Still.'], prompt: [0, -46] });
-  S.inspect('RecordPlayer', 'Things', 73, 97, 12, 8, ['Three albums. The same three, in the same order.'], { repeat: ['Not now.'], prompt: [0, -26] });
-  S.inspect('Bed', 'Things', 35, 103, 24, 6, ['Not tired. Not anymore.'], { prompt: [0, -26] });
+  S.inspect('Kettle', 'Things', 135, 60, 10, 8, ['The kettle has been broken since March. Ari boils water in a pan now.'], { repeat: ['The broken kettle.'], prompt: [0, -26] });
+  S.inspect('Fridge', 'Things', 150, 60, 10, 8, ['There\'s not much in the fridge. Some mustard and half a lemon.', 'The shop downstairs is open all night.'], { repeat: ['Still nearly empty.'], prompt: [0, -46] });
+  S.inspect('RecordPlayer', 'Things', 73, 97, 12, 8, ['The record player. Ari has been playing the same few albums for months.'], { repeat: ['Not right now.'], prompt: [0, -26] });
+  S.inspect('Bed', 'Things', 35, 103, 24, 6, ['Ari isn\'t tired any more.'], { prompt: [0, -26] });
 
   // pickups (sprite as a child, so it goes with the pickup)
   const pickup = (name, x, y, w, h, item, lines, sprite, sx, sy, prompt, extra) => {
@@ -52,12 +48,12 @@ const GLOW = 'Color(1.18, 1.15, 1.03, 1)';
     S.node('Sprite', 'Sprite2D', `Things/${name}`, { position: S.V(sx, sy), texture: S.res('Texture2D', sprite), centered: 'false' });
     if (extra) extra(`Things/${name}`);
   };
-  pickup('Phone', 58, 104, 10, 8, 'phone', ['The phone, on the floor where it fell. 9%.'], 'res://assets/props/phone_floor.png', -2, -4, [0, -16], p =>
+  pickup('Phone', 58, 104, 10, 8, 'phone', ['Ari\'s phone is on the floor next to the bed. 9% battery.'], 'res://assets/props/phone_floor.png', -2, -4, [0, -16], p =>
     S.node('Glow', 'PointLight2D', p, { position: S.V(0, -3), color: S.C(0.55, 0.72, 0.95), energy: 0.4, texture: S.res('Texture2D', 'res://assets/lights/light_32.png') }));
-  pickup('Keys', 124, 60, 10, 8, 'keys', ['Keys.'], 'res://assets/props/keys_counter.png', -2, -24, [0, -32]);
-  pickup('Envelope', 103, 112, 12, 8, 'rent_letter', ['An envelope, pushed under the door.', 'Handwritten: "Rent is late. Please. P. Ingram." The "please" is underlined twice.'], 'res://assets/props/envelope.png', -3, -3, [0, -14]);
+  pickup('Keys', 124, 60, 10, 8, 'keys', ['Ari\'s keys.'], 'res://assets/props/keys_counter.png', -2, -24, [0, -32]);
+  pickup('Envelope', 103, 112, 12, 8, 'rent_letter', ['An envelope that someone pushed under the door.', 'A note from Paul, the caretaker: "Rent is late. Please come and see me. P. Ingram."'], 'res://assets/props/envelope.png', -3, -3, [0, -14]);
 
-  S.door('Exit', '.', 130, 118, 24, 10, { scene: 'res://scenes/world/kaaru_street.tscn', spawn: 'from_apartment', item: 'keys', locked: ['Keys first. Where are the keys.'], prompt: [0, -32] });
+  S.door('Exit', '.', 130, 118, 24, 10, { scene: 'res://scenes/world/kaaru_street.tscn', spawn: 'from_apartment', item: 'keys', locked: ['Ari needs the keys first.'], prompt: [0, -32] });
   S.spawn('FromStreet', '.', 130, 112, 'from_street', 1);
   S.walls('Walls', [['BackWall', 80, 25, 160, 50], ['Desk', 88, 56, 40, 12], ['Kitchen', 135.5, 53, 43, 6], ['Bed', 35, 84, 54, 28], ['Crate', 73, 86, 14, 12],
     ['SideLeft', 2, 64, 4, 128], ['SideRight', 158, 64, 4, 128], ['FrontLeft', 59, 122, 118, 8], ['FrontRight', 151, 122, 18, 8], ['Doorway', 130, 128, 24, 8]]);
@@ -87,21 +83,21 @@ const GLOW = 'Color(1.18, 1.15, 1.03, 1)';
 
   S.node('CounterTalk', 'Area2D', '.', { position: S.V(160, 80), script: S.res('Script', 'res://scripts/world/shop_counter.gd'), prompt_offset: S.V(0, -34), clerk: S.str('Nora'),
     stock: `Array[${S.res('Script', 'res://scripts/data/item_data.gd')}]([${S.res('Resource', 'res://data/items/coffee.tres')}, ${S.res('Resource', 'res://data/items/rye_bread.tres')}])`,
-    first_lines: `[["Nora", "Evening. One sec, I've nearly got this."], ["Ari", "That's a pentalobe screw. You're stripping it."], ["Nora", "It was stripped when I got it."], ["Nora", "...Okay. What do you want?"]]`,
+    first_lines: `[["Nora", "Hi. Hang on, I've nearly got this open."], ["Ari", "That's the wrong screwdriver. You'll strip it."], ["Nora", "It was already like that."], ["Nora", "Okay. What can I get you?"]]`,
     greeting: S.str('You again. What do you want?'), nothing_line: S.str('Okay. Good talk.'), short_line: S.str('That\'s short. I can\'t, sorry, the till counts itself.'),
-    thanks_lines: S.lines(['The machine makes it worse than whatever you have at home. Just so you know.', 'Last loaf. Lucky.']) });
+    thanks_lines: S.lines(['It\'s from the machine, so it\'s not great.', 'That\'s the last loaf.']) });
   S.node('Shape', 'CollisionShape2D', 'CounterTalk', { position: S.V(0, 15), shape: S.rect(40, 10) });
   S.schedule('CounterTalk', 16, 6);
   S.node('TiinaCounter', 'Area2D', '.', { position: S.V(160, 80), script: S.res('Script', 'res://scripts/world/shop_counter.gd'), prompt_offset: S.V(0, -34), clerk: S.str('Tina'),
     stock: `Array[${S.res('Script', 'res://scripts/data/item_data.gd')}]([${S.res('Resource', 'res://data/items/coffee.tres')}, ${S.res('Resource', 'res://data/items/rye_bread.tres')}])`,
-    first_lines: `[["Tina", "Morning. Nora's on nights this week, if you're looking for her."], ["Ari", "I wasn't."], ["Tina", "Sure."]]`,
+    first_lines: `[["Tina", "Morning. Nora's on nights this week, if you wanted her."], ["Ari", "No, it's fine."]]`,
     greeting: S.str('Hi again.'), nothing_line: S.str('Okay. Bye.'), short_line: S.str('Sorry, that\'s not enough.'),
-    thanks_lines: S.lines(['From the machine. It\'s hot, at least.', 'Fresh this morning. Well. This morning somewhere.']) });
+    thanks_lines: S.lines(['From the machine. It\'s hot.', 'It came in this morning.']) });
   S.node('Shape', 'CollisionShape2D', 'TiinaCounter', { position: S.V(0, 15), shape: S.rect(40, 10) });
   S.schedule('TiinaCounter', 6, 16);
-  S.inspect('Fridges', '.', 44, 56, 60, 8, ['Milk, kefir, three kinds of the same yoghurt.', 'Nothing here costs less than it did last year.'], { repeat: ['Cold.'], prompt: [0, -34] });
-  S.inspect('Shelves', '.', 52, 84, 60, 6, ['Pasta, tins, instant noodles in a flavour that is just "orange".'], { prompt: [0, -26] });
-  S.inspect('Newspapers', '.', 109, 114, 18, 6, ['Today\'s Velsa Daily. Front page: the tram line extension, again.'], { prompt: [0, -26] });
+  S.inspect('Fridges', '.', 44, 56, 60, 8, ['Milk, kefir, yoghurt.', 'Everything has gone up again since last year.'], { repeat: ['The fridges.'], prompt: [0, -34] });
+  S.inspect('Shelves', '.', 52, 84, 60, 6, ['Pasta, tinned things and instant noodles.'], { prompt: [0, -26] });
+  S.inspect('Newspapers', '.', 109, 114, 18, 6, ['Today\'s paper. The front page is about the tram line extension.'], { prompt: [0, -26] });
 
   S.door('Exit', '.', 160, 118, 24, 10, { scene: 'res://scenes/world/kaaru_street.tscn', spawn: 'from_pood', prompt: [0, -32] });
   S.spawn('FromStreet', '.', 160, 112, 'from_street', 1);
@@ -134,12 +130,12 @@ const GLOW = 'Color(1.18, 1.15, 1.03, 1)';
   S.node('EdvinTalk', 'Area2D', '.', { position: S.V(148, 88), script: S.res('Script', 'res://scripts/npc/edvin.gd'), prompt_offset: S.V(0, -46) });
   S.node('Shape', 'CollisionShape2D', 'EdvinTalk', { shape: S.rect(28, 10) });
   S.inspect('NooraTalk', '.', 74, 70, 20, 10, [
-    '@Nora: Don\'t. I\'m sorting. If you touch a radio I lose my place.',
-    'A tray of tuning knobs, sorted by colour. Then by size, apparently.'], { repeat: ['@Nora: Still sorting.'], prompt: [0, -36] });
+    '@Nora: Sorry, I\'m in the middle of sorting these. Edwin wants them done today.',
+    'A tray of old tuning knobs, sorted by colour.'], { repeat: ['@Nora: Nearly done.'], prompt: [0, -36] });
   S.schedule('NooraTalk', 10, 16);
-  S.inspect('Shelves', '.', 50, 52, 80, 6, ['Radios from four decades. Edwin knows which ones work. None of them have price tags.'], { repeat: ['Radios.'], prompt: [0, -32] });
-  S.inspect('Pegboard', '.', 124, 56, 20, 6, ['Every tool has its outline drawn on the board. One outline is empty: the kit he lends out.'], { prompt: [0, -40] });
-  S.inspect('Crates', '.', 26, 94, 34, 6, ['"PHONES, OLD". "PHONES, OLDER". "DO NOT".'], { prompt: [0, -26] });
+  S.inspect('Shelves', '.', 50, 52, 80, 6, ['Shelves of old radios. Edwin knows which ones work. There are no prices on them.'], { repeat: ['Old radios.'], prompt: [0, -32] });
+  S.inspect('Pegboard', '.', 124, 56, 20, 6, ['Edwin\'s tools, each hanging on its own hook.'], { prompt: [0, -40] });
+  S.inspect('Crates', '.', 26, 94, 34, 6, ['Crates of old phones waiting to be stripped for parts.'], { prompt: [0, -26] });
 
   S.door('Exit', '.', 96, 118, 24, 10, { scene: 'res://scenes/world/kaaru_street.tscn', spawn: 'from_karro', prompt: [0, -32] });
   S.spawn('FromStreet', '.', 96, 112, 'from_street', 1);
@@ -176,12 +172,12 @@ const GLOW = 'Color(1.18, 1.15, 1.03, 1)';
   S.node('Shape', 'CollisionShape2D', 'MenuPanel', { shape: S.rect(16, 8) });
   S.inspect('RaulPhoto', '.', 22, 50, 18, 8, [
     'A framed photo. A boy in a green football kit, holding a cup over his head with both hands.',
-    'Written on the mount: "Ryan, no. 17, champions 2019".'], { clue: 'raul_pin', repeat: ['Ryan, no. 17, champions 2019.'], prompt: [0, -40] });
+    'Written underneath: "Ryan, no. 17, champions 2019".'], { clue: 'raul_pin', repeat: ['Ryan, number 17, champions 2019.'], prompt: [0, -40] });
   S.inspect('PaperMenu', '.', 112, 86, 14, 10, [
     'The paper menu, hand-written, taped to the counter since the power cut.',
-    'HONEY at the top, then a line. Coffee 2.20. Tea 1.80. Pastry 1.50. Soup 4.50. In that order.'], { flag: 'read_paper_menu', repeat: ['Coffee, tea, pastry, soup.'], prompt: [0, -36] });
-  S.inspect('Cakes', '.', 110, 50, 20, 6, ['Three slices of cinnamon twist and a cake nobody has explained.'], { prompt: [0, -30] });
-  S.inspect('Calendar', '.', 41, 50, 10, 8, ['A calendar from a tyre shop. Every Tuesday is circled. Nobody knows why, including Ellen.'], { prompt: [0, -40] });
+    'It says HONEY at the top, then coffee 2.20, tea 1.80, pastry 1.50 and soup 4.50.'], { flag: 'read_paper_menu', repeat: ['Coffee, tea, pastry, soup.'], prompt: [0, -36] });
+  S.inspect('Cakes', '.', 110, 50, 20, 6, ['Cinnamon buns and a chocolate cake.'], { prompt: [0, -30] });
+  S.inspect('Calendar', '.', 41, 50, 10, 8, ['A free calendar from a tyre shop.'], { prompt: [0, -40] });
 
   S.door('Exit', '.', 32, 118, 24, 10, { scene: 'res://scenes/world/kaaru_street.tscn', spawn: 'from_cafe', prompt: [0, -32] });
   S.spawn('FromStreet', '.', 32, 112, 'from_street', 1);
@@ -210,11 +206,11 @@ const GLOW = 'Color(1.18, 1.15, 1.03, 1)';
   S.node('Shape', 'CollisionShape2D', 'FrameX2', { shape: S.rect(44, 10) });
   S.inspect('Gateway', '.', 163, 54, 16, 8, [
     'A grey Lumetra box, cable-tied into a frame from 1962. One orange light, one green.',
-    'The new system, standing on the shoulders of the old one, and complaining about it.'], { repeat: ['Lumetra, in the wrong decade.'], prompt: [0, -34] });
-  S.inspect('Racks', '.', 32, 54, 44, 8, ['Relay racks. Thousands of little switches that once connected every call on Telephone Hill. Silent now.'], { prompt: [0, -50] });
+    'Someone has wired the new intercom system into the old frame.'], { repeat: ['The Lumetra box.'], prompt: [0, -34] });
+  S.inspect('Racks', '.', 32, 54, 44, 8, ['Old relay racks. They used to connect every phone call in this part of the city.'], { prompt: [0, -50] });
   S.inspect('Ledger', '.', 172, 92, 14, 8, [
     'A switchboard ledger, the last page dated 1994.',
-    'The final entry, in careful capitals: "LINES TRANSFERRED. BUILDING CLOSED. - V.S."'], { repeat: ['"Building closed. V.S."'], prompt: [0, -32] });
+    'The last entry is in capitals: "LINES TRANSFERRED. BUILDING CLOSED. - V.S."'], { repeat: ['"Building closed. V.S."'], prompt: [0, -32] });
 
   S.door('Exit', '.', 96, 118, 24, 10, { scene: 'res://scenes/world/kaaru_street.tscn', spawn: 'from_substation', prompt: [0, -32] });
   S.spawn('FromStreet', '.', 96, 112, 'from_street', 1);
@@ -238,10 +234,10 @@ const GLOW = 'Color(1.18, 1.15, 1.03, 1)';
   S.node('Mum', 'Sprite2D', 'YSort', { position: S.V(44, 64), texture: S.res('Texture2D', 'res://assets/characters/mum_sheet.png'), centered: 'false', offset: S.V(-6, -23), hframes: 2, script: S.res('Script', 'res://scripts/npc/ambient_idle.gd') });
   S.node('MumTalk', 'Area2D', '.', { position: S.V(48, 72), script: S.res('Script', 'res://scripts/npc/mum.gd'), prompt_offset: S.V(0, -38) });
   S.node('Shape', 'CollisionShape2D', 'MumTalk', { shape: S.rect(24, 12) });
-  S.inspect('Photo', '.', 158, 58, 16, 8, ['A photo on the fridge, held by a magnet shaped like a lemon.', 'Ari at fifteen, in the courtyard, holding up a radio with its back off. Behind, out of focus: Mr Reed, laughing.', 'Ari doesn\'t remember anyone taking it.'],
-    { prompt: [0, -30], repeat: ['Fifteen, a radio, Mr Reed laughing.'] });
-  S.inspect('Calendar', '.', 37, 56, 14, 8, ['A calendar from the hospital laundry. Every Sunday has a small circle.', 'The circles are for phone calls. Most of them have a line through them.'], { prompt: [0, -44], repeat: ['Circles. Lines through them.'] });
-  S.inspect('Window', '.', 113, 50, 30, 8, ['Block 14 across the courtyard, all its kitchens lit. Somebody is ironing. Somebody is watching the same quiz show as somebody else.'], { prompt: [0, -30] });
+  S.inspect('Photo', '.', 158, 58, 16, 8, ['A photo on the fridge.', 'Ari at fifteen in the courtyard, holding up a radio with the back off. Mr Reed is behind, out of focus.'],
+    { prompt: [0, -30], repeat: ['Ari at fifteen, with Mr Reed.'] });
+  S.inspect('Calendar', '.', 37, 56, 14, 8, ['Mum\'s calendar from the hospital laundry. Sundays are circled.', 'Those are the days Ari said they would phone. Most of them are crossed out.'], { prompt: [0, -44], repeat: ['The Sundays, crossed out.'] });
+  S.inspect('Window', '.', 113, 50, 30, 8, ['Block 14 across the courtyard. Most of the kitchen lights are on.'], { prompt: [0, -30] });
   S.door('Exit', '.', 96, 118, 24, 10, { scene: 'res://scenes/world/pihlaka.tscn', spawn: 'from_mum', prompt: [0, -32] });
   S.spawn('FromStreet', '.', 96, 112, 'from_street', 1);
   S.walls('Walls', [['BackWall', 96, 25, 192, 50], ['Counter', 42, 52, 72, 8], ['Fridge', 162, 52, 24, 8], ['Table', 100, 80, 44, 18],

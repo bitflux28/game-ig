@@ -102,11 +102,14 @@ func _input(event: InputEvent) -> void:
 	if _choice_mode:
 		if event.is_action_pressed("move_up"):
 			_choice_index = posmod(_choice_index - 1, _options.size())
+			Audio.sfx("ui_move")
 			_refresh_choices()
 		elif event.is_action_pressed("move_down"):
 			_choice_index = posmod(_choice_index + 1, _options.size())
+			Audio.sfx("ui_move")
 			_refresh_choices()
-		elif event.is_action_pressed("interact"):
+		elif event.is_action_pressed("interact") or event.is_action_pressed("ui_accept"):
+			Audio.sfx("ui_select")
 			_advanced.emit()
 		elif event.is_action_pressed("cancel") and _cancel_index >= 0:
 			_choice_index = _cancel_index
@@ -115,7 +118,7 @@ func _input(event: InputEvent) -> void:
 			return
 		get_viewport().set_input_as_handled()
 		return
-	if event.is_action_pressed("interact") or event.is_action_pressed("cancel"):
+	if event.is_action_pressed("interact") or event.is_action_pressed("cancel") or event.is_action_pressed("ui_accept"):
 		get_viewport().set_input_as_handled()
 		if _typing:
 			_finish_typing()
@@ -133,6 +136,7 @@ func _process(delta: float) -> void:
 	_wait -= delta
 	while _wait <= 0.0 and _typing:
 		_label.visible_characters += 1
+		Audio.blip()
 		if _label.visible_characters >= _label.get_total_character_count():
 			_finish_typing()
 			break

@@ -144,6 +144,41 @@ func get_flag(flag: String, default: Variant = false) -> Variant:
 	return flags.get(flag, default)
 
 
+# ---------------------------------------------------------------- saving (scripts/core/save_game.gd)
+
+## Back to the state of a new game.
+func reset() -> void:
+	money = START_MONEY
+	flags = {}
+	_inventory.clear()
+	_counts.clear()
+	_known.clear()
+	money_changed.emit(money)
+	inventory_changed.emit()
+
+
+func to_dict() -> Dictionary:
+	var items := []
+	for id in _inventory:
+		items.append([id, _counts[id]])
+	return {"money": money, "flags": flags.duplicate(true), "items": items, "clues": _known.duplicate()}
+
+
+func from_dict(data: Dictionary) -> void:
+	reset()
+	money = int(data.get("money", START_MONEY))
+	flags = (data.get("flags", {}) as Dictionary).duplicate(true)
+	for pair in data.get("items", []):
+		if _items.has(str(pair[0])):
+			_inventory.append(str(pair[0]))
+			_counts[str(pair[0])] = int(pair[1])
+	for id in data.get("clues", []):
+		if _clues.has(str(id)):
+			_known.append(str(id))
+	money_changed.emit(money)
+	inventory_changed.emit()
+
+
 # ---------------------------------------------------------------- internals
 
 func _load_folder(dir_path: String) -> Array[Resource]:
