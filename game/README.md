@@ -279,6 +279,7 @@ The user asked for a sad story, a menu, sound effects, "and things". Midway they
 - Continue loads a save: the right level, position, day, time, money and pockets (tested with a temporary save file, deleted afterwards).
 - The pause menu opens.
 - The exported `Redial.exe` starts and exits without errors.
+- Fixed after review: Esc and M did nothing in Ari's flat (its input handler didn't pass events on to Level); numbers in flags came back from the save file as decimals, which would have made the Messages threads look unanswered after Continue (checked with `tools/test/save_roundtrip.gd`); and the "old" folder now points the player to the payphone on Telephone Hill. Pause in the flat checked.
 
 ### Not tested
 - Listening: tests are muted, so I haven't heard the sounds in the game. Volumes may need adjusting.

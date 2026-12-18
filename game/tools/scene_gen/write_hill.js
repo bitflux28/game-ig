@@ -53,7 +53,7 @@ S.node('Doors', 'Node2D', '.');
 S.inspect('ExchangeGate', 'Doors', 424, 118, 18, 8, ['The gate in the fence is padlocked. A sign says SITE CLOSED. KALDMAA SECURITY PATROLS THIS SITE.',
   'Through the gap Ari can see the front steps of the exchange, covered in dead leaves.'],
   { prompt: [0, -42], repeat: ['The locked gate.'] });
-S.inspect('HoardingLook', 'Doors', 340, 118, 40, 8, ['The developer\'s fence, with pictures of glass towers printed on it. EXCHANGE LOFTS, 2028.', 'Someone has written on it in black marker: SHE WAS 19.'], { prompt: [0, -42], repeat: ['SHE WAS 19.'] });
+S.inspect('HoardingLook', 'Doors', 340, 118, 40, 8, ['The developer\'s fence, with pictures of glass towers printed on it. EXCHANGE LOFTS, 2028.', 'There are flowers tied to the fence. Most of them are dead.'], { prompt: [0, -42], repeat: ['The fence, and the flowers.'] });
 S.node('PayphoneLook', 'Area2D', 'Doors', { position: S.V(580, 110), script: S.res('Script', 'res://scripts/world/payphone.gd'), prompt_offset: S.V(0, -44) });
 S.node('Shape', 'CollisionShape2D', 'Doors/PayphoneLook', { shape: S.rect(14, 8) });
 S.inspect('VaultLook', 'Doors', 598, 82, 20, 8, ['A hatch into the cable tunnels under the hill. It has a new chain and padlock on it.'], { prompt: [0, -28], repeat: ['The locked hatch.'] });

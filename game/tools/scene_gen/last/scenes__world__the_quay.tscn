@@ -784,7 +784,7 @@ shape = SubResource("Rect_16x10")
 position = Vector2(280, 100)
 script = ExtResource("44_door")
 prompt_offset = Vector2(0, -36)
-locked_lines = PackedStringArray("KALDMAA DEVELOPMENT. Through the glass there's a model of Telephone Hill, with the exchange turned into glass towers.", "Where the battery room was, the model has a gym.")
+locked_lines = PackedStringArray("KALDMAA DEVELOPMENT. Through the glass there's a model of Telephone Hill, with the exchange turned into glass towers.")
 
 [node name="Shape" type="CollisionShape2D" parent="Doors/KaldmaaDoor"]
 shape = SubResource("Rect_16x10")

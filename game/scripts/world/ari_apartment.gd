@@ -26,6 +26,7 @@ func _ready() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not _sleeping:
+		super(event)  # the map and the pause menu (Level)
 		return
 	var wakes := event is InputEventKey or event is InputEventJoypadButton or event is InputEventAction
 	if not wakes or not event.is_pressed() or event.is_echo():

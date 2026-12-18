@@ -31,7 +31,7 @@ func run(_player: Player) -> void:
 		0:
 			await TextBox.say(["\"I'm sorry,\" Ari says. Then Ari can't think of anything else, and hangs up."])
 		1:
-			await TextBox.say(["\"It's Ari,\" Ari says, and waits, as if someone might pick up. Then Ari hangs up."])
+			await TextBox.say(["\"It's Ari,\" Ari says. Nobody answers. Ari hangs up."])
 		_:
 			await TextBox.say(["Ari hangs up."])
-	await TextBox.say(["The coin doesn't come back.", "Ari thinks about the voicemail file on the computer at home."])
+	await TextBox.say(["Ari thinks about the voicemail file on the computer at home."])

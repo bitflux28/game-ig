@@ -167,7 +167,12 @@ func to_dict() -> Dictionary:
 func from_dict(data: Dictionary) -> void:
 	reset()
 	money = int(data.get("money", START_MONEY))
-	flags = (data.get("flags", {}) as Dictionary).duplicate(true)
+	flags = {}
+	# JSON gives every number back as a float; flags like reply:mum are ints.
+	var saved_flags: Dictionary = data.get("flags", {})
+	for key in saved_flags:
+		var v: Variant = saved_flags[key]
+		flags[key] = int(v) if v is float and v == floorf(v) else v
 	for pair in data.get("items", []):
 		if _items.has(str(pair[0])):
 			_inventory.append(str(pair[0]))

@@ -310,7 +310,7 @@ func _open_folder(folder: String) -> void:
 	if folder == "old" and not (GameState.get_flag("called_lisa") or GameState.get_flag("chapter1_done")):
 		GameState.set_flag("looked_at_old")
 		if GameState.get_flag("lisa_message"):
-			await TextBox.say(["Ari looks at the file called voicemail_14dec.m4a for a long time.", "Not yet."])
+			await TextBox.say(["Ari looks at the file called voicemail_14dec.m4a for a long time.", "Not yet. Ari keeps thinking about the payphone on Telephone Hill."])
 		else:
 			await TextBox.say(["Files Ari copied off the old laptop years ago. Ari hasn't opened the folder since.", "Not yet."])
 		return

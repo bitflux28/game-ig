@@ -58,7 +58,7 @@ K.tram('Tram2', 'line2', 160, 8);
 
 S.node('Doors', 'Node2D', '.');
 S.door('SadamDoor', 'Doors', 56, 100, 16, 10, { locked: ['Sadam, the restaurant. It opens at noon.'], prompt: [0, -36] });
-S.door('KaldmaaDoor', 'Doors', 280, 100, 16, 10, { locked: ['KALDMAA DEVELOPMENT. Through the glass there\'s a model of Telephone Hill, with the exchange turned into glass towers.', 'Where the battery room was, the model has a gym.'], prompt: [0, -36] });
+S.door('KaldmaaDoor', 'Doors', 280, 100, 16, 10, { locked: ['KALDMAA DEVELOPMENT. Through the glass there\'s a model of Telephone Hill, with the exchange turned into glass towers.'], prompt: [0, -36] });
 S.door('TowerDoor', 'Doors', 648, 100, 16, 10, { locked: ['Harbour Tower. The door needs a staff badge. There\'s a small cleaning robot in the lobby.'], prompt: [0, -36] });
 S.inspect('SculptureLook', 'Doors', 480, 82, 26, 8, ['A steel sculpture. The plaque says CONNECTION, 2019, gift of Kaldmaa Development.'], { prompt: [0, -46], repeat: ['CONNECTION, 2019.'] });
 S.inspect('WaterLook', 'Doors', 420, 226, 60, 8, ['The marina. The ropes on the boats knock against the masts in the wind.', 'Across the bay you can see the old town.'], { prompt: [0, -30], repeat: ['The marina.'] });

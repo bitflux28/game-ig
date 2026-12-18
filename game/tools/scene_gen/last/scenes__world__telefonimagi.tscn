@@ -689,8 +689,8 @@ shape = SubResource("Rect_18x8")
 position = Vector2(340, 118)
 script = ExtResource("43_inspectable")
 prompt_offset = Vector2(0, -42)
-lines = PackedStringArray("The developer's fence, with pictures of glass towers printed on it. EXCHANGE LOFTS, 2028.", "Someone has written on it in black marker: SHE WAS 19.")
-repeat_lines = PackedStringArray("SHE WAS 19.")
+lines = PackedStringArray("The developer's fence, with pictures of glass towers printed on it. EXCHANGE LOFTS, 2028.", "There are flowers tied to the fence. Most of them are dead.")
+repeat_lines = PackedStringArray("The fence, and the flowers.")
 
 [node name="Shape" type="CollisionShape2D" parent="Doors/HoardingLook"]
 shape = SubResource("Rect_40x8")
