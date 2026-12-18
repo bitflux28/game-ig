@@ -22,7 +22,7 @@ Status: **proposal, pending your feedback.**
             |                    |  [Central Station]        |
    A  KAARU |  B  TURUPLATS (the Centre)                      |
    old      |     shopping streets, bank, library,           |
-   workers' |     Dora's bar, Gosha's basement               |
+   workers' |     Dora's bar, Georgie's basement               |
    quarter  |          |                                     |
             |          |   F  TELEFONIMÄGI (Telephone Hill)  |
             |          |      exchange, towers, cable tunnels|
@@ -38,7 +38,7 @@ Status: **proposal, pending your feedback.**
 |---|---|---|
 | **Tram Line 4** | Kaaru → Centre → Telefonimägi stop → Pihlaka | The spine of the city and of the story. Runs until 23:52 (the "last tram"), then a night service hourly. |
 | **Tram Line 2** | Centre → Central Station → Kolde → Quay | The working line: commuters, depot workers, office staff. |
-| **Bus 17** | Pihlaka → Telefonimägi (back road) | Slow, mostly empty. Rand takes it every morning. |
+| **Bus 17** | Pihlaka → Telefonimägi (back road) | Slow, mostly empty. Reed takes it every morning. |
 | **Commuter train** | Central Station → Pihlaka → beyond | Fast but only from the station. |
 | **The station underpass** | Centre ↔ Kolde | Tiled 1970s pedestrian tunnel with kiosks, a busker, flickering lights. A key walking route and a mood piece. |
 | **Köie Street (Rope Street)** | Kaaru ↔ Centre | Walkable: 6–8 minutes real time. The player can always walk instead of riding. |
@@ -48,23 +48,23 @@ Status: **proposal, pending your feedback.**
 
 **A. Kaaru** (Old Residential Quarter): workers' housing from 1900–1960. Four-storey stone blocks and 1960s concrete infill around shared courtyards.
 - *Main streets:* Köie (Rope Street, tram line and shops), Pagari (Bakery Street, residential), the courtyard passages between them.
-- *Key places:* Ari's building (Pagari 14), Karro Raadio, Café Mesi, the 24/7 grocery "Pood", Ruslan's basement bike workshop, the Line 4 stop "Kaaru", the small courtyard park, and **the old exchange substation** across the courtyard (a 1950s neighbourhood telephone switch room, now storage). It's the "old building with an interesting history" and the site of the first hacking puzzle.
+- *Key places:* Ari's building (Pagari 14), Carr Radio, Café Mesi, the 24/7 grocery "Pood", Russell's basement bike workshop, the Line 4 stop "Kaaru", the small courtyard park, and **the old exchange substation** across the courtyard (a 1950s neighbourhood telephone switch room, now storage). It's the "old building with an interesting history" and the site of the first hacking puzzle.
 - *Identity:* warm windows, wet cobbles, bicycles, laundry lines, satellite dishes on 100-year-old facades.
 
 **B. Turuplats** (the Centre): commercial heart around a market square.
-- *Key places:* Kolm Kassi bar, Gosha's basement shop, the electronics chain store (bright, impersonal), a small record shop, a restaurant, the coworking space where Vera works, the central library (public terminals, city archive desk), a bank branch, a municipal office, the underground venue "Kelder" where Lenna plays.
+- *Key places:* Kolm Kassi bar, Georgie's basement shop, the electronics chain store (bright, impersonal), a small record shop, a restaurant, the coworking space where Vera works, the central library (public terminals, city archive desk), a bank branch, a municipal office, the underground venue "Kelder" where Lena plays.
 - *Identity:* busy by day, hollow at night. Shop shutters, late cleaners, a kebab place open until 04:00.
 
 **C. Kolde** (Industrial): railyards, harbour warehouses, the tram depot, repair garages, a still-operating cable factory, empty grain silos.
-- *Key places:* the tram depot (Siiri), Danel's old storage unit, Lenna's practice room, a scrap dealer, the entrance to the cable tunnels.
+- *Key places:* the tram depot (Sophie), Daniel's old storage unit, Lena's practice room, a scrap dealer, the entrance to the cable tunnels.
 - *Identity:* sodium lights, wet concrete, cranes, the sound of shunting trains at night.
 
 **D. The Quay** (New Business District): rebuilt old harbour.
-- *Key places:* Kaldmaa Development's offices, Oskar's office tower, glass apartment blocks, an expensive restaurant, underground parking.
+- *Key places:* Kaldmaa Development's offices, Oscar's office tower, glass apartment blocks, an expensive restaurant, underground parking.
 - *Identity:* clean, quiet, very well lit, cameras everywhere. Ordinary people work here too: cleaners, guards, junior staff eating lunch on the steps.
 
 **E. Pihlaka** (Outer Neighbourhoods): 1970s–80s nine-storey blocks, detached houses beyond, a shopping centre, school, sports field, bus terminus.
-- *Key places:* Ari's mother's flat, Rand and Marta's flat, the pharmacy, the courtyard where Rand used to fix radios, the school.
+- *Key places:* Ari's mother's flat, Reed and Martha's flat, the pharmacy, the courtyard where Reed used to fix radios, the school.
 - *Identity:* wide spaces, wind, playgrounds, Soviet mosaics on the school wall, warm kitchens on the ninth floor.
 
 **F. Telefonimägi** (Old Network Facilities): the city exchange (1964), a radio relay tower, cable vaults, a 1990s data annex, service buildings.
@@ -97,7 +97,7 @@ The key idea: **what you know** is the main resource, more than money or stats. 
 
 ### Knowledge (the glue system)
 
-- Clues found in the world become **Knowledge entries**: names, dates, pet names, door codes, routines ("Oskar does his round at 01:00"), facts about people.
+- Clues found in the world become **Knowledge entries**: names, dates, pet names, door codes, routines ("Oscar does his round at 01:00"), facts about people.
 - Knowledge can be **used**: typed into password fields from a short list (no guessing games), mentioned in dialogue, or pinned to the investigation board.
 - Every password in the game can be found through the world; puzzles are an alternative, not a requirement.
 
@@ -129,7 +129,7 @@ Two more ideas I'd hold back for later: a resource-budget puzzle for the portabl
 
 ### Exploration
 
-- No quest markers for side content. Missions give **places and people**, not arrows ("Ülle at Café Mesi, Köie street"). An optional assist setting adds markers for accessibility.
+- No quest markers for side content. Missions give **places and people**, not arrows ("Ellen at Café Mesi, Köie street"). An optional assist setting adds markers for accessibility.
 - **Perception highlights:** with enough Investigation, small hidden details glint very faintly as you pass.
 - Every location has at least one thing for the curious: a note, a photo, a story told by objects.
 
@@ -137,7 +137,7 @@ Two more ideas I'd hold back for later: a resource-budget puzzle for the portabl
 
 - **Awareness stages:** Unaware → Suspicious (`?`, they look) → Investigating (they walk to the spot) → Alert (`!`, they act). Shown by a small icon above the head and a sound cue.
 - **Civilians vs. trained staff:** civilians get suspicious, then ask "can I help you?" and might call the caretaker or the police; guards investigate, check cameras, and call colleagues.
-- **Being seen isn't failure.** Usually it means talking your way out (People skill, Knowledge: "I'm here to fix the router, Pavel sent me").
+- **Being seen isn't failure.** Usually it means talking your way out (People skill, Knowledge: "I'm here to fix the router, Paul sent me").
 - **Tools:** shadows, doors, sound distractions (drop a coin, trigger a phone), hiding spots (stairwells, cupboards, behind vans), alternate routes, turning off lights via building systems.
 
 ### Scuffle and escape (replaces "combat")
@@ -154,11 +154,11 @@ Each skill has **4 ranks**. Ranks come from **practice** (using the skill earns 
 
 | Skill | Rank examples | Teacher |
 |---|---|---|
-| **Computers** | Install tools; see Notice before acting; cleaner traces; a second active tool | Edvin, later Vera (research) |
-| **Electronics** | Open panels; repair items to sell; build gadgets; repair the laptop | Edvin, Rand |
-| **Investigation** | Hidden-detail glints; extra board connections; reading people's lies in dialogue | Siiri (patience), Vera |
+| **Computers** | Install tools; see Notice before acting; cleaner traces; a second active tool | Edwin, later Vera (research) |
+| **Electronics** | Open panels; repair items to sell; build gadgets; repair the laptop | Edwin, Reed |
+| **Investigation** | Hidden-detail glints; extra board connections; reading people's lies in dialogue | Sophie (patience), Vera |
 | **People** | Extra dialogue options; better prices; talking your way past suspicion | Dora |
-| **Footwork** | Quieter movement; climbing; faster escapes; breaking free | Ruslan (yes, the bicycle man; he used to be a courier) |
+| **Footwork** | Quieter movement; climbing; faster escapes; breaking free | Russell (yes, the bicycle man; he used to be a courier) |
 
 Every rank changes something you can *do*. No "+5% damage".
 
@@ -172,7 +172,7 @@ Every rank changes something you can *do*. No "+5% damage".
 ### Money and economy
 
 - **Currency:** euro (the country is in the EU; it keeps things grounded).
-- **Rent:** €480/month in-game, due every 14 in-game days in two halves (€240), so the pressure is regular but small. Late rent produces a hand-written note from Pavel, then a fee, never eviction during the story.
+- **Rent:** €480/month in-game, due every 14 in-game days in two halves (€240), so the pressure is regular but small. Late rent produces a hand-written note from Paul, then a fee, never eviction during the story.
 - **Typical earnings:** a small repair €25–60, a freelance job €80–200, a big story job €300–600. Selling repaired electronics €15–120.
 - **Typical costs:** meal €4–12, coffee €2.50, tram ride €1.50 (monthly pass €30), new tool software €40–200, a monitor €120, a used laptop €250, new backpack €60.
 - **Target:** the player is never rich. Around Act 3 they can afford "one nice thing" per week.
@@ -182,7 +182,7 @@ Every rank changes something you can *do*. No "+5% damage".
 - **Main missions:** story, hand-written, multiple approaches.
 - **Side missions:** the six from your brief, plus more per district. Each has a person, a place, an approach choice and a resolution, and at most one twist.
 - **Jobs:** repeatable work from the freelance board on Ari's computer (repairs, data recovery, small installs). Built from templates with variations, so the player always has something to do for money. Clearly marked as routine.
-- **Time windows:** every mission step declares when it's available. The journal tells the player ("Ülle opens at 08:00").
+- **Time windows:** every mission step declares when it's available. The journal tells the player ("Ellen opens at 08:00").
 
 ### Time and weather
 
@@ -212,14 +212,14 @@ Every rank changes something you can *do*. No "+5% damage".
 
 - **Native resolution 480×270**, scaled up ×4 to 1920×1080 (×3 for 1440×810, ×8 for 4K). Every pixel is a real pixel: no smooth scaling, no rotation of sprites, no sub-pixel movement on screen.
 - **16 px tiles ≈ 1 metre on the ground.** Vertical heights are drawn foreshortened: one storey is about 32 px tall, because we look down at an angle.
-- **Characters: 12×24 px** (a little larger than strict scale, so they read). Named characters get one or two signature details: Pavel's cap, Edvin's cardigan, Ari's teal hood.
+- **Characters: 12×24 px** (a little larger than strict scale, so they read). Named characters get one or two signature details: Paul's cap, Edwin's cardigan, Ari's teal hood.
 - **Three-quarter top-down view, camera looking north.** We see the ground from above, the fronts of buildings on the north side of a street (two storeys), and only the **roofs** of buildings on the south side. Roofs carry the city's identity: tin and clay tiles, chimneys, antennas, dishes, lit skylights.
 - **Level design rule:** important shopfronts and entrances face south, toward the camera.
 
 ### Palette
 
 - One master palette of about **40 colours**, built from your list: muted blue and concrete grey (the night city), warm orange and dirty yellow (windows and people), dark green (old paint, trams), deep brown (wood, the past), desaturated red (brick, warnings), soft purple (dusk, fog).
-- **Neon is rare:** about one sign per street. In the test it's KARRO's "RAADIO", with one dead letter.
+- **Neon is rare:** about one sign per street. In the test it's CARR's "RAADIO", with one dead letter.
 - No gradients in the art itself. Shading uses 2–4 steps per material plus a little dithering.
 
 ### Lighting (the identity)

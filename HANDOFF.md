@@ -20,6 +20,9 @@ The user asked for hacking like Watch Dogs 2 and then for "real hacking, not min
 ## Hacking polish (after M5): see "hacking polish" log in game/README.md
 Verified (second session, 2026-12-18): both regressions pass, the PC route works (the old test forgot that Ari starts asleep; fixed steps in tools/test/pc_route.json), and the camera replay goes back to "status: live" (tools/test/replay_end.json, captures/m6_replay_end.png).
 
+## English names (2026-12-18)
+People now have English names (Ülle → Ellen, Edvin → Edwin, Pavel → Paul and so on). The table is in the "English names" log in game/README.md. Internal ids and file names still use the old names on purpose.
+
 ## What to do next, in order
 
 ### 1. Verify the hacking polish: DONE (2026-12-18, all four checks pass; see the README log)
@@ -46,10 +49,10 @@ Plan it with the user before building. Suggest one new district plus a simple ma
 
 ### 4. Also open, later
 - art quality pass on the rooms and characters (the user has twice criticised the art quality)
-- the stairwell of Ari's building (Pavel currently stands on the street)
+- the stairwell of Ari's building (Paul currently stands on the street)
 - time-of-day lighting (it's always night now)
 - save/load (planned as M7)
-- known issues: Ülle has no collision; Esc during the Recovery puzzle resets the scramble; the tree covers Ari at the exchange door
+- known issues: Ellen has no collision; Esc during the Recovery puzzle resets the scramble; the tree covers Ari at the exchange door
 
 ## Working conventions that matter
 - All art comes from code: `game/tools/build_art.js` (Node). Edit the generator, not the PNGs. Run `node tools/build_art.js` from `game/`.

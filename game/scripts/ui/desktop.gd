@@ -16,14 +16,14 @@ signal closed
 
 const MESSAGES := {
 	"edvin": {
-		"name": "Edvin",
+		"name": "Edwin",
 		"lines": [
-			["Edvin", "You up? Got work. \u00dclle's menu thing is broken again. Come by the shop when you're alive."],
+			["Edwin", "You up? Got work. Ellen's menu thing is broken again. Come by the shop when you're alive."],
 		],
 		"replies": ["On my way.", "What's it pay?", "Five more minutes."],
 		"answers": [
 			"Good. Bring yourself, I have the tools.",
-			"Forty. Ülle's paying, not me. I pay in advice.",
+			"Forty. Ellen's paying, not me. I pay in advice.",
 			"It's been five more minutes since March.",
 		],
 	},
@@ -41,14 +41,14 @@ const MESSAGES := {
 	},
 }
 const FILES := {
-	"work": ["invoice_karro_oct.txt", "invoice_karro_nov.txt", "router_notes.txt"],
+	"work": ["invoice_carr_oct.txt", "invoice_carr_nov.txt", "router_notes.txt"],
 	"music": ["three_albums.m3u"],
 	"old": ["roof_2016.jpg", "telephone_hill_night.mp4", "voicemail_19.m4a", "untitled (3).txt"],
 }
 ## What a file says when opened, and the clue it teaches (if any).
 const FILE_TEXT := {
-	"invoice_karro_oct.txt": ["Invoice 0031. Kärro Radio. Recovered contacts from a dropped phone: €40.", "Paid in cash and a set of screwdrivers."],
-	"invoice_karro_nov.txt": ["Invoice 0034. Kärro Radio. Phone screen, battery, \"make it stop restarting\": €55.", "Unpaid. Noora says next week. Noora always says next week."],
+	"invoice_carr_oct.txt": ["Invoice 0031. Carr Radio. Recovered contacts from a dropped phone: €40.", "Paid in cash and a set of screwdrivers."],
+	"invoice_carr_nov.txt": ["Invoice 0034. Carr Radio. Phone screen, battery, \"make it stop restarting\": €55.", "Unpaid. Nora says next week. Nora always says next week."],
 	"router_notes.txt": [
 		"Notes from setting up other people's things, for when they call again.",
 		"Valo light nodes: maintenance mode on from the factory. Nobody turns it off.",
@@ -175,8 +175,8 @@ func _show() -> void:
 		"home":
 			_title.text = "ari@kitchen"
 			_rows = [
-				{"text": "Messages" + _unread_mark(), "detail": "Edvin, Mum.", "act": func() -> void: _go("messages")},
-				{"text": "Jobs", "detail": "Work around Kaaru. Edvin posts most of it.", "act": func() -> void: _go("jobs")},
+				{"text": "Messages" + _unread_mark(), "detail": "Edwin, Mum.", "act": func() -> void: _go("messages")},
+				{"text": "Jobs", "detail": "Work around Kaaru. Edwin posts most of it.", "act": func() -> void: _go("jobs")},
 				{"text": "Files", "detail": "Work, music, old.", "act": func() -> void: _go("files")},
 				{"text": "Shut down", "detail": "", "act": func() -> void: _back()},
 			]

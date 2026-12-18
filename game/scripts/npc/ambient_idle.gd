@@ -1,6 +1,6 @@
 extends Sprite2D
 ## Background person: switches between the sheet's frames at random intervals
-## (e.g. Noora looking up from the phone she's fixing, then back down).
+## (e.g. Nora looking up from the phone she's fixing, then back down).
 
 @export var min_hold := 1.5
 @export var max_hold := 5.0

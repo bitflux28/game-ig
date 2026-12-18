@@ -5,11 +5,11 @@ extends Conversation
 ##   accepted  -> needs the repair kit to open the panel      -> "opened"
 ##   opened    -> phone out, PIN from Knowledge (no guessing) -> "logged_in"
 ##   logged_in -> Recovery puzzle on menu.png                 -> "fixed"
-##   fixed     -> Ülle pays (ulle.gd)                          -> "paid"
+##   fixed     -> Ellen pays (ulle.gd)                          -> "paid"
 ##
-## Three routes to the PIN, as designed: the photo of Raul on the wall
-## (Knowledge), asking Ülle to call him (social), and the controller's
-## sticker pointing at Raul. All of them end in the same clue.
+## Three routes to the PIN, as designed: the photo of Ryan on the wall
+## (Knowledge), asking Ellen to call him (social), and the controller's
+## sticker pointing at Ryan. All of them end in the same clue.
 
 @export var job_id := "menu_board"
 @export var tool_item := "repair_kit"
@@ -30,11 +30,11 @@ func run(player: Player) -> void:
 			await TextBox.say(["A grey wall panel, four small screws. Not Ari's to open."])
 		"accepted":
 			if not GameState.has_item(tool_item):
-				await TextBox.say(["Four Torx screws, the small kind. The kit's at Edvin's."])
+				await TextBox.say(["Four Torx screws, the small kind. The kit's at Edwin's."])
 				return
 			await TextBox.say([
-				"Four Torx screws. Edvin's driver fits.",
-				"Inside: a small grey box, warm, one green light. A sticker: \"admin \u2013 ask Raul\".",
+				"Four Torx screws. Edwin's driver fits.",
+				"Inside: a small grey box, warm, one green light. A sticker: \"admin \u2013 ask Ryan\".",
 			])
 			JobData.advance_to(job_id, "opened")
 			await _connect(player)
@@ -63,8 +63,8 @@ func _login() -> bool:
 	if known.is_empty():
 		await TextBox.say([
 			"The box answers. It wants a PIN, six digits.",
-			"Guess wrong a few times and it locks for an hour. Raul would have set that.",
-			"Who would know Raul's numbers? Ask around. Or look around.",
+			"Guess wrong a few times and it locks for an hour. Ryan would have set that.",
+			"Who would know Ryan's numbers? Ask around. Or look around.",
 		])
 		return false
 	var options: Array = []
@@ -96,7 +96,7 @@ func _menu(_player: Player) -> void:
 				JobData.advance_to(job_id, "fixed")
 				await TextBox.say([
 					"The window display goes black, then blue, then: HONEY. COFFEE 2.20.",
-					"From the front, \u00dclle: \"Oh!\"",
+					"From the front, Ellen: \"Oh!\"",
 				])
 				return
 		elif pick == 1:
@@ -107,11 +107,11 @@ func _menu(_player: Player) -> void:
 
 func _other_files() -> void:
 	if GameState.get_flag("peeked_raul_files"):
-		await TextBox.say(["RAUL_MIX_FINAL_final2. Still there. Still forty minutes of the same song."])
+		await TextBox.say(["RYAN_MIX_FINAL_final2. Still there. Still forty minutes of the same song."])
 		return
 	GameState.set_flag("peeked_raul_files")
 	await TextBox.say([
-		"A folder called RAUL_MIX. Eleven files. Nine of them are the same song.",
+		"A folder called RYAN_MIX. Eleven files. Nine of them are the same song.",
 		"One is called \"for auntie, do not delete\". It's the café jingle from the radio ad. Sped up.",
 		"Not Ari's. Close it.",
 	])

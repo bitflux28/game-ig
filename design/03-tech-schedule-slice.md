@@ -174,18 +174,18 @@ After the slice: stealth system and scuffle (with the first Act 2 location), the
 
 ### Scope
 
-One block of **Kaaru**: a stretch of Köie Street with the tram stop, the courtyard, Ari's building (stairwell + apartment), Karro Raadio, Café Mesi, Pood (grocery), Ruslan's basement workshop, and the old exchange substation. Act 1 up to the moment the player decides to go looking for the old crew. About 60–90 minutes.
+One block of **Kaaru**: a stretch of Köie Street with the tram stop, the courtyard, Ari's building (stairwell + apartment), Carr Radio, Café Mesi, Pood (grocery), Russell's basement workshop, and the old exchange substation. Act 1 up to the moment the player decides to go looking for the old crew. About 60–90 minutes.
 
 ### Layout
 
 ```
           KÖIE STREET  (tram tracks, two lanes, parked cars)
   ═══════════════════════════════════════════════════════════════
-   [Pood 24h] [Café Mesi] [ archway ] [Karro Raadio] [Tram stop "Kaaru"]
+   [Pood 24h] [Café Mesi] [ archway ] [Carr Radio] [Tram stop "Kaaru"]
        |           |          |              |
    ────┴───────────┴──── COURTYARD ──────────┴───────────
    | bins, bike shed,   benches, linden tree, laundry lines |
-   | [Ruslan's basement]           [Old exchange substation]|
+   | [Russell's basement]           [Old exchange substation]|
    |                                                        |
    ──────────── [Pagari 14: Ari's building entrance] ────────
                          PAGARI STREET (quiet, residential)
@@ -194,23 +194,23 @@ One block of **Kaaru**: a stretch of Köie Street with the tram stop, the courty
 ### Characters in the slice
 
 - **Ari** (player).
-- **Edvin Karro**: shop, first employer, introduces repairs and the job board.
-- **Ülle Mets**: café owner, client for the first hacking job.
-- **Pavel Ignatyev**: caretaker, stairwell and courtyard; rent, gossip, the intercom.
-- **Noora Haddad**: grocery cashier in the evening and Edvin's shop in the day; first meeting.
-- **Ruslan**: basement bike workshop; a few lines; the Footwork teacher later.
+- **Edwin Carr**: shop, first employer, introduces repairs and the job board.
+- **Ellen Marsh**: café owner, client for the first hacking job.
+- **Paul Ingram**: caretaker, stairwell and courtyard; rent, gossip, the intercom.
+- **Nora Hadley**: grocery cashier in the evening and Edwin's shop in the day; first meeting.
+- **Russell**: basement bike workshop; a few lines; the Footwork teacher later.
 - **Ambient:** the smoker on the step, delivery cyclist, residents with groceries, the man with the badly parked bike, a tram every few minutes.
-- **"Liis"**: only as messages and an old voicemail greeting.
+- **"Lisa"**: only as messages and an old voicemail greeting.
 
 ### Missions in the slice
 
 1. **"Late Morning"** (tutorial, main): wake up, explore, read messages.
 2. **"Menu Board"** (job): Café Mesi's digital menu board is broken. Teaches Knowledge + Recovery.
-3. **"Buzz Me In"** (side, optional): the building intercom rings the wrong flats. Pavel blames "the new system". Teaches Patchboard at the old substation, where the new system is spliced into the 1950s wiring. (The future grown on the past, as a puzzle.)
+3. **"Buzz Me In"** (side, optional): the building intercom rings the wrong flats. Paul blames "the new system". Teaches Patchboard at the old substation, where the new system is spliced into the 1950s wiring. (The future grown on the past, as a puzzle.)
 4. **"The Wrong Package"** (side, from your brief): two residents of Pagari 14 claim the same parcel. Pure dialogue and observation, no hacking. Ends funny or awkward depending on how you handle it.
 5. **"Old Number"** (main): the message, the voicemail, the report number. Ends with the first investigation board choice.
 
-Plus 2–3 repeatable **jobs** on the board (repair a phone for Edvin, recover a student's thesis file) for money and practice.
+Plus 2–3 repeatable **jobs** on the board (repair a phone for Edwin, recover a student's thesis file) for money and practice.
 
 ### The first 30 minutes, minute by minute
 
@@ -222,38 +222,38 @@ Plus 2–3 repeatable **jobs** on the board (repair a phone for Edvin, recover a
 
 **5–10 · The computer.**
 - Sit at the desk → the desktop UI.
-- **Messages:** Edvin: "You up? Got work. Ülle's menu thing is broken again. Come by the shop first." Ari's mother: "Are you eating?" (reply options: three tones, no consequence except that she remembers).
-- **Job board:** two routine jobs (locked until you meet Edvin). Teaches the board.
+- **Messages:** Edwin: "You up? Got work. Ellen's menu thing is broken again. Come by the shop first." Ari's mother: "Are you eating?" (reply options: three tones, no consequence except that she remembers).
+- **Job board:** two routine jobs (locked until you meet Edwin). Teaches the board.
 - **Files:** a folder "old" that's empty except for a shortcut to a drive that isn't connected (the dead laptop). Foreshadowing, no explanation.
 - Stand up, take keys and phone. Teaches inventory (two items).
 
 **10–15 · Out into Kaaru.**
-- Stairwell: Pavel is on a ladder swearing at the new intercom panel. A short, funny conversation: rent reminder, the intercom ("this thing rings Mrs Lepp every time somebody presses 9"). Unlocks "Buzz Me In" as an optional job.
-- Courtyard: the smoker nods. Ruslan's radio through the basement window. The substation's old "TELEFON" relief above the door.
-- Köie Street: the tram. Rain. Edvin's shop.
-- **Edvin:** introduces himself in character, gives Ari the menu-board job and an old repair-kit pouch (first tool), and mentions he'll pay €40. Noora is at the counter fixing a phone badly; Edvin tells her to watch Ari. One line of chemistry.
+- Stairwell: Paul is on a ladder swearing at the new intercom panel. A short, funny conversation: rent reminder, the intercom ("this thing rings Mrs Lee every time somebody presses 9"). Unlocks "Buzz Me In" as an optional job.
+- Courtyard: the smoker nods. Russell's radio through the basement window. The substation's old "TELEFON" relief above the door.
+- Köie Street: the tram. Rain. Edwin's shop.
+- **Edwin:** introduces himself in character, gives Ari the menu-board job and an old repair-kit pouch (first tool), and mentions he'll pay €40. Nora is at the counter fixing a phone badly; Edwin tells her to watch Ari. One line of chemistry.
 
 **15–20 · "Menu Board", the first hacking job.**
-Ülle's window display shows garbage since last night's power cut. She can't log in; her nephew Raul installed it.
+Ellen's window display shows garbage since last night's power cut. She can't log in; her nephew Ryan installed it.
 
 *The player learns three routes, and can use any combination:*
-1. **Physical:** open the panel behind the counter (needs the repair kit). Inside: a small controller box with a sticker "admin – ask Raul". Connect to it with your phone (Device interaction).
-2. **Knowledge:** the admin PIN. Options: (a) On the wall is a framed photo of Raul in his football kit, captioned "Raul, no. 17, champions 2019". Ülle mentions that he "uses that team for everything". Once the player has looked at the photo, the PIN prompt offers "Raul's shirt number and the championship year" as a known answer. No guessing: the game never asks the player to brute-force anything. (b) Or ask Ülle to call Raul. He answers, sleepy, and tells you, after mocking his aunt a little. Social route.
-3. **System puzzle (Recovery):** once logged in, the menu file itself is corrupted by the power cut. The **Recovery** puzzle: six horizontal strips of the menu image in the wrong order, two of them flipped. Drag strips to reorder, click to flip. Letters cut across strip edges must line up. If the player read Ülle's hand-written paper menu on the counter (a Readable), a faint ghost of the correct layout appears behind the strips as a hint. No fail state, no timer; the first puzzle teaches the language.
-- Result: the board shows the menu again. Ülle pays €40 and announces "coffee is free for you, forever, or until I forget". (She does forget, sometimes. A running joke.)
-- If the player gets curious and opens other files on the controller: Raul's mixtape folder. Harmless, funny, and the first small taste of "you can look at things that aren't yours".
+1. **Physical:** open the panel behind the counter (needs the repair kit). Inside: a small controller box with a sticker "admin – ask Ryan". Connect to it with your phone (Device interaction).
+2. **Knowledge:** the admin PIN. Options: (a) On the wall is a framed photo of Ryan in his football kit, captioned "Ryan, no. 17, champions 2019". Ellen mentions that he "uses that team for everything". Once the player has looked at the photo, the PIN prompt offers "Ryan's shirt number and the championship year" as a known answer. No guessing: the game never asks the player to brute-force anything. (b) Or ask Ellen to call Ryan. He answers, sleepy, and tells you, after mocking his aunt a little. Social route.
+3. **System puzzle (Recovery):** once logged in, the menu file itself is corrupted by the power cut. The **Recovery** puzzle: six horizontal strips of the menu image in the wrong order, two of them flipped. Drag strips to reorder, click to flip. Letters cut across strip edges must line up. If the player read Ellen's hand-written paper menu on the counter (a Readable), a faint ghost of the correct layout appears behind the strips as a hint. No fail state, no timer; the first puzzle teaches the language.
+- Result: the board shows the menu again. Ellen pays €40 and announces "coffee is free for you, forever, or until I forget". (She does forget, sometimes. A running joke.)
+- If the player gets curious and opens other files on the controller: Ryan's mixtape folder. Harmless, funny, and the first small taste of "you can look at things that aren't yours".
 
 **20–25 · The message.**
-- Back on the street, around 12:30 (or whenever the job ends). The phone buzzes; the screen shows a contact Ari hasn't seen in years: **Liis**. The message from Part 1, Task 5.
+- Back on the street, around 12:30 (or whenever the job ends). The phone buzzes; the screen shows a contact Ari hasn't seen in years: **Lisa**. The message from Part 1, Task 5.
 - The HUD does nothing dramatic. The rain gets a little heavier. Ambient music drops out completely.
 - Ari's reaction line is chosen by the player: say nothing, "...what?", or put the phone away.
 
 **25–30 · The choice of what to do next.**
-- The journal adds a single entry, "Old Number", with no objective arrow, just facts: "A message from Liis's number. Liis hasn't used that number in eight years."
+- The journal adds a single entry, "Old Number", with no objective arrow, just facts: "A message from Lisa's number. Lisa hasn't used that number in eight years."
 - The player can:
-  - **Call back** → it rings out → Liis's old voicemail greeting, recorded at 19, laughing at someone off-mic. (The most important audio clip in the slice.)
+  - **Call back** → it rings out → Lisa's old voicemail greeting, recorded at 19, laughing at someone off-mic. (The most important audio clip in the slice.)
   - **Look up the report number** on Ari's computer → nothing public. A note: "the city archive desk at the central library would have it". (The library opens the Centre, after the slice.)
-  - **Ask Edvin** → he knew Rand by name, and says Rand "still lives out in Pihlaka, with his daughter, I think". A lead.
+  - **Ask Edwin** → he knew Reed by name, and says Reed "still lives out in Pihlaka, with his daughter, I think". A lead.
   - **Ignore it**: do the intercom job, the package, a repair. The world keeps going. Every in-game evening at 23:52 the last tram passes the apartment window, and if Ari is home, the phone screen lights up once with no new message (just the old thread). A gentle pull, never a forced one.
 - The slice ends when the player pins the first decision on the investigation board: **who to look for first**. A title card: "[TITLE]". Then they can keep playing in Kaaru.
 
@@ -276,13 +276,13 @@ Priority: **P1** (needed for M1–M3), **P2** (needed for M4–M7), **P3** (poli
 | Car set (top-down) | Street life | 4 types, parked and driving, palette swaps | 48×18 | headlights, indicators | base + glow | headlights | Yes | P2 |
 | Ari | Player | Teal hood, jacket, backpack, jeans, light sneakers; overlays for hood up/down, jacket, backpack | 12×24 frames | ~30 frames × 3 directions | base + overlays | n/a | — | P1 |
 | NPC base bodies (4) | Generic NPCs | Varied builds and ages; clothing by palette swap | 12×24 | idle, walk, talk | base | n/a | Yes | P2 |
-| Edvin, Ülle, Pavel, Noora, Ruslan | Named NPCs | Signature details (cap, cardigan, apron, headphones, overalls) | 12×24 | idle, walk, talk, work loop | base | n/a | Partly | P2 |
+| Edwin, Ellen, Paul, Nora, Russell | Named NPCs | Signature details (cap, cardigan, apron, headphones, overalls) | 12×24 | idle, walk, talk, work loop | base | n/a | Partly | P2 |
 | Delivery cyclist, smoker, pedestrians | Ambient life | As in the test image | 12×24 / 24×16 | ride, smoke, walk | base + glow (ember, bike light) | small lights | Yes | P2 |
 | Ari's apartment (cutaway) | Home | Desk, PC, mattress, kitchen corner, shelves, window, investigation board | ~96×96 room | monitor flicker, rain on window, radiator | base + glow | 2–3 warm lights + monitor | Props reused | P1 |
 | Stairwell (cutaway) | Building interior | Green/white walls, mailboxes, radiators, flickering tube | ~64×96 | tube flicker | base + glow | cold light | Yes | P1 |
-| Karro Raadio (front + interior) | Hub | Radios, TVs, workbench, "RAADIO" neon with a dead letter | front 64×32; room ~128×96 | LEDs, neon flicker, soldering smoke | base + glow | warm + neon | Shelving reused | P2 |
+| Carr Radio (front + interior) | Hub | Radios, TVs, workbench, "RAADIO" neon with a dead letter | front 64×32; room ~128×96 | LEDs, neon flicker, soldering smoke | base + glow | warm + neon | Shelving reused | P2 |
 | Café Mesi (front + interior) | Job location | Tables, counter, handwritten menu, broken digital menu board | front 128×32; room ~128×96 | menu board glitch / fixed | base + glow | warm | Furniture reused | P2 |
-| Pood grocery (front + interior) | Food, Noora | Aisles, fridges, bright cold light | front 128×32; room ~96×128 | fridge flicker | base + glow | cold | Yes | P2 |
+| Pood grocery (front + interior) | Food, Nora | Aisles, fridges, bright cold light | front 128×32; room ~96×128 | fridge flicker | base + glow | cold | Yes | P2 |
 | Courtyard set | Courtyard | Linden tree (trunk + canopy overhead), bike shed, bins, benches, laundry lines | props 16–64 | canopy and laundry sway | base | 2 lamps | Yes | P1 |
 | Old exchange substation | Story site | Small brick building, "TELEFON" relief, relay racks inside | front 64×48; room ~96×64 | rack lamps blinking | base + glow | 1 bulb + LEDs | Racks reused in F | P2 |
 | Prop set: street clutter | Life | Bins, bikes, scooters, electrical boxes, AC units, posters, graffiti, newspaper box, vending machine | 8–32 | few | base + glow | receives | Yes | P1–P2 |
@@ -291,7 +291,7 @@ Priority: **P1** (needed for M1–M3), **P2** (needed for M4–M7), **P3** (poli
 | Desktop UI + 4 apps | Computer | Dated desktop, windows, files, messages, job board | 480×270 screen | open/close | — | — | Yes | P2 |
 | Puzzle UIs | Recovery, Patchboard | Image strips; sockets and jumper cables | 480×270 screen | snaps, signal pulse | — | — | Yes | P2 |
 | Audio: ambience layers | Atmosphere | Rain (street/window/roof), traffic, tram, courtyard, shop interiors, room tone | n/a | layered loops | — | — | Yes | P1–P2 |
-| Audio: Liis voicemail greeting | Key story moment | 6–8 seconds, recorded by a real voice actor | n/a | — | — | — | No | P2 |
+| Audio: Lisa voicemail greeting | Key story moment | 6–8 seconds, recorded by a real voice actor | n/a | — | — | — | No | P2 |
 | Music: 3–4 tracks | Mood | Menu theme, apartment night, street night, "Old Number" sting | n/a | — | — | — | Some | P3 |
 
 ### Required scenes (slice)

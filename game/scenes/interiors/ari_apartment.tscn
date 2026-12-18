@@ -271,7 +271,7 @@ centered = false
 position = Vector2(103, 112)
 script = ExtResource("15_pickup")
 prompt_offset = Vector2(0, -14)
-lines = PackedStringArray("An envelope, pushed under the door.", "Handwritten: \"Rent is late. Please. P. Ignatyev.\" The \"please\" is underlined twice.")
+lines = PackedStringArray("An envelope, pushed under the door.", "Handwritten: \"Rent is late. Please. P. Ingram.\" The \"please\" is underlined twice.")
 item_id = "rent_letter"
 
 [node name="Shape" type="CollisionShape2D" parent="Things/Envelope"]

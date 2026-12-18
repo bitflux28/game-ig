@@ -4,9 +4,9 @@ extends Interactable
 ##
 ## `lines` is shown the first time, `repeat_lines` (if filled in) every time
 ## after. Each array element is one page. Leave `speaker` empty for Ari's own
-## observations; fill it in for signs or people ("Sign", "Noora").
+## observations; fill it in for signs or people ("Sign", "Nora").
 ## A page that starts with "@Name: " is spoken by Name instead
-## (e.g. "@Edvin: You up?"), so one list can hold a short exchange.
+## (e.g. "@Edwin: You up?"), so one list can hold a short exchange.
 ## The "seen" state is kept in GameState, so it survives leaving the room.
 
 @export var speaker := ""

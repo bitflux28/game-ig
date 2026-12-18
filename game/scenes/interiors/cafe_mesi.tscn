@@ -127,7 +127,7 @@ y_sort_enabled = true
 [node name="Player" parent="YSort" instance=ExtResource("9_player")]
 position = Vector2(32, 108)
 
-[node name="Ulle" type="Sprite2D" parent="YSort"]
+[node name="Ellen" type="Sprite2D" parent="YSort"]
 position = Vector2(128, 64)
 texture = ExtResource("10_ulle_sheet")
 centered = false
@@ -170,8 +170,8 @@ shape = SubResource("Rect_16x8")
 position = Vector2(22, 50)
 script = ExtResource("18_inspectable")
 prompt_offset = Vector2(0, -40)
-lines = PackedStringArray("A framed photo. A boy in a green football kit, holding a cup over his head with both hands.", "Written on the mount: \"Raul, no. 17, champions 2019\".")
-repeat_lines = PackedStringArray("Raul, no. 17, champions 2019.")
+lines = PackedStringArray("A framed photo. A boy in a green football kit, holding a cup over his head with both hands.", "Written on the mount: \"Ryan, no. 17, champions 2019\".")
+repeat_lines = PackedStringArray("Ryan, no. 17, champions 2019.")
 gives_clue = "raul_pin"
 
 [node name="Shape" type="CollisionShape2D" parent="RaulPhoto"]
@@ -201,7 +201,7 @@ shape = SubResource("Rect_20x6")
 position = Vector2(41, 50)
 script = ExtResource("18_inspectable")
 prompt_offset = Vector2(0, -40)
-lines = PackedStringArray("A calendar from a tyre shop. Every Tuesday is circled. Nobody knows why, including Ülle.")
+lines = PackedStringArray("A calendar from a tyre shop. Every Tuesday is circled. Nobody knows why, including Ellen.")
 
 [node name="Shape" type="CollisionShape2D" parent="Calendar"]
 shape = SubResource("Rect_10x8")

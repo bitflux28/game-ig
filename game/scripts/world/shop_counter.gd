@@ -7,7 +7,7 @@ extends Interactable
 ## Ari can answer. The full shop UI (browsing shelves, haggling, selling) is
 ## M7; this is the M3 version.
 
-@export var clerk := "Noora"
+@export var clerk := "Nora"
 @export var stock: Array[ItemData] = []
 ## Said the first time only.
 @export var first_lines: Array = []

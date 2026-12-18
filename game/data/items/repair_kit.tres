@@ -7,6 +7,6 @@
 script = ExtResource("1_item")
 id = "repair_kit"
 display_name = "Repair kit"
-description = "Edvin's spare kit. Screwdrivers, spudgers, a multimeter older than Ari. \"Bring it back,\" which he never means."
+description = "Edwin's spare kit. Screwdrivers, spudgers, a multimeter older than Ari. \"Bring it back,\" which he never means."
 icon = ExtResource("2_icon")
 key_item = true

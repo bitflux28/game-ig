@@ -1,7 +1,7 @@
 class_name Conversation
 extends Interactable
 ## Base for anything that runs a scripted exchange when Ari presses E:
-## people (Edvin, Ülle), devices (the menu controller), the computer.
+## people (Edwin, Ellen), devices (the menu controller), the computer.
 ##
 ## Override `run(player)` and await TextBox.say / TextBox.choose / puzzles
 ## inside it. While it runs, this node sits on the UiStack, so Ari can't walk

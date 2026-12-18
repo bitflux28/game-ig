@@ -11,7 +11,7 @@ extends Resource
 ## Short name in the Notes page and the "Noted:" notice.
 @export var title := ""
 @export_multiline var text := ""
-## How it appears as an answer, e.g. "Raul's shirt number and the year".
+## How it appears as an answer, e.g. "Ryan's shirt number and the year".
 @export var answer_label := ""
 ## The value it stands for, e.g. "172019". Shown on screen only when used.
 @export var answer := ""

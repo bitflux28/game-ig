@@ -6,8 +6,8 @@
 script = ExtResource("1_job")
 id = "menu_board"
 title = "Menu board"
-client = "Ülle Mets"
+client = "Ellen Marsh"
 place = "Honey Café, Ropewalk"
 pay_cents = 4000
-summary = "The menu display in the café window shows garbage since the power cut. Ülle can't log in. Her nephew Raul installed it."
+summary = "The menu display in the café window shows garbage since the power cut. Ellen can't log in. Her nephew Ryan installed it."
 work_minutes = 40

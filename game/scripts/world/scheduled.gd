@@ -3,7 +3,7 @@ extends Node
 ## Put this as a child of a person (or anything) to make it present only
 ## between `from_hour` and `to_hour`. Outside those hours the parent is hidden
 ## and, if it is an Interactable, disabled. Re-checked whenever the Clock moves.
-## Example: Noora at the grocery 16-6, at Karro Radio 10-16.
+## Example: Nora at the grocery 16-6, at Carr Radio 10-16.
 
 @export_range(0, 23) var from_hour := 9
 @export_range(0, 24) var to_hour := 17

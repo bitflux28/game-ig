@@ -1,4 +1,4 @@
-// Builds all pixel art for the Godot project (M2: kits, tiles, apartment; M3: font, items, POOD; M4: Edvin, Ülle, café, Karro Raadio, puzzle art).
+// Builds all pixel art for the Godot project (M2: kits, tiles, apartment; M3: font, items, POOD; M4: Edwin, Ellen, café, Carr Radio, puzzle art).
 // Run from the project folder:  node tools/build_art.js
 // Output goes to assets/ (street layers, props, characters, lights, weather).
 // Everything is code-authored pixel art on one night palette. Edit freely in Aseprite/Pixelorama,
@@ -633,7 +633,7 @@ C = new Canvas(7, 5); rect(0, 0, 7, 5, '#d8d2c4'); line(0, 0, 3, 2, '#8a8478'); 
 C = new Canvas(16, 10);
 ellipse(6, 4, 5, 4, P.hair); ellipse(7, 5, 3, 2, P.skinLit); px(6, 5, P.hair); px(9, 5, P.hair); rect(11, 7, 4, 2, P.skin);
 C.save('characters/ari_asleep.png');
-// Noora behind the counter: 12x24, 2 frames (idle, looking down at the phone she is fixing)
+// Nora behind the counter: 12x24, 2 frames (idle, looking down at the phone she is fixing)
 {
   const NO = { h: '#1d1512', H: '#2a1d18', s: '#a8785a', e: '#1d1512', v: '#2f6a5a', V: '#3d8270', w: '#e9e2c8', l: '#2a2d33', W: '#cfc8b8', o: [0, 0, 0, 80] };
   const up = ['...hhhhhh...', '..hHHHHHHh..', '.hHHHHHHHHh.', '.hHssssssHh.', '.hHesssseHh.', '.hHssssssHh.', '.hhhsssshhh.',
@@ -680,11 +680,11 @@ C = new Canvas(192, 128); G = new Canvas(192, 128);
   rect(148, 120, 24, 8, '#4a5054'); hline(148, 171, 120, '#6a746e');
 }
 C.save('interiors/pood_base.png'); G.save('interiors/pood_glow.png'); G = null;
-// the counter is its own sprite (52x32, origin at its front base) so Noora can stand behind it
+// the counter is its own sprite (52x32, origin at its front base) so Nora can stand behind it
 C = new Canvas(52, 32); G = new Canvas(52, 32);
 rect(0, 7, 52, 8, '#8a8f88'); hline(0, 51, 7, '#a9aea6'); rect(0, 15, 52, 16, '#5a6066'); hline(0, 51, 31, P.shadow);
 rect(28, 0, 12, 7, '#2a2d33'); EMIT = 1; rect(29, 1, 10, 4, '#7ad08f'); text('1', 30, 1, '#14231b'); EMIT = 0;
-rect(8, 4, 10, 3, '#c9c2b0'); rect(9, 4, 3, 2, '#2a2d33'); // the phone Noora is fixing, open
+rect(8, 4, 10, 3, '#c9c2b0'); rect(9, 4, 3, 2, '#2a2d33'); // the phone Nora is fixing, open
 C.save('interiors/pood_counter.png'); G.save('interiors/pood_counter_glow.png'); G = null;
 // TELEFON relief over the substation door (cast concrete)
 C = new Canvas(37, 7); rect(0, 0, 37, 7, '#5a564e'); hline(0, 36, 6, '#3a3630'); text('TELEPHONE', 1, 1, '#8a8478'); C.save('decals/relief_telefon.png');
@@ -699,17 +699,17 @@ C = new Canvas(37, 7); rect(0, 0, 37, 7, '#5a564e'); hline(0, 36, 6, '#3a3630');
     C.save('characters/' + file);
   };
   const LEGS = ['..llllllll..', '..lll..lll..', '..lll..lll..', '..lll..lll..', '..lll..lll..', '..lll..lll..', '..lll..lll..', '..WWW..WWW..', '.oooooooooo.'];
-  // Edvin Karro: 60s, grey hair and beard, glasses, brown cardigan
+  // Edwin Carr: 60s, grey hair and beard, glasses, brown cardigan
   PERSON({ h: '#8a8a86', H: '#a8a8a2', s: '#c49a7a', e: '#2a2d33', g: '#5f686f', b: '#9a9a94', c: '#5a3b2a', C: '#6e4a33', w: '#c9c2b0', l: '#2a2d33', W: '#3a2a20', o: [0, 0, 0, 80] },
     ['....hhhh....', '...hHHHHh...', '..hHHHHHHh..', '..hHssssHh..', '..hgegsegh..', '..hHssssHh..', '...bbbbbb...',
       '..cCwbbwCc..', '.cCCwwwwCCc.', '.cCCCCCCCCc.', '.cCCCCCCCCc.', '.cCCCCCCCCc.', '.sCCCCCCCCs.', '..cCCCCCCc..', '..cccccccc..'],
     LEGS, 'edvin_sheet.png', { 4: '..hHssssHh..', 5: '..hgegsegh..', 12: '.cCCCssCCCc.' });
-  // Ülle Mets: 58, red-brown hair in a bun, green blouse, white apron
+  // Ellen Marsh: 58, red-brown hair in a bun, green blouse, white apron
   PERSON({ h: '#6a2e22', H: '#8a4030', s: '#d0a888', e: '#2a1d18', v: '#3d6a50', V: '#4d8060', a: '#e9e4d8', A: '#c9c2b0', l: '#3a3530', W: '#2a2420', o: [0, 0, 0, 80] },
     ['....hhhh....', '...hHHHHh...', '..hHHHHHHh..', '..hHssssHh..', '..hHesseHh..', '..hHssssHh..', '...hssssh...',
       '..vVaaaaVv..', '.vVVaaaaVVv.', '.vVVaaaaVVv.', '.vVVaaaaVVv.', '.vVAaaaaAVv.', '.sVAaaaaAVs.', '..vAaaaaAv..', '..vAAAAAAv..'],
     LEGS, 'ulle_sheet.png', { 4: '..hHssssHh..', 5: '..hHesseHh..', 12: '.sVAaaaaAs..' });
-  // Tiina, POOD's day cashier: fair hair, red work vest
+  // Tina, POOD's day cashier: fair hair, red work vest
   PERSON({ h: '#c9a868', H: '#e0c080', s: '#d8b89f', e: '#2a1d18', v: '#8a2a24', V: '#a83a30', w: '#e9e2c8', l: '#2a2d33', W: '#cfc8b8', o: [0, 0, 0, 80] },
     ['...hhhhhh...', '..hHHHHHHh..', '.hHHHHHHHHh.', '.hHssssssHh.', '.hHesssseHh.', '.hHssssssHh.', '.hhhsssshhh.',
       '..vVwwwwVv..', '.vVVwwwwVVv.', '.vVVVVVVVVv.', '.vVVVVVVVVv.', '.vVVVVVVVVv.', '.sVVVVVVVVs.', '..vVVVVVVv..', '..vvvvvvvv..'],
@@ -782,7 +782,7 @@ C = new Canvas(240, 144);
   });
 }
 C.save('puzzles/menu_mesi.png');
-// the paper menu Ülle taped to the counter, as the puzzle's hint: cream paper, pen, a strip of tape
+// the paper menu Ellen taped to the counter, as the puzzle's hint: cream paper, pen, a strip of tape
 C = new Canvas(112, 86);
 {
   rect(2, 4, 108, 80, '#3a3530'); rect(1, 3, 108, 80, '#e9e2c8'); for (let i = 0; i < 160; i++) px(1 + Math.floor(rnd() * 108), 3 + Math.floor(rnd() * 80), '#ddd4b8');
@@ -792,7 +792,7 @@ C = new Canvas(112, 86);
   [['Coffee', '2.20'], ['Tea', '1.80'], ['Pastry', '1.50'], ['Soup', '4.50']].forEach(([n, p], k) => {
     const y = 24 + k * 13; fontText(n, 10, y, ink); fontText(p, 100 - fontWidth(p), y, ink);
   });
-  fontText('- \u00dc.', 76, 74, '#6a5a8a');
+  fontText('- E.', 76, 74, '#6a5a8a');
 }
 C.save('puzzles/menu_mesi_paper.png');
 
@@ -809,7 +809,7 @@ C = new Canvas(192, 128); G = new Canvas(192, 128);
   for (let y = 0; y < 44; y++) for (let x = 0; x < 192; x++) px(x, y, y > 30 ? (x % 6 === 0 ? '#4a3122' : '#5a3b2a') : (rnd() < 0.08 ? P.wallB2 : '#6a5440'));
   hline(0, 191, 30, '#3a2a20'); hline(0, 191, 43, '#2a1e17');
   for (let y = 44; y < 120; y++) for (let x = 0; x < 192; x++) { const r = Math.floor((y - 44) / 6), off = (r * 17) % 32; px(x, y, (y - 44) % 6 === 5 || (x + off) % 32 === 0 ? '#3a2a20' : (rnd() < 0.1 ? '#6e4a33' : '#5d3e2c')); }
-  // framed photo of Raul (left wall area) and a calendar
+  // framed photo of Ryan (left wall area) and a calendar
   rect(14, 8, 16, 14, '#2a1e17'); rect(15, 9, 14, 12, '#7aa0b8'); rect(15, 16, 14, 5, '#4a7a3a'); rect(20, 11, 4, 8, '#2f8a4a'); px(21, 10, '#d0a888'); px(22, 10, '#d0a888'); px(21, 9, '#2a1d18'); px(22, 9, '#2a1d18'); px(21, 13, '#e9e4d8'); px(22, 13, '#e9e4d8');
   rect(36, 6, 10, 12, '#e9e2c8'); rect(36, 6, 10, 3, '#c44d3f'); for (let i = 0; i < 9; i++) px(37 + (i % 3) * 3, 11 + Math.floor(i / 3) * 2, '#8a8478');
   // shelf with cups, the espresso machine, cakes in a glass case (back counter)
@@ -845,7 +845,7 @@ C.save('interiors/cafe_counter.png'); G.save('interiors/cafe_counter_glow.png');
 C = new Canvas(14, 18); rect(0, 0, 14, 18, '#2a2d33'); rect(2, 3, 10, 9, '#4a4f57'); EMIT = 0; px(4, 5, '#7ad08f'); rect(3, 8, 8, 3, '#e9e2c8'); hline(4, 9, 9, '#8a8478'); vline(7, 12, 17, '#14181c');
 C.save('decals/panel_open.png');
 
-// ================================================================ M4: KARRO RAADIO interior (192x128) + counter sprite
+// ================================================================ M4: CARR RADIO interior (192x128) + counter sprite
 C = new Canvas(192, 128); G = new Canvas(192, 128);
 {
   for (let y = 0; y < 44; y++) for (let x = 0; x < 192; x++) px(x, y, rnd() < 0.1 ? P.wallC2 : '#3a4656');
@@ -873,7 +873,7 @@ C = new Canvas(192, 128); G = new Canvas(192, 128);
   rect(84, 120, 24, 8, '#3a3632'); hline(84, 107, 120, '#5a5650');
 }
 C.save('interiors/karro_raadio_base.png'); G.save('interiors/karro_raadio_glow.png'); G = null;
-// shop counter (56x28): bell, a radio with its back off, a phone Noora is fixing
+// shop counter (56x28): bell, a radio with its back off, a phone Nora is fixing
 C = new Canvas(56, 28); G = new Canvas(56, 28);
 rect(0, 6, 56, 7, '#5f686f'); hline(0, 55, 6, '#8a949b'); rect(0, 13, 56, 14, '#3a3f44'); hline(0, 55, 27, P.shadow);
 rect(4, 1, 14, 5, '#8a6a42'); rect(6, 2, 6, 3, '#2a2d33'); px(14, 3, '#c9c2b0');
@@ -893,7 +893,7 @@ C = new Canvas(5, 8); G = new Canvas(5, 8); rect(0, 0, 5, 8, '#3a3f44'); rect(1,
 C.save('decals/card_reader.png'); G.save('decals/card_reader_glow.png'); G = null;
 // the same reader once the door controller has opened it: the LED goes green
 G = new Canvas(5, 8); EMIT = 1; px(2, 6, '#5ad88a'); EMIT = 0; G.save('decals/card_reader_glow_open.png'); G = null;
-// Pavel Ignatyev: grey cap, moustache, blue-grey overalls, tool belt
+// Paul Ingram: grey cap, moustache, blue-grey overalls, tool belt
 {
   C = new Canvas(24, 24);
   const pal = { k: '#4a4f57', K: '#5f686f', h: '#8a8478', s: '#c8a080', e: '#2a1d18', m: '#6a5a4a', o: '#4d5f78', O: '#5d7290', b: '#3a2a20', y: '#c9a24a', l: '#3d4f68', W: '#2a2420', x: [0, 0, 0, 80] };

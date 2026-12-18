@@ -1,4 +1,4 @@
-// Writes the interiors: Ari's flat, POOD, Karro Raadio, Café Mesi. Run through regen.js, which
+// Writes the interiors: Ari's flat, POOD, Carr Radio, Café Mesi. Run through regen.js, which
 // refuses to overwrite scenes edited in Godot. Usage: node write_rooms.js <game folder>
 const fs = require('fs'); const path = require('path');
 const makeScene = require('./tscn.js');
@@ -55,7 +55,7 @@ const GLOW = 'Color(1.18, 1.15, 1.03, 1)';
   pickup('Phone', 58, 104, 10, 8, 'phone', ['The phone, on the floor where it fell. 9%.'], 'res://assets/props/phone_floor.png', -2, -4, [0, -16], p =>
     S.node('Glow', 'PointLight2D', p, { position: S.V(0, -3), color: S.C(0.55, 0.72, 0.95), energy: 0.4, texture: S.res('Texture2D', 'res://assets/lights/light_32.png') }));
   pickup('Keys', 124, 60, 10, 8, 'keys', ['Keys.'], 'res://assets/props/keys_counter.png', -2, -24, [0, -32]);
-  pickup('Envelope', 103, 112, 12, 8, 'rent_letter', ['An envelope, pushed under the door.', 'Handwritten: "Rent is late. Please. P. Ignatyev." The "please" is underlined twice.'], 'res://assets/props/envelope.png', -3, -3, [0, -14]);
+  pickup('Envelope', 103, 112, 12, 8, 'rent_letter', ['An envelope, pushed under the door.', 'Handwritten: "Rent is late. Please. P. Ingram." The "please" is underlined twice.'], 'res://assets/props/envelope.png', -3, -3, [0, -14]);
 
   S.door('Exit', '.', 130, 118, 24, 10, { scene: 'res://scenes/world/kaaru_street.tscn', spawn: 'from_apartment', item: 'keys', locked: ['Keys first. Where are the keys.'], prompt: [0, -32] });
   S.spawn('FromStreet', '.', 130, 112, 'from_street', 1);
@@ -78,23 +78,23 @@ const GLOW = 'Color(1.18, 1.15, 1.03, 1)';
   L('Fridges', 44, 46, [0.75, 0.9, 0.85], 0.5, 'light_96'); L('Register', 166, 60, [0.48, 0.82, 0.56], 0.35, 'light_32');
   S.node('YSort', 'Node2D', '.', { y_sort_enabled: 'true' });
   S.instance('Player', 'YSort', 'res://scenes/actors/player.tscn', { position: S.V(160, 108) });
-  S.node('Noora', 'Sprite2D', 'YSort', { position: S.V(160, 70), texture: S.res('Texture2D', 'res://assets/characters/noora_sheet.png'), centered: 'false', offset: S.V(-6, -23), hframes: 2, script: S.res('Script', 'res://scripts/npc/ambient_idle.gd') });
-  S.schedule('YSort/Noora', 16, 6);
-  S.node('Tiina', 'Sprite2D', 'YSort', { position: S.V(160, 70), texture: S.res('Texture2D', 'res://assets/characters/tiina_sheet.png'), centered: 'false', offset: S.V(-6, -23), hframes: 2, script: S.res('Script', 'res://scripts/npc/ambient_idle.gd') });
-  S.schedule('YSort/Tiina', 6, 16);
+  S.node('Nora', 'Sprite2D', 'YSort', { position: S.V(160, 70), texture: S.res('Texture2D', 'res://assets/characters/noora_sheet.png'), centered: 'false', offset: S.V(-6, -23), hframes: 2, script: S.res('Script', 'res://scripts/npc/ambient_idle.gd') });
+  S.schedule('YSort/Nora', 16, 6);
+  S.node('Tina', 'Sprite2D', 'YSort', { position: S.V(160, 70), texture: S.res('Texture2D', 'res://assets/characters/tiina_sheet.png'), centered: 'false', offset: S.V(-6, -23), hframes: 2, script: S.res('Script', 'res://scripts/npc/ambient_idle.gd') });
+  S.schedule('YSort/Tina', 6, 16);
   S.node('Counter', 'Sprite2D', 'YSort', { position: S.V(132, 89), texture: S.res('Texture2D', 'res://assets/interiors/pood_counter.png'), centered: 'false', offset: S.V(0, -32) });
   S.node('Glow', 'Sprite2D', 'YSort/Counter', { modulate: GLOW, material: 'SubResource("Mat_unshaded")', texture: S.res('Texture2D', 'res://assets/interiors/pood_counter_glow.png'), centered: 'false', offset: S.V(0, -32) });
 
-  S.node('CounterTalk', 'Area2D', '.', { position: S.V(160, 80), script: S.res('Script', 'res://scripts/world/shop_counter.gd'), prompt_offset: S.V(0, -34), clerk: S.str('Noora'),
+  S.node('CounterTalk', 'Area2D', '.', { position: S.V(160, 80), script: S.res('Script', 'res://scripts/world/shop_counter.gd'), prompt_offset: S.V(0, -34), clerk: S.str('Nora'),
     stock: `Array[${S.res('Script', 'res://scripts/data/item_data.gd')}]([${S.res('Resource', 'res://data/items/coffee.tres')}, ${S.res('Resource', 'res://data/items/rye_bread.tres')}])`,
-    first_lines: `[["Noora", "Evening. One sec, I've nearly got this."], ["Ari", "That's a pentalobe screw. You're stripping it."], ["Noora", "It was stripped when I got it."], ["Noora", "...Okay. What do you want?"]]`,
+    first_lines: `[["Nora", "Evening. One sec, I've nearly got this."], ["Ari", "That's a pentalobe screw. You're stripping it."], ["Nora", "It was stripped when I got it."], ["Nora", "...Okay. What do you want?"]]`,
     greeting: S.str('You again. What do you want?'), nothing_line: S.str('Okay. Good talk.'), short_line: S.str('That\'s short. I can\'t, sorry, the till counts itself.'),
     thanks_lines: S.lines(['The machine makes it worse than whatever you have at home. Just so you know.', 'Last loaf. Lucky.']) });
   S.node('Shape', 'CollisionShape2D', 'CounterTalk', { position: S.V(0, 15), shape: S.rect(40, 10) });
   S.schedule('CounterTalk', 16, 6);
-  S.node('TiinaCounter', 'Area2D', '.', { position: S.V(160, 80), script: S.res('Script', 'res://scripts/world/shop_counter.gd'), prompt_offset: S.V(0, -34), clerk: S.str('Tiina'),
+  S.node('TiinaCounter', 'Area2D', '.', { position: S.V(160, 80), script: S.res('Script', 'res://scripts/world/shop_counter.gd'), prompt_offset: S.V(0, -34), clerk: S.str('Tina'),
     stock: `Array[${S.res('Script', 'res://scripts/data/item_data.gd')}]([${S.res('Resource', 'res://data/items/coffee.tres')}, ${S.res('Resource', 'res://data/items/rye_bread.tres')}])`,
-    first_lines: `[["Tiina", "Morning. Noora's on nights this week, if you're looking for her."], ["Ari", "I wasn't."], ["Tiina", "Sure."]]`,
+    first_lines: `[["Tina", "Morning. Nora's on nights this week, if you're looking for her."], ["Ari", "I wasn't."], ["Tina", "Sure."]]`,
     greeting: S.str('Hi again.'), nothing_line: S.str('Okay. Bye.'), short_line: S.str('Sorry, that\'s not enough.'),
     thanks_lines: S.lines(['From the machine. It\'s hot, at least.', 'Fresh this morning. Well. This morning somewhere.']) });
   S.node('Shape', 'CollisionShape2D', 'TiinaCounter', { position: S.V(0, 15), shape: S.rect(40, 10) });
@@ -111,7 +111,7 @@ const GLOW = 'Color(1.18, 1.15, 1.03, 1)';
   fs.writeFileSync(path.join(game, 'scenes/interiors/pood.tscn'), S.text());
 }
 
-// ================================================================ KARRO RAADIO (Edvin's repair shop; open 9-18)
+// ================================================================ CARR RADIO (Edwin's repair shop; open 9-18)
 {
   const S = makeScene();
   S.sub(`[sub_resource type="CanvasItemMaterial" id="Mat_unshaded"]\nlight_mode = 1\n`);
@@ -125,19 +125,19 @@ const GLOW = 'Color(1.18, 1.15, 1.03, 1)';
   L('Ceiling', 96, 70, [0.95, 0.9, 0.8], 0.45, 'light_192');
   S.node('YSort', 'Node2D', '.', { y_sort_enabled: 'true' });
   S.instance('Player', 'YSort', 'res://scenes/actors/player.tscn', { position: S.V(96, 108) });
-  S.node('Edvin', 'Sprite2D', 'YSort', { position: S.V(148, 66), texture: S.res('Texture2D', 'res://assets/characters/edvin_sheet.png'), centered: 'false', offset: S.V(-6, -23), hframes: 2, script: S.res('Script', 'res://scripts/npc/ambient_idle.gd') });
+  S.node('Edwin', 'Sprite2D', 'YSort', { position: S.V(148, 66), texture: S.res('Texture2D', 'res://assets/characters/edvin_sheet.png'), centered: 'false', offset: S.V(-6, -23), hframes: 2, script: S.res('Script', 'res://scripts/npc/ambient_idle.gd') });
   S.node('Counter', 'Sprite2D', 'YSort', { position: S.V(120, 80), texture: S.res('Texture2D', 'res://assets/interiors/karro_counter.png'), centered: 'false', offset: S.V(0, -28) });
   S.node('Glow', 'Sprite2D', 'YSort/Counter', { modulate: GLOW, material: 'SubResource("Mat_unshaded")', texture: S.res('Texture2D', 'res://assets/interiors/karro_counter_glow.png'), centered: 'false', offset: S.V(0, -28) });
-  S.node('Noora', 'Sprite2D', 'YSort', { position: S.V(74, 62), texture: S.res('Texture2D', 'res://assets/characters/noora_sheet.png'), centered: 'false', offset: S.V(-6, -23), hframes: 2, script: S.res('Script', 'res://scripts/npc/ambient_idle.gd') });
-  S.schedule('YSort/Noora', 10, 16);
+  S.node('Nora', 'Sprite2D', 'YSort', { position: S.V(74, 62), texture: S.res('Texture2D', 'res://assets/characters/noora_sheet.png'), centered: 'false', offset: S.V(-6, -23), hframes: 2, script: S.res('Script', 'res://scripts/npc/ambient_idle.gd') });
+  S.schedule('YSort/Nora', 10, 16);
 
   S.node('EdvinTalk', 'Area2D', '.', { position: S.V(148, 88), script: S.res('Script', 'res://scripts/npc/edvin.gd'), prompt_offset: S.V(0, -46) });
   S.node('Shape', 'CollisionShape2D', 'EdvinTalk', { shape: S.rect(28, 10) });
   S.inspect('NooraTalk', '.', 74, 70, 20, 10, [
-    '@Noora: Don\'t. I\'m sorting. If you touch a radio I lose my place.',
-    'A tray of tuning knobs, sorted by colour. Then by size, apparently.'], { repeat: ['@Noora: Still sorting.'], prompt: [0, -36] });
+    '@Nora: Don\'t. I\'m sorting. If you touch a radio I lose my place.',
+    'A tray of tuning knobs, sorted by colour. Then by size, apparently.'], { repeat: ['@Nora: Still sorting.'], prompt: [0, -36] });
   S.schedule('NooraTalk', 10, 16);
-  S.inspect('Shelves', '.', 50, 52, 80, 6, ['Radios from four decades. Edvin knows which ones work. None of them have price tags.'], { repeat: ['Radios.'], prompt: [0, -32] });
+  S.inspect('Shelves', '.', 50, 52, 80, 6, ['Radios from four decades. Edwin knows which ones work. None of them have price tags.'], { repeat: ['Radios.'], prompt: [0, -32] });
   S.inspect('Pegboard', '.', 124, 56, 20, 6, ['Every tool has its outline drawn on the board. One outline is empty: the kit he lends out.'], { prompt: [0, -40] });
   S.inspect('Crates', '.', 26, 94, 34, 6, ['"PHONES, OLD". "PHONES, OLDER". "DO NOT".'], { prompt: [0, -26] });
 
@@ -149,7 +149,7 @@ const GLOW = 'Color(1.18, 1.15, 1.03, 1)';
   fs.writeFileSync(path.join(game, 'scenes/interiors/karro_raadio.tscn'), S.text());
 }
 
-// ================================================================ CAFÉ MESI (Ülle; open 8-18). The menu-board job.
+// ================================================================ CAFÉ MESI (Ellen; open 8-18). The menu-board job.
 {
   const S = makeScene();
   S.sub(`[sub_resource type="CanvasItemMaterial" id="Mat_unshaded"]\nlight_mode = 1\n`);
@@ -165,7 +165,7 @@ const GLOW = 'Color(1.18, 1.15, 1.03, 1)';
   L('CakeCase', 110, 24, [1, 0.9, 0.7], 0.4, 'light_64'); L('Register', 149, 50, [1, 0.85, 0.6], 0.3, 'light_32');
   S.node('YSort', 'Node2D', '.', { y_sort_enabled: 'true' });
   S.instance('Player', 'YSort', 'res://scenes/actors/player.tscn', { position: S.V(32, 108) });
-  S.node('Ulle', 'Sprite2D', 'YSort', { position: S.V(128, 64), texture: S.res('Texture2D', 'res://assets/characters/ulle_sheet.png'), centered: 'false', offset: S.V(-6, -23), hframes: 2, script: S.res('Script', 'res://scripts/npc/ambient_idle.gd') });
+  S.node('Ellen', 'Sprite2D', 'YSort', { position: S.V(128, 64), texture: S.res('Texture2D', 'res://assets/characters/ulle_sheet.png'), centered: 'false', offset: S.V(-6, -23), hframes: 2, script: S.res('Script', 'res://scripts/npc/ambient_idle.gd') });
   S.node('Counter', 'Sprite2D', 'YSort', { position: S.V(100, 78), texture: S.res('Texture2D', 'res://assets/interiors/cafe_counter.png'), centered: 'false', offset: S.V(0, -30) });
   S.node('Glow', 'Sprite2D', 'YSort/Counter', { modulate: GLOW, material: 'SubResource("Mat_unshaded")', texture: S.res('Texture2D', 'res://assets/interiors/cafe_counter_glow.png'), centered: 'false', offset: S.V(0, -30) });
 
@@ -176,12 +176,12 @@ const GLOW = 'Color(1.18, 1.15, 1.03, 1)';
   S.node('Shape', 'CollisionShape2D', 'MenuPanel', { shape: S.rect(16, 8) });
   S.inspect('RaulPhoto', '.', 22, 50, 18, 8, [
     'A framed photo. A boy in a green football kit, holding a cup over his head with both hands.',
-    'Written on the mount: "Raul, no. 17, champions 2019".'], { clue: 'raul_pin', repeat: ['Raul, no. 17, champions 2019.'], prompt: [0, -40] });
+    'Written on the mount: "Ryan, no. 17, champions 2019".'], { clue: 'raul_pin', repeat: ['Ryan, no. 17, champions 2019.'], prompt: [0, -40] });
   S.inspect('PaperMenu', '.', 112, 86, 14, 10, [
     'The paper menu, hand-written, taped to the counter since the power cut.',
     'HONEY at the top, then a line. Coffee 2.20. Tea 1.80. Pastry 1.50. Soup 4.50. In that order.'], { flag: 'read_paper_menu', repeat: ['Coffee, tea, pastry, soup.'], prompt: [0, -36] });
   S.inspect('Cakes', '.', 110, 50, 20, 6, ['Three slices of cinnamon twist and a cake nobody has explained.'], { prompt: [0, -30] });
-  S.inspect('Calendar', '.', 41, 50, 10, 8, ['A calendar from a tyre shop. Every Tuesday is circled. Nobody knows why, including \u00dclle.'], { prompt: [0, -40] });
+  S.inspect('Calendar', '.', 41, 50, 10, 8, ['A calendar from a tyre shop. Every Tuesday is circled. Nobody knows why, including Ellen.'], { prompt: [0, -40] });
 
   S.door('Exit', '.', 32, 118, 24, 10, { scene: 'res://scenes/world/kaaru_street.tscn', spawn: 'from_cafe', prompt: [0, -32] });
   S.spawn('FromStreet', '.', 32, 112, 'from_street', 1);

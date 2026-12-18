@@ -2,9 +2,9 @@ extends CanvasLayer
 ## Autoload "TextBox": the one text box for thoughts, signs, dialogue and choices.
 ##
 ##   await TextBox.say(["First page.", "Second page."])          # Ari's thoughts, no name tag
-##   await TextBox.say(["Evening."], "Noora")                     # every page from Noora
-##   await TextBox.say([["Noora", "Evening."], ["Ari", "Hi."]])   # mixed speakers
-##   var i: int = await TextBox.choose(["Coffee", "Nothing."], "What do you want?", "Noora", 1)
+##   await TextBox.say(["Evening."], "Nora")                     # every page from Nora
+##   await TextBox.say([["Nora", "Evening."], ["Ari", "Hi."]])   # mixed speakers
+##   var i: int = await TextBox.choose(["Coffee", "Nothing."], "What do you want?", "Nora", 1)
 ##
 ## Text types out; E / A finishes the page, then turns it. In choices, up/down
 ## move and E / A picks; Esc / B picks `cancel_index` if one is given.

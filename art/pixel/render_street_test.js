@@ -173,7 +173,7 @@ EMIT = 1; for (let j = 0; j < 24; j++) for (let i = 0; i < 38; i++) px(247 + i, 
 for (const x of [252, 270]) { hline(x, x + 8, 84, '#4a2c1c'); vline(x + 4, 85, 89, '#4a2c1c'); }
 text('MESI', 172, 60, '#e7c48e');
 
-// ground floor: KARRO RAADIO (amber, the one neon sign)
+// ground floor: CARR RADIO (amber, the one neon sign)
 rect(296, 65, 62, 26, P.frame);
 EMIT = 1;
 for (let j = 0; j < 24; j++) for (let i = 0; i < 60; i++) px(297 + i, 66 + j, j < 8 ? '#e0a060' : '#b8743c');
@@ -247,7 +247,7 @@ ellipse(140, 113, 4, 2, '#000000'); rect(136, 104, 9, 9, P.binG); hline(136, 144
 // bench
 rect(398, 106, 28, 2, P.woodD); rect(398, 110, 28, 4, P.wood); hline(398, 425, 110, '#6e4a33');
 vline(400, 114, 117, P.k); vline(423, 114, 117, P.k); hline(399, 426, 118, P.shadow);
-// bicycle leaning on Karro window
+// bicycle leaning on Carr window
 ring(304, 104, 5, '#0b0e11'); ring(320, 104, 5, '#0b0e11');
 line(304, 104, 310, 97, '#0b0e11'); line(310, 97, 317, 97, '#0b0e11'); line(317, 97, 320, 104, '#0b0e11'); line(310, 97, 312, 104, '#0b0e11'); line(312, 104, 317, 97, '#0b0e11');
 hline(315, 318, 95, '#0b0e11'); hline(308, 311, 95, '#0b0e11');

@@ -18,7 +18,11 @@ No implementation has started. Nothing is final.
 4. **Combat.** Recommended: replace it with a small **scuffle-and-escape** system, **no firearms**. Agree?
 5. **Progression.** Recommended: **five skills, one layer**, taught partly by NPCs, instead of 6 attributes + 6 skill trees. Agree, or keep attributes?
 6. **Customisation.** Recommended: jacket, backpack, hair and colours only for now.
-7. **Story spine.** Rand as the sender, Ari's softened memory (not amnesia), Danel's phones as the cause, four value-based endings. Does this feel like the story you want? Anything off-limits?
-8. **Protagonist.** Fixed surname "Kesk", default first name "Ari" (editable), player-chosen pronouns and appearance. OK?
+7. **Story spine.** Reed as the sender, Ari's softened memory (not amnesia), Daniel's phones as the cause, four value-based endings. Does this feel like the story you want? Anything off-limits?
+8. **Protagonist.** Fixed surname "Kemp", default first name "Ari" (editable), player-chosen pronouns and appearance. OK?
 9. **Godot version:** decided, **4.7.2 stable** (installed on your machine). Pinned in `game/project.godot`.
 10. **Your time.** Roughly how many hours a week? It changes the schedule: ~7–10 months full-time for the slice, ~2.5× that part-time.
+
+## Decided later
+
+- **English names for people (2026-12-18).** You asked to rename the cast to English names. Places (Kaaru, Köie, Telefonimägi, Pood, Kaldmaa) keep their Estonian-style names. The full old → new table is in the "Rename" log in `game/README.md`.

@@ -12,7 +12,7 @@ func run(_player: Player) -> void:
 		await TextBox.say(["Pair 09 runs clean now. Somebody in 1962 would approve."])
 		return
 	if not JobData.reached(job_id, "accepted"):
-		await TextBox.say(["Frame X2. Hundreds of jumpers, some older than Pavel. Not Ari's to touch."])
+		await TextBox.say(["Frame X2. Hundreds of jumpers, some older than Paul. Not Ari's to touch."])
 		return
 	if not GameState.has_clue("x2_fault"):
 		await TextBox.say(["Hundreds of pairs, and no idea which. The intercom would know where its lines fail."])
@@ -30,5 +30,5 @@ func run(_player: Player) -> void:
 	JobData.advance_to(job_id, "fixed")
 	await TextBox.say([
 		"Somewhere across the courtyard, an intercom chirps once.",
-		"Pavel will want to hear it from Mrs Lepp, not from Ari.",
+		"Paul will want to hear it from Mrs Lee, not from Ari.",
 	])

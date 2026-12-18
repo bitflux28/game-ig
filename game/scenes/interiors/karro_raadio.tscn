@@ -109,7 +109,7 @@ y_sort_enabled = true
 [node name="Player" parent="YSort" instance=ExtResource("7_player")]
 position = Vector2(96, 108)
 
-[node name="Edvin" type="Sprite2D" parent="YSort"]
+[node name="Edwin" type="Sprite2D" parent="YSort"]
 position = Vector2(148, 66)
 texture = ExtResource("8_edvin_sheet")
 centered = false
@@ -130,7 +130,7 @@ texture = ExtResource("11_karro_counter_glow")
 centered = false
 offset = Vector2(0, -28)
 
-[node name="Noora" type="Sprite2D" parent="YSort"]
+[node name="Nora" type="Sprite2D" parent="YSort"]
 position = Vector2(74, 62)
 texture = ExtResource("12_noora_sheet")
 centered = false
@@ -138,7 +138,7 @@ offset = Vector2(-6, -23)
 hframes = 2
 script = ExtResource("9_ambient_idle")
 
-[node name="Scheduled" type="Node" parent="YSort/Noora"]
+[node name="Scheduled" type="Node" parent="YSort/Nora"]
 script = ExtResource("13_scheduled")
 from_hour = 10
 to_hour = 16
@@ -155,8 +155,8 @@ shape = SubResource("Rect_28x10")
 position = Vector2(74, 70)
 script = ExtResource("15_inspectable")
 prompt_offset = Vector2(0, -36)
-lines = PackedStringArray("@Noora: Don't. I'm sorting. If you touch a radio I lose my place.", "A tray of tuning knobs, sorted by colour. Then by size, apparently.")
-repeat_lines = PackedStringArray("@Noora: Still sorting.")
+lines = PackedStringArray("@Nora: Don't. I'm sorting. If you touch a radio I lose my place.", "A tray of tuning knobs, sorted by colour. Then by size, apparently.")
+repeat_lines = PackedStringArray("@Nora: Still sorting.")
 
 [node name="Shape" type="CollisionShape2D" parent="NooraTalk"]
 shape = SubResource("Rect_20x10")
@@ -170,7 +170,7 @@ to_hour = 16
 position = Vector2(50, 52)
 script = ExtResource("15_inspectable")
 prompt_offset = Vector2(0, -32)
-lines = PackedStringArray("Radios from four decades. Edvin knows which ones work. None of them have price tags.")
+lines = PackedStringArray("Radios from four decades. Edwin knows which ones work. None of them have price tags.")
 repeat_lines = PackedStringArray("Radios.")
 
 [node name="Shape" type="CollisionShape2D" parent="Shelves"]

@@ -748,7 +748,7 @@ target_scene = "res://scenes/interiors/cafe_mesi.tscn"
 target_spawn = "from_street"
 open_from = 8
 open_to = 18
-closed_lines = PackedStringArray("Locked. A note taped to the glass: \"Closed. 8–18. Ülle.\"")
+closed_lines = PackedStringArray("Locked. A note taped to the glass: \"Closed. 8–18. Ellen.\"")
 
 [node name="Shape" type="CollisionShape2D" parent="Doors/CafeMesi"]
 position = Vector2(0, 2)
@@ -762,7 +762,7 @@ target_scene = "res://scenes/interiors/karro_raadio.tscn"
 target_spawn = "from_street"
 open_from = 9
 open_to = 18
-closed_lines = PackedStringArray("KARRO RADIO. Edvin's shop. Open 9–18.", "Locked. The light in the back is always on; Edvin says it keeps people honest.")
+closed_lines = PackedStringArray("CARR RADIO. Edwin's shop. Open 9–18.", "Locked. The light in the back is always on; Edwin says it keeps people honest.")
 
 [node name="Shape" type="CollisionShape2D" parent="Doors/KarroRaadio"]
 position = Vector2(0, 2)
@@ -867,7 +867,7 @@ script = ExtResource("57_scheduled")
 from_hour = 9
 to_hour = 18
 
-[node name="Pavel" type="Sprite2D" parent="YSort"]
+[node name="Paul" type="Sprite2D" parent="YSort"]
 position = Vector2(596, 104)
 texture = ExtResource("59_pavel_sheet")
 centered = false
@@ -875,7 +875,7 @@ offset = Vector2(-6, -23)
 hframes = 2
 script = ExtResource("60_ambient_idle")
 
-[node name="Scheduled" type="Node" parent="YSort/Pavel"]
+[node name="Scheduled" type="Node" parent="YSort/Paul"]
 script = ExtResource("57_scheduled")
 from_hour = 9
 to_hour = 18
@@ -954,10 +954,10 @@ needs_login = true
 auth_vendor = "lumetra"
 auth_user = "admin"
 auth_pass = "lm-setup-0000"
-files = {"calls.log": "last 48 h, mostly Pavel testing.\n03:12 mains lost. 03:14 mains restored.\n03:14 self-test: pair 04 FAIL at frame X2. pair 09 FAIL at frame X2.\n03:15 fallback: route 09 via 04.\n(frame X2: the old telephone exchange, across the courtyard.)", "routing.cfg": "flat 1 -> pair 01\nflat 4 -> pair 04\nflat 7 -> pair 07\nflat 9 -> pair 04   # fallback, see calls.log", "residents.db": "(encrypted. good.)"}
+files = {"calls.log": "last 48 h, mostly Paul testing.\n03:12 mains lost. 03:14 mains restored.\n03:14 self-test: pair 04 FAIL at frame X2. pair 09 FAIL at frame X2.\n03:15 fallback: route 09 via 04.\n(frame X2: the old telephone exchange, across the courtyard.)", "routing.cfg": "flat 1 -> pair 01\nflat 4 -> pair 04\nflat 7 -> pair 07\nflat 9 -> pair 04   # fallback, see calls.log", "residents.db": "(encrypted. good.)"}
 file_clues = {"calls.log": "x2_fault"}
 flats = PackedStringArray("1", "4", "7", "9")
-answers = PackedStringArray("Mr Saar: Saar. Who? No.", "Mrs Lepp: Pavel, I know it's you.", "", "Mrs Lepp: this is flat four.")
+answers = PackedStringArray("Mr Sayer: Sayer. Who? No.", "Mrs Lee: Paul, I know it's you.", "", "Mrs Lee: this is flat four.")
 crossed_job = "buzz_me_in"
 
 [node name="TramDisplay" type="Node2D" parent="Hacks"]

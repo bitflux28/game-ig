@@ -5,8 +5,8 @@
 [resource]
 script = ExtResource("1_clue")
 id = "raul_pin"
-title = "Raul, no. 17"
-text = "Ülle's nephew Raul installed the menu board. Shirt number 17, champions 2019. Ülle says he uses that team for everything."
-answer_label = "Raul's shirt number and the year"
+title = "Ryan, no. 17"
+text = "Ellen's nephew Ryan installed the menu board. Shirt number 17, champions 2019. Ellen says he uses that team for everything."
+answer_label = "Ryan's shirt number and the year"
 answer = "172019"
 tags = PackedStringArray("pin")

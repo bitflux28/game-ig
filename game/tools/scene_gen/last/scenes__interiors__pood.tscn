@@ -115,7 +115,7 @@ y_sort_enabled = true
 [node name="Player" parent="YSort" instance=ExtResource("7_player")]
 position = Vector2(160, 108)
 
-[node name="Noora" type="Sprite2D" parent="YSort"]
+[node name="Nora" type="Sprite2D" parent="YSort"]
 position = Vector2(160, 70)
 texture = ExtResource("8_noora_sheet")
 centered = false
@@ -123,12 +123,12 @@ offset = Vector2(-6, -23)
 hframes = 2
 script = ExtResource("9_ambient_idle")
 
-[node name="Scheduled" type="Node" parent="YSort/Noora"]
+[node name="Scheduled" type="Node" parent="YSort/Nora"]
 script = ExtResource("10_scheduled")
 from_hour = 16
 to_hour = 6
 
-[node name="Tiina" type="Sprite2D" parent="YSort"]
+[node name="Tina" type="Sprite2D" parent="YSort"]
 position = Vector2(160, 70)
 texture = ExtResource("11_tiina_sheet")
 centered = false
@@ -136,7 +136,7 @@ offset = Vector2(-6, -23)
 hframes = 2
 script = ExtResource("9_ambient_idle")
 
-[node name="Scheduled" type="Node" parent="YSort/Tiina"]
+[node name="Scheduled" type="Node" parent="YSort/Tina"]
 script = ExtResource("10_scheduled")
 from_hour = 6
 to_hour = 16
@@ -158,9 +158,9 @@ offset = Vector2(0, -32)
 position = Vector2(160, 80)
 script = ExtResource("14_shop_counter")
 prompt_offset = Vector2(0, -34)
-clerk = "Noora"
+clerk = "Nora"
 stock = Array[ExtResource("15_item_data")]([ExtResource("16_coffee"), ExtResource("17_rye_bread")])
-first_lines = [["Noora", "Evening. One sec, I've nearly got this."], ["Ari", "That's a pentalobe screw. You're stripping it."], ["Noora", "It was stripped when I got it."], ["Noora", "...Okay. What do you want?"]]
+first_lines = [["Nora", "Evening. One sec, I've nearly got this."], ["Ari", "That's a pentalobe screw. You're stripping it."], ["Nora", "It was stripped when I got it."], ["Nora", "...Okay. What do you want?"]]
 greeting = "You again. What do you want?"
 nothing_line = "Okay. Good talk."
 short_line = "That's short. I can't, sorry, the till counts itself."
@@ -179,9 +179,9 @@ to_hour = 6
 position = Vector2(160, 80)
 script = ExtResource("14_shop_counter")
 prompt_offset = Vector2(0, -34)
-clerk = "Tiina"
+clerk = "Tina"
 stock = Array[ExtResource("15_item_data")]([ExtResource("16_coffee"), ExtResource("17_rye_bread")])
-first_lines = [["Tiina", "Morning. Noora's on nights this week, if you're looking for her."], ["Ari", "I wasn't."], ["Tiina", "Sure."]]
+first_lines = [["Tina", "Morning. Nora's on nights this week, if you're looking for her."], ["Ari", "I wasn't."], ["Tina", "Sure."]]
 greeting = "Hi again."
 nothing_line = "Okay. Bye."
 short_line = "Sorry, that's not enough."

@@ -5,7 +5,7 @@ Hacking happens on the street now, from Ari's phone, with real techniques instea
 - Open a terminal on one: scan Wi-Fi, join an open setup network, probe ports, read a web page that leaks the installer manual, log in with the factory password, read logs.
 - Record a camera's stream and loop it back into the live feed, then unlock the door it watches.
 
-The second job, "Buzz Me In" for Pavel, uses all of it, and ends with rewiring a 1962 frame in the old telephone exchange (the Patchboard). Everything from M4 still works.
+The second job, "Buzz Me In" for Paul, uses all of it, and ends with rewiring a 1962 frame in the old telephone exchange (the Patchboard). Everything from M4 still works.
 
 **Engine:** Godot **4.7.2** stable (pinned). Renderer: Compatibility.
 
@@ -155,12 +155,12 @@ Select **Ground** → the **TileMap** panel at the bottom → pick tiles from `g
 
 ### Things to read, pick up and buy (M3)
 
-- **Something to look at:** an **Area2D** with `inspectable.gd` and a CollisionShape2D where Ari stands. Fill **Lines** (one page per entry). **Repeat Lines** are shown on later visits. **Speaker** is empty for Ari's own observations. A page that starts with `@Name: ` is said by Name (the computer's messages use `@Edvin: …`).
+- **Something to look at:** an **Area2D** with `inspectable.gd` and a CollisionShape2D where Ari stands. Fill **Lines** (one page per entry). **Repeat Lines** are shown on later visits. **Speaker** is empty for Ari's own observations. A page that starts with `@Name: ` is said by Name (the computer's messages use `@Edwin: …`).
 - **Something to pick up:** the same, with `pickup.gd`, **Item Id** = an id from `data/items/`, and the sprite as a child node. Once taken, it stays gone (GameState remembers).
 - **A new item:** duplicate a file in `data/items/`, change **Id**, name, description, icon and price.
 - **A locked door:** Door → **Required Item** (e.g. `keys`) and **Locked Lines**. A door with no Target Scene and some Locked Lines is just a closed door that says something.
-- **A shop:** an Area2D with `shop_counter.gd`: **Clerk**, **Stock** (ItemData files), **First Lines** (`["Noora", "text"]` pairs), **Thanks Lines** (one per stock item).
-- **From code:** `await TextBox.say(["…"], "Noora")`, `var i: int = await TextBox.choose(["Yes", "No"], "Sure?", "Noora", 1)`, `GameState.add_item("coffee")`, `GameState.set_flag("x")`.
+- **A shop:** an Area2D with `shop_counter.gd`: **Clerk**, **Stock** (ItemData files), **First Lines** (`["Nora", "text"]` pairs), **Thanks Lines** (one per stock item).
+- **From code:** `await TextBox.say(["…"], "Nora")`, `var i: int = await TextBox.choose(["Yes", "No"], "Sure?", "Nora", 1)`, `GameState.add_item("coffee")`, `GameState.set_flag("x")`.
 
 ### Adding a light by hand
 
@@ -217,7 +217,7 @@ To rebuild the TileSet (and repaint Köie Street's ground from the text map; see
 - `--player-pos=x,y`, `--hold=<action>` (repeatable) or `--hold=<action>@<from>-<to>`, `--press=<action>@<physics frame>` (a real input event, so doors and text boxes react), `--warp=x,y@<frame>`, `--at=<physics frame>` (capture then; best with presses), `--frames=<n>` (rendered frames before the capture, if no `--at`), `--dry` (no rain).
 - The capture also prints money, pockets and whether the text box is open.
 - Typing: `--type=<text>@<frame>` types into the terminal as real key presses, then Enter.
-- **Test runner:** `node tools/test/run.js <scene> <name> '<steps>'` with the `GODOT` env var set. Saved regressions: `tools/test/full_slice.json` (start in the flat; ends €63.40, menu job paid) and `tools/test/buzz_me_in.json` (start on the street with `--give=phone`; ends €48.40, Pavel's job paid).
+- **Test runner:** `node tools/test/run.js <scene> <name> '<steps>'` with the `GODOT` env var set. Saved regressions: `tools/test/full_slice.json` (start in the flat; ends €63.40, menu job paid) and `tools/test/buzz_me_in.json` (start on the street with `--give=phone`; ends €48.40, Paul's job paid).
 - State setup: `--give=<item>`, `--clue=<id>`, `--flag=<name>[=<value>]` (e.g. `--flag=job:menu_board=accepted`), `--money=<cents>`, `--time=HH:MM`. `--fast-text` makes text appear instantly. With these you can start any scene in the middle of the story.
 - The capture prints the time, clues, money, pockets and job states.
 - To start in another scene, put its path before the `--`: `... --path . res://scenes/interiors/ari_apartment.tscn -- --capture=flat.png`
@@ -238,6 +238,40 @@ Frames are rendered frames; presses count physics ticks (60/s). At 300 fps, 600 
 
 ---
 
+## Development log: English names for people (2026-12-18)
+
+You asked to give people English names in place of Estonian-style ones like Ülle. Every person in the game text, data, scenes, generators and design docs was renamed. Places were not renamed.
+
+| Old | New | | Old | New |
+|---|---|---|---|---|
+| Edvin Karro (Karro/Kärro Radio, Karro Raadio) | Edwin Carr (Carr Radio) | | Ülle Mets | Ellen Marsh |
+| Raul (Ülle's nephew) | Ryan | | Pavel Ignatyev | Paul Ingram |
+| Noora Haddad | Nora Hadley | | Tiina (grocery) | Tina |
+| Mrs Lepp, Mr Saar (intercom) | Mrs Lee, Mr Sayer | | Ruslan | Russell |
+| Juhan | Julian | | Dorota "Dora" Wiśniewska | Dorothy "Dora" Wells |
+| Danel Aru | Daniel Ash | | Vera Sild | Vera Sloane |
+| Georgi "Gosha" Belov | George "Georgie" Bell | | Siiri Mänd | Sophie Mann |
+| Oskar Puhk | Oscar Pike | | Aleksander / Marta Rand | Alexander / Martha Reed |
+| Lenna Sarv | Lena Shaw | | Liis Ender (Liis Varik) | Lisa Hart (Lisa Varley) |
+| Ari Kesk, Kaja Kesk | Ari Kemp, Kay Kemp | | | |
+
+Ari, Vera, Dora and "Mum" stay as they are. Ari is the editable default name and already reads as English.
+
+### How it was done
+- One whole-word, case-sensitive substitution over every tracked text file, including `tools/scene_gen/last/`, so the scene generator still matches the scenes and `regen` runs cleanly. Also covered: escaped `\u00dclle`, the all-caps forms (KARRO RADIO, RYAN_MIX), and the visible file names `invoice_carr_oct/nov.txt`.
+- The paper menu's signature "- Ü." is now "- E." (`build_art.js`; `menu_mesi_paper.png` is the only PNG that changed).
+- **Kept on purpose:** internal ids and file names (`raul_pin`, `scripts/npc/ulle.gd`, `pavel.gd`, `edvin.gd`, `*_sheet.png`, `karro_raadio.tscn`, flags like `told_pavel_x2`, compound node names like `KarroRaadio` and `TiinaCounter`). Players never see them, and renaming them means moving files Godot tracks by uid. That can be done later in a separate change if you want.
+
+### Tested (Godot 4.7.2, Windows)
+- `build_art.js` and `regen.js` rerun; `--import` has no errors.
+- `full_slice.json`: €63.40, menu job paid. `buzz_me_in.json`: €48.40, Buzz Me In paid. `pc_route.json`: learns `lumetra_default`.
+- The Messages screen shows "Edwin" and "Ellen's menu" (`names_messages`).
+
+### Not tested
+- Reading every renamed line in the game by hand. Text widths changed slightly, so a long line could now wrap differently.
+
+---
+
 ## Development log: hacking polish (after M5, 2026-12-18)
 
 ### Done
@@ -247,14 +281,14 @@ Frames are rendered frames; presses count physics ticks (60/s). At 300 fps, 600 
 - **The phone view's** own panel and hint hide while the terminal is open.
 - **Hacks show in the world:** the phone view brackets devices Ari has a hold on in amber (logged in, a camera replaying, a light switched off), and the exchange door's card reader LED turns green once it's unlocked.
 - **Ari's PC:** files now open. `work/router_notes.txt` is a second way to learn the Lumetra factory login.
-- **Pavel:** if Ari unlocked the exchange on a live camera (`seen_at_exchange`), Pavel mentions a man from the city asking questions.
+- **Paul:** if Ari unlocked the exchange on a live camera (`seen_at_exchange`), Paul mentions a man from the city asking questions.
 - **Test tools:** typing now sends physical key codes (like a real keyboard); new steps `tn <text>` (type without Enter) and `k <Key>` (one named key, e.g. Tab); `RUN_TIMEOUT` env var for long runs.
 
 ### Tested (scripted runs)
 - Typing W/A/S/D/Q/E/I as physical keys into the terminal: Ari doesn't move, no pockets open, the phone stays up, and every letter lands in the command line (`m6_keys`).
 - Tab-completed `connect` and `use`; three wrong logins, close, reopen: still locked out (`m6_tab_lock`).
 - Colored output (`m6_terminal`); amber brackets after camera replay plus unlock (`m6_owned`); green LED (`m6_led`).
-- Unlock without the replay sets `seen_at_exchange`; Pavel's new line plays (`m6_pavel_seen`). Streetlight `light off` run.
+- Unlock without the replay sets `seen_at_exchange`; Paul's new line plays (`m6_pavel_seen`). Streetlight `light off` run.
 
 ### Verified afterwards (2026-12-18, second session, Godot 4.7.2, Windows)
 - Both regressions rerun from a fresh clone: `full_slice.json` ends €63.40, `job:menu_board=paid`; `buzz_me_in.json` ends €48.40, `job:buzz_me_in=paid` (`regress_slice`, `regress_buzz`).
@@ -285,17 +319,17 @@ Frames are rendered frames; presses count physics ticks (60/s). At 300 fps, 600 
   - The city camera over the exchange door, and the door's controller, on the same maintenance network.
 - **The chain:** record the camera, replay the clip into the live feed, then unlock the door. Unlocking without the replay also works, but sets `seen_at_exchange` for the story to use later. Being seen isn't failure.
 - **"Buzz Me In"**, the second job, end to end:
-  1. Pavel (new character, 9–18 on a ladder by Ari's door) gives it.
-  2. The intercom hack finds the cause; Pavel hears it ("I didn't hear you say you'd go in there").
+  1. Paul (new character, 9–18 on a ladder by Ari's door) gives it.
+  2. The intercom hack finds the cause; Paul hears it ("I didn't hear you say you'd go in there").
   3. The camera and door chain gets Ari in.
   4. The old exchange is a new interior: relay racks, a ledger from 1994, Frame X2.
-  5. The Patchboard rewires pairs 04/09. Pavel pays €25.
+  5. The Patchboard rewires pairs 04/09. Paul pays €25.
 - **Patchboard puzzle:** brass and bakelite drawn at native resolution, jumpers light up as far as the signal gets, two burnt sockets, a fixed layout from JSON, no timer or fail state.
 - **Font:** `@ ~ $ | { } ^` added for the terminal.
 - **Tests:** the test runner moved into the project (`tools/test/`), with no machine-specific paths, a Patchboard solver, typing, and saved regression step lists.
 
 ### Tested (actually run, Godot 4.7.2, Windows)
-- Buzz Me In from the street, one scripted run with typed commands: accept, intercom hack, tell Pavel, camera replay, door unlock, exchange, Patchboard, paid. End: €48.40, job paid, clues lumetra_default and x2_fault.
+- Buzz Me In from the street, one scripted run with typed commands: accept, intercom hack, tell Paul, camera replay, door unlock, exchange, Patchboard, paid. End: €48.40, job paid, clues lumetra_default and x2_fault.
 - The M4 regression from a fresh start, rerun: still €63.40, menu job paid.
 - All five interiors and the street load without errors.
 - Refusals: `ls` before login, three wrong logins then a 60 s lockout (even the right password is refused during it). Captures: `m5_hack_mode`, `m5_terminal`, `m5_chain`, `m5_patchboard_start`, `m5_patchboard_solved`, `m5_buzz_me_in`, `m5_refusals`.
@@ -308,7 +342,7 @@ Frames are rendered frames; presses count physics ticks (60/s). At 300 fps, 600 
 - **Typed commands.** The design said "no free text" for passwords. I kept the spirit: nothing rewards guessing (lockouts), and every login Ari needs is findable in the world. Typing itself is what you asked for.
 - **Realism is simplified where it would only cost time:** joining a network takes half a second, "record 30" takes one second, and there's one host per network address.
 - The PC desktop has no terminal yet. Its Files app still has `router_notes.txt`, which should also teach logins; that's for later.
-- Pavel stands on the street rather than in a stairwell. The stairwell is still not built.
+- Paul stands on the street rather than in a stairwell. The stairwell is still not built.
 - It still always looks like night.
 
 ### Next recommended milestone
@@ -320,9 +354,9 @@ Frames are rendered frames; presses count physics ticks (60/s). At 300 fps, 600 
 
 ### Completed
 - **The menu-board job, end to end**, with all three designed routes:
-  - **Knowledge:** the photo of Raul ("no. 17, champions 2019") gives a clue.
-  - **Social:** ask Ülle to call Raul. He answers from bed and gives the code.
-  - **Physical:** the panel needs Edvin's repair kit. Connecting to the controller needs the phone.
+  - **Knowledge:** the photo of Ryan ("no. 17, champions 2019") gives a clue.
+  - **Social:** ask Ellen to call Ryan. He answers from bed and gives the code.
+  - **Physical:** the panel needs Edwin's repair kit. Connecting to the controller needs the phone.
 - The PIN prompt lists only what Ari knows. With nothing known, it explains why guessing is a bad idea and points Ari at people and things.
 - **Recovery puzzle** (`scripts/puzzles/recovery_puzzle.gd`): six strips of the café's menu screen, out of order, two mirrored. Each strip is one readable line. A honey drip down the left edge and a honeycomb column on the right run through every strip, so they show what fits where; a mirrored strip puts them on the wrong side. The strips sit apart with gaps and slide together when solved. It works with keyboard and gamepad, with no timer and no fail state.
   - The scramble is fixed, the same for everyone and for the tests.
@@ -331,9 +365,9 @@ Frames are rendered frames; presses count physics ticks (60/s). At 300 fps, 600 
     2. Sharp, but text cut across every strip edge, with the frame inside the picture: in a scrambled state it looked like broken rendering.
     3. The current one.
   - If Ari read the hand-written menu on the counter, that paper note appears beside the puzzle as a hint.
-- **Payoff:** €40, Ülle's line about free coffee, and the street's menu screen changing. After that, Ülle offers a free coffee once a day.
-- **Two new interiors:** Karro Radio (Edvin, and Noora 10–16 sorting knobs) and Honey Café (Ülle, the photo, the paper menu, the panel). Their street doors open 9–18 and 8–18.
-- **Edvin and Ülle** sprites and dialogue. **Tiina** runs the grocery by day; Noora works there 16–06.
+- **Payoff:** €40, Ellen's line about free coffee, and the street's menu screen changing. After that, Ellen offers a free coffee once a day.
+- **Two new interiors:** Carr Radio (Edwin, and Nora 10–16 sorting knobs) and Honey Café (Ellen, the photo, the paper menu, the panel). Their street doors open 9–18 and 8–18.
+- **Edwin and Ellen** sprites and dialogue. **Tina** runs the grocery by day; Nora works there 16–06.
 - **Ari's computer:** a desktop with Messages, Jobs and Files.
   - Messages: replies have a tone (warm, dry or avoidant) that is stored for people to react to later.
   - Jobs: the job board, with progress. You can also take the job from here.
@@ -347,7 +381,7 @@ Frames are rendered frames; presses count physics ticks (60/s). At 300 fps, 600 
 |---|---|---|
 | POOD | Grocery (sign GROCERY; inside "OPEN 24") | street sign, grocery wall, text |
 | Café Mesi / MESI | Honey Café / HONEY | street sign, menu, job place |
-| Karro Raadio / RAADIO | Karro Radio / RADIO | neon sign, text |
+| Carr Radio / RAADIO | Carr Radio / RADIO | neon sign, text |
 | PAGARI (shutter) | BAKERY | Ari's building's shop sign |
 | APTEEK | PHARMACY | street sign |
 | TELEFON | TELEPHONE | relief over the substation |
@@ -356,36 +390,36 @@ Frames are rendered frames; presses count physics ticks (60/s). At 300 fps, 600 
 | Telefonimägi | Telephone Hill | photo, tram stop, file name |
 | KOHV, TEE, PIRUKAS, SUPP | COFFEE, TEA, PASTRY, SOUP | menu picture and paper menu |
 | kringel | cinnamon twist | café cakes |
-| tädi | auntie | Raul's lines, his file |
-| Tartu | "away at university" | Ülle |
+| tädi | auntie | Ryan's lines, his file |
+| Tartu | "away at university" | Ellen |
 | 23,40 € | €23.40 | every price |
 
-**Kept on purpose:** people's names (Ari, Edvin, Ülle, Noora, Tiina, Raul, Liis, Pavel), because they are names, not words. "Kaaru" (the neighbourhood) and "Velsa" (the city, as in *Velsa Daily*) are kept for the same reason. Internal file names such as `pood.tscn` and `sign_pood.png` are unchanged, because renaming them risks broken references for no visible gain. Say if you also want the people or the city renamed.
+**Kept on purpose:** people's names (Ari, Edwin, Ellen, Nora, Tina, Ryan, Lisa, Paul), because they are names, not words. "Kaaru" (the neighbourhood) and "Velsa" (the city, as in *Velsa Daily*) are kept for the same reason. Internal file names such as `pood.tscn` and `sign_pood.png` are unchanged, because renaming them risks broken references for no visible gain. Say if you also want the people or the city renamed.
 
 ### Tested (actually run, Godot 4.7.2, Windows)
 - Import and headless runs of all five scenes: no errors.
 - **The exit criterion from a fresh start, one scripted run** (real input events; warps instead of walking):
   - wake, then keys and phone
-  - street, then Karro Radio, then Edvin, taking the job and the kit
-  - Honey Café: photo, paper menu, panel, PIN, Recovery puzzle solved, Ülle pays
+  - street, then Carr Radio, then Edwin, taking the job and the kit
+  - Honey Café: photo, paper menu, panel, PIN, Recovery puzzle solved, Ellen pays
   - back to the street
   - End state: Day 1 11:25, €63.40, pockets [keys, phone, repair kit], clue raul_pin, job paid. Rerun after the English renames, same result.
-- **Social route** (Ülle calls Raul → clue → PIN offered), and **no-clue route** (PIN prompt refuses politely, job stays at "opened"). Each was a separate run.
-- Café door at 19:30 shows its closed note. The grocery at 10:40 has Tiina.
-- The desktop: replying to Edvin with the dry tone stores it and shows his answer; the job board shows the job's state.
+- **Social route** (Ellen calls Ryan → clue → PIN offered), and **no-clue route** (PIN prompt refuses politely, job stays at "opened"). Each was a separate run.
+- Café door at 19:30 shows its closed note. The grocery at 10:40 has Tina.
+- The desktop: replying to Edwin with the dry tone stores it and shows his answer; the job board shows the job's state.
 - Captures: `m4_edvin`, `m4_puzzle`, `m4_social`, `m4_noclue`, `m4_street_fixed`, `m4_desktop_messages`, `m4_desktop_jobs`, `m4_full_slice`, `m4_signs_west`, `m4_signs_east`.
 
 ### Not tested
 - Playing by hand. Walking routes between the new rooms' furniture were only checked by warping, so a wall could block a path I didn't walk.
 - Solving the puzzle by hand: it was solved by a computed sequence of presses, so I don't know yet whether it's too easy or too fiddly.
-- Esc in the middle of the puzzle and then reopening it (the scramble restarts). The Mum reply, the Files app's `work` folder, and Ülle's daily free coffee.
+- Esc in the middle of the puzzle and then reopening it (the scramble restarts). The Mum reply, the Files app's `work` folder, and Ellen's daily free coffee.
 
 ### Known issues
 - **Patchboard is deferred.** It was in the M4 plan, and I put the time into finishing the job and the English pass instead of half a second puzzle. It is the first thing for the next milestone.
 - **It still always looks like night**, though the clock says 10:40. Lighting by time of day isn't built.
 - The hint is the paper note beside the puzzle, not the "ghost behind the strips" from the design. The strips are opaque, so a ghost behind them could never be seen.
 - The other art (rooms, people, signs) is still at the M2 level of detail. If the menu screen's quality bar is the one you want, the rooms and characters need the same pass; that's a milestone of its own.
-- Ari can walk through Ülle behind the counter. She has no collision.
+- Ari can walk through Ellen behind the counter. She has no collision.
 - Nothing is saved yet (M7).
 
 ### Next recommended milestone
@@ -404,12 +438,12 @@ Your two other requests decide it:
 - **Hud** (autoload): pickup notices, money when it changes, and the **Pockets** panel (Tab / I / Y). Nothing is on screen otherwise.
 - **Inspectable, Pickup, ShopCounter**; Door gains locks (`required_item`) and closed-door lines. The E prompt hides while text is up.
 - **The flat:** the game starts with Ari asleep, and any key wakes Ari. There are 9 things to look at: window, photo, shoebox laptop, board, computer messages, kettle, fridge, records, bed. There are 3 pickups: phone, keys, rent envelope. The door won't open without the keys.
-- **POOD:** the 24-hour grocery interior with Noora behind the counter. Ari's first exchange with her is about a stripped screw. Coffee 1,80 € and rye bread 2,40 €, with "can't afford" handled. There are three more things to look at.
+- **POOD:** the 24-hour grocery interior with Nora behind the counter. Ari's first exchange with her is about a stripped screw. Coffee 1,80 € and rye bread 2,40 €, with "can't afford" handled. There are three more things to look at.
 - **Street:** POOD's door works, and Ari's door moved to Pagari 14. Six closed doors have a line each, and the smoker and the tram stop sign can be read. The courtyard's back building is now the old exchange substation, with the TELEFON relief.
 
 ### Tested (actually run, Godot 4.7.2, Windows)
 - Import, font and theme bake, and headless runs of all three scenes: no errors or warnings.
-- **The M3 exit criterion, in one scripted run** (simulated input, real input events): wake up → walk to the counter → take the keys → leave through the flat's door → the street → enter POOD → talk to Noora through four pages → pick coffee → thanks line → open Pockets. End state: 21,60 €, pockets [keys, coffee]. Captures: `m3_asleep`, `m3_keys_text`, `m3_noora`, `m3_menu`, `m3_pockets`.
+- **The M3 exit criterion, in one scripted run** (simulated input, real input events): wake up → walk to the counter → take the keys → leave through the flat's door → the street → enter POOD → talk to Nora through four pages → pick coffee → thanks line → open Pockets. End state: 21,60 €, pockets [keys, coffee]. Captures: `m3_asleep`, `m3_keys_text`, `m3_noora`, `m3_menu`, `m3_pockets`.
 - Street → Pagari 14 → flat arrives awake at the door, without the sleeping start. The substation door shows its text.
 
 ### Not tested
@@ -419,10 +453,10 @@ Your two other requests decide it:
 - Re-entering the flat after taking the phone, to confirm the pickups stay gone. The logic is the same as for the keys, but it wasn't captured.
 
 ### Known issues
-- **It's always night**, but the slice's script starts at 10:40 in the morning. Time of day isn't built yet, so Edvin's message says "in the morning" for now.
+- **It's always night**, but the slice's script starts at 10:40 in the morning. Time of day isn't built yet, so Edwin's message says "in the morning" for now.
 - The computer shows its two messages as text pages. The real desktop (messages, job board, files) is M4.
 - The phone pose isn't used yet (no phone app).
-- **No stairwell:** the street door goes straight into the flat. The slice has a stairwell scene with Pavel; it comes with the people milestone.
+- **No stairwell:** the street door goes straight into the flat. The slice has a stairwell scene with Paul; it comes with the people milestone.
 - The text box covers the bottom 64 px. If Ari stands at the south edge of the street while reading, Ari is hidden behind it.
 - The pockets panel is semi-transparent, and the room shows faintly behind it.
 - The sleeping Ari sprite reads mostly as dark hair on a pillow.
@@ -438,7 +472,7 @@ Your two other requests decide it:
 - **The UI is built in code** (text box, HUD) rather than in .tscn layouts. The layout is fixed for a 480×270 screen and was quicker to get pixel-exact this way. The theme file holds every colour and font, so restyling doesn't need code.
 
 ### Next recommended milestone: M4 Computer & first puzzles
-The desktop on Ari's PC (messages with reply tones, job board, files with the "old" folder), the Recovery and Patchboard puzzle types, and Knowledge/clues. The goal is to do the menu-board job for Ülle end to end. Time of day should come before or with M4, because the slice depends on shops opening at 8.
+The desktop on Ari's PC (messages with reply tones, job board, files with the "old" folder), the Recovery and Patchboard puzzle types, and Knowledge/clues. The goal is to do the menu-board job for Ellen end to end. Time of day should come before or with M4, because the slice depends on shops opening at 8.
 
 ---
 
@@ -458,7 +492,7 @@ The desktop on Ari's PC (messages with reply tones, job board, files with the "o
 ### Tested (actually run, Godot 4.7.2, Windows, RTX 4060 Ti)
 - Import, a headless run of both scenes, and opening the street in a headless editor: no errors or warnings. The editor left the scene file unchanged.
 - Windowed captures (in `captures/`, `m2_*`): courtyard, east end and apartment render as intended.
-- Compared `m2_start.png` with the approved style test (`art/pixel/street_test_x4.png`). They have the same buildings, signs, palette, lamp, light colours, reflections and rain. Differences: the café lamp throws a weaker warm pool on the pavement than in the style test; the facade cables are missing; upper windows now follow a strict 16 px rhythm (the style test is irregular), and the first POOD window is clipped at the screen edge; the café glass has no table silhouettes and the POOD glass has no centre mullion; the KARRO RAADIO shelving repeats.
+- Compared `m2_start.png` with the approved style test (`art/pixel/street_test_x4.png`). They have the same buildings, signs, palette, lamp, light colours, reflections and rain. Differences: the café lamp throws a weaker warm pool on the pavement than in the style test; the facade cables are missing; upper windows now follow a strict 16 px rhythm (the style test is irregular), and the first POOD window is clipped at the screen edge; the café glass has no table silhouettes and the POOD glass has no centre mullion; the CARR RADIO shelving repeats.
 - Simulated input: running right uses the run frames; Ari stops at the building line (y 100), at the gate pillar, at the south roofs (y 224) and at the courtyard's back wall (y 36); the linden trunk blocks the middle of the gateway.
 - Full trip: from the pavement, walk north into the courtyard, press E at the door → fade → the flat, Ari at the `from_street` spawn facing up. Inside, the kitchen counter stops Ari.
 - The E prompt appears over the courtyard door when Ari stands at it.
@@ -474,7 +508,7 @@ The desktop on Ari's PC (messages with reply tones, job board, files with the "o
 - One unexplained capture: Ari placed at (644,40) with no input ended at (644,36) facing up. Three repeat runs didn't drift. Most likely a key press reached the test window. If you ever see Ari creep up on their own, tell me.
 - The flat fills only a third of the screen width, with black around it. That's on purpose for now (same pixel scale as the street, and the lone lit box suits the story), but we could zoom interiors 2× later if it feels too small.
 - Wire cables across the facades (in M1's bake) aren't in the kit version yet.
-- The amber shop glass (KARRO RAADIO) repeats its clutter every 16 px; it reads as shelving but is visibly regular.
+- The amber shop glass (CARR RADIO) repeats its clutter every 16 px; it reads as shelving but is visibly regular.
 - Square grass patch in the courtyard; needs edge tiles.
 - The café lamp pool on the pavement is weaker than in the style test.
 - The flat reuses the street's glow modulate (1.18). Raising it to cancel the darker room tint clipped the lit windows to yellow, so it stays at 1.18; the monitor is slightly dimmer than intended.
@@ -501,7 +535,7 @@ Readables and inspectables with a text box (this needs a real pixel font, so mak
 - Godot 4.7.2 project, 480×270 with integer scaling, pixel snapping, nearest filtering, Compatibility renderer.
 - Input map with keyboard and gamepad (move, run, interact, cancel, debug).
 - Ari: movement (walk 44 px/s, run 76 px/s), 3-direction sprite animation (idle 2 frames, walk 4 frames), camera follow with smoothing and level limits.
-- Köie Street, two blocks (960×270): grocery, café, KARRO RAADIO, archway, closed bakery, courtyard gateway, pharmacy, kiosk, concrete blocks, south roofs.
+- Köie Street, two blocks (960×270): grocery, café, CARR RADIO, archway, closed bakery, courtyard gateway, pharmacy, kiosk, concrete blocks, south roofs.
 - Lighting: 28 stepped/dithered PointLight2Ds, emissive glow layer, flickering neon and TV windows.
 - Wet reflections that follow each light and fade with wetness.
 - Rain and splashes in screen space; F4 toggles rain with gradual drying.

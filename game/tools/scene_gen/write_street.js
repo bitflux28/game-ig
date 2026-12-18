@@ -133,8 +133,8 @@ const door = (name, x, y, o) => {
 };
 door('Pagari14', 568, 100, { scene: 'res://scenes/interiors/ari_apartment.tscn', spawn: 'from_street' });
 door('Pood', 120, 100, { scene: 'res://scenes/interiors/pood.tscn', spawn: 'from_street' });
-door('CafeMesi', 232, 100, { scene: 'res://scenes/interiors/cafe_mesi.tscn', spawn: 'from_street', hours: [8, 18], closed: ['Locked. A note taped to the glass: "Closed. 8\u201318. \u00dclle."'] });
-door('KarroRaadio', 376, 100, { scene: 'res://scenes/interiors/karro_raadio.tscn', spawn: 'from_street', hours: [9, 18], closed: ['KARRO RADIO. Edvin\'s shop. Open 9\u201318.', 'Locked. The light in the back is always on; Edvin says it keeps people honest.'] });
+door('CafeMesi', 232, 100, { scene: 'res://scenes/interiors/cafe_mesi.tscn', spawn: 'from_street', hours: [8, 18], closed: ['Locked. A note taped to the glass: "Closed. 8\u201318. Ellen."'] });
+door('KarroRaadio', 376, 100, { scene: 'res://scenes/interiors/karro_raadio.tscn', spawn: 'from_street', hours: [9, 18], closed: ['CARR RADIO. Edwin\'s shop. Open 9\u201318.', 'Locked. The light in the back is always on; Edwin says it keeps people honest.'] });
 door('Koie9', 456, 100, { locked: ['9 Ropewalk. One name on the intercom has been crossed out and written back in.'] });
 door('Apteek', 792, 100, { locked: ['A paper sign: "Night pharmacy: 3 Market Square."'] });
 door('Koie21', 888, 100, { locked: ['21 Ropewalk. Not Ari\'s building.'] });
@@ -153,12 +153,12 @@ const look = (name, x, y, w, h, lines, prompt, repeat) => {
 look('Smoker', 219, 106, 16, 10, ['The smoker from the third floor nods. Ari nods back.', 'Eleven years of this. Neither of them has ever said a word.'], -34, ['A nod.']);
 look('TramStop', 432, 127, 14, 8, ['Line 4: Kaaru \u2013 Market Square \u2013 Telephone Hill.', 'Ari hasn\'t ridden it to the end of the line in years.'], -40, ['Line 4. Next tram: whenever.']);
 
-// ---------------------------------------------------------------- Pavel at Ari's door (9-18)
+// ---------------------------------------------------------------- Paul at Ari's door (9-18)
 const SCHED = res('Script', 'res://scripts/world/scheduled.gd');
 N('Ladder', 'Sprite2D', 'YSort', { position: V(584, 101), texture: res('Texture2D', 'res://assets/props/ladder.png'), centered: 'false', offset: V(-7, -30) });
 N('Scheduled', 'Node', 'YSort/Ladder', { script: SCHED, from_hour: 9, to_hour: 18 });
-N('Pavel', 'Sprite2D', 'YSort', { position: V(596, 104), texture: res('Texture2D', 'res://assets/characters/pavel_sheet.png'), centered: 'false', offset: V(-6, -23), hframes: 2, script: res('Script', 'res://scripts/npc/ambient_idle.gd') });
-N('Scheduled', 'Node', 'YSort/Pavel', { script: SCHED, from_hour: 9, to_hour: 18 });
+N('Paul', 'Sprite2D', 'YSort', { position: V(596, 104), texture: res('Texture2D', 'res://assets/characters/pavel_sheet.png'), centered: 'false', offset: V(-6, -23), hframes: 2, script: res('Script', 'res://scripts/npc/ambient_idle.gd') });
+N('Scheduled', 'Node', 'YSort/Paul', { script: SCHED, from_hour: 9, to_hour: 18 });
 N('PavelTalk', 'Area2D', '.', { position: V(596, 110), script: res('Script', 'res://scripts/npc/pavel.gd'), prompt_offset: V(0, -38) });
 N('Shape', 'CollisionShape2D', 'PavelTalk', { shape: rectShape(20, 10) });
 N('Scheduled', 'Node', 'PavelTalk', { script: SCHED, from_hour: 9, to_hour: 18 });
@@ -183,10 +183,10 @@ N('IntercomPagari', 'Node2D', 'Hacks', { position: V(582, 80), script: H('hack_i
   has_web: 'true', web_pages: DICT({ '/': 'BK-14 web admin, firmware 2.1.3.\nPlease log in.\nInstaller documentation: /docs/bk14_install.txt', '/docs/bk14_install.txt': MANUAL }),
   page_clues: DICT({ '/docs/bk14_install.txt': 'lumetra_default' }),
   needs_login: 'true', auth_vendor: Q('lumetra'), auth_user: Q('admin'), auth_pass: Q('lm-setup-0000'),
-  files: DICT({ 'calls.log': 'last 48 h, mostly Pavel testing.\n03:12 mains lost. 03:14 mains restored.\n03:14 self-test: pair 04 FAIL at frame X2. pair 09 FAIL at frame X2.\n03:15 fallback: route 09 via 04.\n(frame X2: the old telephone exchange, across the courtyard.)',
+  files: DICT({ 'calls.log': 'last 48 h, mostly Paul testing.\n03:12 mains lost. 03:14 mains restored.\n03:14 self-test: pair 04 FAIL at frame X2. pair 09 FAIL at frame X2.\n03:15 fallback: route 09 via 04.\n(frame X2: the old telephone exchange, across the courtyard.)',
     'routing.cfg': 'flat 1 -> pair 01\nflat 4 -> pair 04\nflat 7 -> pair 07\nflat 9 -> pair 04   # fallback, see calls.log', 'residents.db': '(encrypted. good.)' }),
   file_clues: DICT({ 'calls.log': 'x2_fault' }),
-  flats: LINES(['1', '4', '7', '9']), answers: LINES(['Mr Saar: Saar. Who? No.', 'Mrs Lepp: Pavel, I know it\'s you.', '', 'Mrs Lepp: this is flat four.']), crossed_job: Q('buzz_me_in') });
+  flats: LINES(['1', '4', '7', '9']), answers: LINES(['Mr Sayer: Sayer. Who? No.', 'Mrs Lee: Paul, I know it\'s you.', '', 'Mrs Lee: this is flat four.']), crossed_job: Q('buzz_me_in') });
 N('TramDisplay', 'Node2D', 'Hacks', { position: V(432, 92), script: H('hackable'), label: Q('Tram stop display'), subtitle: Q('Infoskilt 300 display'), box: R2(-5, -5, 10, 8),
   device_id: Q('tram04'), ssid: Q('TRAM-DISP-04'), network: Q('open'), ip: Q('10.4.0.2'), ports: LINES(['80/tcp   http   timetable', '8443/tcp https  /debug (login)']),
   has_web: 'true', web_pages: DICT({ '/': 'Line 4 to Telephone Hill: 7 min. Then 22 min. Then "check app".\nDebug console: /debug', '/debug': 'Infoskilt debug console. Login required.\n(Ari closes the tab. A tram stop is not a toy. Mostly.)' }),

@@ -6,8 +6,8 @@
 script = ExtResource("1_job")
 id = "buzz_me_in"
 title = "Buzz me in"
-client = "Pavel Ignatyev"
+client = "Paul Ingram"
 place = "Ari's building, above the bakery"
 pay_cents = 2500
-summary = "The new keycard intercom rings the wrong flats. Press 9 and Mrs Lepp in flat 4 answers. Pavel blames \"the new system\"."
+summary = "The new keycard intercom rings the wrong flats. Press 9 and Mrs Lee in flat 4 answers. Paul blames \"the new system\"."
 work_minutes = 30
