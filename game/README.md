@@ -22,7 +22,7 @@ The second job, "Buzz Me In" for Paul, uses all of it, and ends with rewiring a 
 | WASD / arrow keys | left stick / d-pad | walk |
 | Shift | X (bottom-left face button) | run |
 | E | A | interact (an **E** sign appears when something is in reach); turn text pages; pick a choice |
-| Esc | B | turn text pages; back out of choices; close pockets |
+| Esc | B | turn text pages; back out of choices; close pockets; pause menu while walking |
 | Tab / I | Y | pockets; left/right switches to Notes (what Ari has learned) |
 | Q | X | phone up / down (hack mode). Left/right: device, E: open terminal on it |
 | (terminal) | | type commands, Enter runs, Up/Down history, Tab completes, Esc closes. Gamepad: Up/Down picks a suggested command, A runs it |
