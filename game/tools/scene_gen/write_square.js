@@ -129,7 +129,7 @@ S.node('Shape', 'CollisionShape2D', 'GeorgieTalk', { shape: S.rect(18, 10) });
 S.schedule('GeorgieTalk', 9, 20);
 S.node('TramStop', 'Area2D', 'Doors', { position: V(200, 127), script: S.res('Script', 'res://scripts/world/tram_stop.gd'), prompt_offset: V(0, -40),
   sign_lines: lines(['Line 4: Kaaru \u2013 Market Square \u2013 Telephone Hill.']),
-  stops: lines(['Kaaru (Ropewalk)|res://scenes/world/kaaru_street.tscn|from_tram|7']) });
+  stops: lines(['Kaaru (Ropewalk)|res://scenes/world/kaaru_street.tscn|from_tram|7', 'Pihlaka (end of the line)|res://scenes/world/pihlaka.tscn|from_tram|18']) });
 S.node('Shape', 'CollisionShape2D', 'Doors/TramStop', { shape: S.rect(14, 8) });
 // the west end runs on into Ropewalk (Köie Street)
 S.node('ToKoie', 'Area2D', '.', { position: V(6, 152), script: S.res('Script', 'res://scripts/world/edge_exit.gd'), target_scene: str('res://scenes/world/kaaru_street.tscn'), target_spawn: str('from_square') });

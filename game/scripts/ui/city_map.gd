@@ -29,7 +29,7 @@ const DISTRICTS := [
 	{"id": "telefonimagi", "name": "Telephone Hill", "rect": Rect2i(296, 128, 110, 50), "fill": Color("#2f3f36"), "stop": Vector2i(330, 150),
 		"text": "Telefonimägi. The city exchange, 1964, on the one hill south of the centre. Ari doesn't go there."},
 	{"id": "pihlaka", "name": "Pihlaka", "rect": Rect2i(36, 198, 408, 30), "fill": Color("#34363c"), "stop": Vector2i(330, 212),
-		"text": "Nine-storey blocks, wind, playgrounds. Mum lives on the ninth floor. End of Line 4."},
+		"text": "Nine-storey blocks, wind, playgrounds. Mum lives on the fifth floor of block 12. End of Line 4."},
 	{"id": "the_quay", "name": "The Quay", "rect": Rect2i(136, 54, 132, 40), "fill": Color("#2c3a4c"), "stop": Vector2i(200, 74),
 		"text": "Uus-Sadam. Glass offices on the old harbour. Very well lit, cameras everywhere."},
 	{"id": "kolde", "name": "Kolde", "rect": Rect2i(282, 54, 162, 40), "fill": Color("#3a3328"), "stop": Vector2i(360, 74),

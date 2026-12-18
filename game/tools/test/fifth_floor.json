@@ -1,0 +1,1 @@
+["warp 284 112","w 20","i 6","w 10","warp 328 104","w 20","i 4","w 10","p phone","w 10","p interact","w 20","t connect LIFT12-VERTIA","t http /","t login service LM3-0451-77","t faults","t reset floor5","t test door5","t reset floor5","t exit","w 10","p phone","w 20","warp 284 112","w 20","i 3","w 20","warp 312 104","w 10","i 1","w 100","warp 48 78","w 20","i 6","w 30"]

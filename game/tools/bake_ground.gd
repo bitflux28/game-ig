@@ -21,6 +21,7 @@ const TILESET_PATH := "res://assets/tiles/ground_tiles.tres"
 const TEXTURE_PATH := "res://assets/tiles/ground_tiles.png"
 const STREET_PATH := "res://scenes/world/kaaru_street.tscn"
 const SQUARE_PATH := "res://scenes/world/turuplats.tscn"
+const PIHLAKA_PATH := "res://scenes/world/pihlaka.tscn"
 
 ## Character -> atlas coordinates in ground_tiles.png (see tools/build_art.js).
 const LEGEND := {
@@ -82,13 +83,36 @@ const SQUARE_MAP := [
 ]
 
 
+## Pihlaka: the playground in front of the school is cols 25-35, rows 3-6
+## (grass and gravel).
+const PIHLAKA_MAP := [
+	"                                                            ",
+	"                                                            ",
+	"                                                            ",
+	"                         %%::::::::%                        ",
+	"                         %::::::::%%                        ",
+	"                         %%%::::%%%%                        ",
+	"-----/-------------/-----:::::::::::-----------/----------/-",
+	"____________________________________________________________",
+	"111111111111111111111111111111111111111111111111111111111111",
+	"222222222222222222222222222222222222222222222222222222222222",
+	"333333333333333333333333333333333333333333333333333333333333",
+	"222222222222222222222222222222222222222222222222222222222222",
+	"=+==+===+====+==+===+===+==+====+==+===+====+==+===+===+==+=",
+	"^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+	"cccccccccccccttttttttttttccccccccccccccccccccccttttttttccccc",
+	"{KKKKKKKKKKKK[TTTTTTTTTTT{KKKKKKKKKKKKKKKKKKKK[TTTTTTT{KKKKK",
+	"{KKKKKKKKKKKK[TTTTTTTTTTT{KKKKKKKKKKKKKKKKKKKK[TTTTTTT{KKKKK",
+]
+
+
 func _init() -> void:
 	var tileset := _build_tileset()
 	if tileset == null:
 		quit(1)
 		return
 	var ok := true
-	for job in [[STREET_PATH, MAP], [SQUARE_PATH, SQUARE_MAP]]:
+	for job in [[STREET_PATH, MAP], [SQUARE_PATH, SQUARE_MAP], [PIHLAKA_PATH, PIHLAKA_MAP]]:
 		if FileAccess.file_exists(job[0]):
 			ok = _paint(tileset, job[0], job[1]) == OK and ok
 	quit(0 if ok else 1)

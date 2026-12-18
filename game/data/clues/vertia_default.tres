@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ClueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/clue_data.gd" id="1_clue"]
+
+[resource]
+script = ExtResource("1_clue")
+id = "vertia_default"
+title = "Vertia service login"
+text = "Vertia's status page says it out loud: the service password is the unit's serial number, from the label. Which is stuck to the box. In a public stairwell."
+answer_label = "Vertia service login (the serial)"
+answer = "vertia:service LM3-0451-77"
+tags = PackedStringArray("login")

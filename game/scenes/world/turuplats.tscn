@@ -760,7 +760,7 @@ position = Vector2(200, 127)
 script = ExtResource("53_tram_stop")
 prompt_offset = Vector2(0, -40)
 sign_lines = PackedStringArray("Line 4: Kaaru – Market Square – Telephone Hill.")
-stops = PackedStringArray("Kaaru (Ropewalk)|res://scenes/world/kaaru_street.tscn|from_tram|7")
+stops = PackedStringArray("Kaaru (Ropewalk)|res://scenes/world/kaaru_street.tscn|from_tram|7", "Pihlaka (end of the line)|res://scenes/world/pihlaka.tscn|from_tram|18")
 
 [node name="Shape" type="CollisionShape2D" parent="Doors/TramStop"]
 shape = SubResource("Rect_14x8")

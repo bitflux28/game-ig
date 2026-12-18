@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ClueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/clue_data.gd" id="1_clue"]
+
+[resource]
+script = ExtResource("1_clue")
+id = "block12_lift_label"
+title = "The lift box's label"
+text = "Block 12's lift controller. A yellow sticker: VERTIA LM-3, serial LM3-0451-77, wifi LIFT12-VERTIA, key printed underneath. Anyone in the stairwell can read it."
+answer_label = ""
+answer = ""
+tags = PackedStringArray()

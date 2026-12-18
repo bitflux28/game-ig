@@ -222,4 +222,30 @@ const GLOW = 'Color(1.18, 1.15, 1.03, 1)';
     ['FrontLeft', 42, 122, 84, 8], ['FrontRight', 150, 122, 84, 8], ['Doorway', 96, 128, 24, 8]]);
   fs.writeFileSync(path.join(game, 'scenes/interiors/substation.tscn'), S.text());
 }
+// ================================================================ MUM'S KITCHEN (block 12, fifth floor, Pihlaka)
+{
+  const S = makeScene();
+  S.sub(`[sub_resource type="CanvasItemMaterial" id="Mat_unshaded"]\nlight_mode = 1\n`);
+  S.root('MumFlat', 'Node2D', { script: S.res('Script', 'res://scripts/world/level.gd'), camera_bounds: 'Rect2i(-144, -71, 480, 270)' });
+  S.node('CanvasModulate', 'CanvasModulate', '.', { color: S.C(0.62, 0.58, 0.56) });
+  S.node('Room', 'Sprite2D', '.', { texture: S.res('Texture2D', 'res://assets/interiors/mum_flat_base.png'), centered: 'false' });
+  S.node('Glow', 'Sprite2D', '.', { modulate: GLOW, material: 'SubResource("Mat_unshaded")', texture: S.res('Texture2D', 'res://assets/interiors/mum_flat_glow.png'), centered: 'false' });
+  S.node('Lights', 'Node2D', '.');
+  const L = (n, x, y, c, e, t) => S.node(n, 'PointLight2D', 'Lights', { position: S.V(x, y), color: S.C(...c), energy: e, texture: S.res('Texture2D', `res://assets/lights/${t}.png`) });
+  L('Ceiling', 100, 60, [1, 0.8, 0.55], 1.0, 'light_192'); L('Stove', 56, 42, [1, 0.5, 0.25], 0.45, 'light_48'); L('Door', 96, 120, [0.6, 0.7, 0.85], 0.3, 'light_64');
+  S.node('YSort', 'Node2D', '.', { y_sort_enabled: 'true' });
+  S.instance('Player', 'YSort', 'res://scenes/actors/player.tscn', { position: S.V(96, 108) });
+  S.node('Mum', 'Sprite2D', 'YSort', { position: S.V(44, 64), texture: S.res('Texture2D', 'res://assets/characters/mum_sheet.png'), centered: 'false', offset: S.V(-6, -23), hframes: 2, script: S.res('Script', 'res://scripts/npc/ambient_idle.gd') });
+  S.node('MumTalk', 'Area2D', '.', { position: S.V(48, 72), script: S.res('Script', 'res://scripts/npc/mum.gd'), prompt_offset: S.V(0, -38) });
+  S.node('Shape', 'CollisionShape2D', 'MumTalk', { shape: S.rect(24, 12) });
+  S.inspect('Photo', '.', 158, 58, 16, 8, ['A photo on the fridge, held by a magnet shaped like a lemon.', 'Ari at fifteen, in the courtyard, holding up a radio with its back off. Behind, out of focus: Mr Reed, laughing.', 'Ari doesn\'t remember anyone taking it.'],
+    { prompt: [0, -30], repeat: ['Fifteen, a radio, Mr Reed laughing.'] });
+  S.inspect('Calendar', '.', 37, 56, 14, 8, ['A calendar from the hospital laundry. Every Sunday has a small circle.', 'The circles are for phone calls. Most of them have a line through them.'], { prompt: [0, -44], repeat: ['Circles. Lines through them.'] });
+  S.inspect('Window', '.', 113, 50, 30, 8, ['Block 14 across the courtyard, all its kitchens lit. Somebody is ironing. Somebody is watching the same quiz show as somebody else.'], { prompt: [0, -30] });
+  S.door('Exit', '.', 96, 118, 24, 10, { scene: 'res://scenes/world/pihlaka.tscn', spawn: 'from_mum', prompt: [0, -32] });
+  S.spawn('FromStreet', '.', 96, 112, 'from_street', 1);
+  S.walls('Walls', [['BackWall', 96, 25, 192, 50], ['Counter', 42, 52, 72, 8], ['Fridge', 162, 52, 24, 8], ['Table', 100, 80, 44, 18],
+    ['SideLeft', 2, 64, 4, 128], ['SideRight', 190, 64, 4, 128], ['FrontLeft', 42, 122, 84, 8], ['FrontRight', 150, 122, 84, 8], ['Doorway', 96, 128, 24, 8]]);
+  fs.writeFileSync(path.join(game, 'scenes/interiors/mum_flat.tscn'), S.text());
+}
 console.log('rooms written');

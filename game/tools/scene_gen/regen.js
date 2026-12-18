@@ -17,6 +17,8 @@ if (!godot) { console.error('usage: node tools/scene_gen/regen.js "<Godot consol
 const SCENES = [
   ['scenes/world/kaaru_street.tscn', 'write_street.js', true],
   ['scenes/world/turuplats.tscn', 'write_square.js', true],
+  ['scenes/world/pihlaka.tscn', 'write_pihlaka.js', true],
+  ['scenes/interiors/mum_flat.tscn', 'write_rooms.js', false],
   ['scenes/interiors/ari_apartment.tscn', 'write_rooms.js', false],
   ['scenes/interiors/pood.tscn', 'write_rooms.js', false],
   ['scenes/interiors/karro_raadio.tscn', 'write_rooms.js', false],

@@ -1009,4 +1009,116 @@ prop(20, 46, () => {
     'gosha_sheet.png', { 4: '..sssssssss.', 5: '..sesssessg.', 12: '.sAAAAAAAAs.' });
 }
 
+
+// ================================================================ M7: PIHLAKA, the outer neighbourhood (end of Line 4)
+decal(55, 5, () => text('PIHLAKA CENTRE', 0, 0, '#c9c2b0'), 'sign_pihlaka_centre.png');
+decal(11, 9, () => { rect(0, 0, 11, 9, '#1f3a6a'); hline(0, 10, 0, '#e9e4d8'); hline(0, 10, 8, '#e9e4d8'); text('12', 2, 2, '#e9e4d8'); }, 'sign_block12.png');
+decal(11, 9, () => { rect(0, 0, 11, 9, '#1f3a6a'); hline(0, 10, 0, '#e9e4d8'); hline(0, 10, 8, '#e9e4d8'); text('14', 2, 2, '#e9e4d8'); }, 'sign_block14.png');
+// the school's 1970s mosaic (72x30): small square tesserae, a sun, a rocket, two figures stringing a telephone wire between poles
+decal(72, 30, () => {
+  for (let y = 0; y < 30; y += 2) for (let x = 0; x < 72; x += 2) rect(x, y, 2, 2, pick(['#2a4a7a', '#24426e', '#305484']));
+  for (let y = 0; y < 30; y += 2) for (let x = 0; x < 72; x += 2) { const d = Math.hypot(x - 14, y - 9); if (d < 7) rect(x, y, 2, 2, d < 5 ? '#e9c25a' : '#d8963a'); }
+  for (let k = 0; k < 8; k++) { const a = k / 8 * 6.283; rect(14 + Math.round(Math.cos(a) * 9) & ~1, 9 + Math.round(Math.sin(a) * 9) & ~1, 2, 2, '#e9c25a'); }
+  rect(56, 4, 4, 14, '#e9e4d8'); rect(54, 12, 2, 6, '#a8302a'); rect(60, 12, 2, 6, '#a8302a'); rect(56, 2, 4, 2, '#a8302a'); rect(56, 18, 4, 4, '#e9a23a');
+  vline(30, 6, 29, '#5a3b2a'); vline(31, 6, 29, '#5a3b2a'); vline(48, 8, 29, '#5a3b2a'); vline(49, 8, 29, '#5a3b2a');
+  for (let x = 30; x <= 49; x++) px(x, 7 + Math.round(Math.sin((x - 30) / 19 * 3.14) * 3), '#e9e4d8');
+  for (const fx of [22, 38]) { rect(fx, 16, 4, 8, '#a8302a'); rect(fx, 13, 4, 3, '#d0a888'); rect(fx, 24, 2, 6, '#1d2532'); rect(fx + 2, 24, 2, 6, '#1d2532'); }
+  line(26, 17, 30, 12, '#d0a888'); line(38, 17, 34, 12, '#d0a888');
+  hline(0, 71, 0, '#6a645c'); hline(0, 71, 29, '#6a645c'); vline(0, 0, 29, '#6a645c'); vline(71, 0, 29, '#6a645c');
+}, 'school_mosaic.png');
+// the lift's controller box in the entrance of block 12 (8x11), with a yellow label sticker
+decal(8, 11, () => { rect(0, 0, 8, 11, '#8a8f88'); hline(0, 7, 0, '#a9aea6'); rect(1, 6, 6, 4, '#e9c25a'); hline(2, 5, 7, '#5a4a2a'); hline(2, 4, 9, '#5a4a2a'); px(6, 2, '#7ad08f'); }, 'lift_box.png');
+// playground: a swing set (34x28) and a slide (28x24), painted metal; origin at the bottom
+prop(34, 28, () => {
+  hline(1, 32, 27, P.shadowA);
+  line(2, 27, 6, 1, '#a8302a'); line(10, 27, 6, 1, '#a8302a'); line(24, 27, 28, 1, '#a8302a'); line(32, 27, 28, 1, '#a8302a');
+  hline(6, 28, 1, '#c9402a'); hline(6, 28, 2, '#7a2a1a');
+  for (const sx of [12, 20]) { vline(sx, 3, 18, '#8a949b'); vline(sx + 3, 3, 18, '#8a949b'); hline(sx, sx + 3, 19, '#2a2d33'); }
+}, 'swing_set.png');
+prop(28, 24, () => {
+  hline(1, 26, 23, P.shadowA);
+  vline(3, 4, 23, '#3d6a9a'); vline(7, 4, 23, '#3d6a9a'); for (let y = 7; y < 23; y += 4) hline(3, 7, y, '#3d6a9a');
+  rect(2, 3, 7, 2, '#e9c25a'); line(8, 4, 26, 21, '#e9c25a'); line(8, 5, 26, 22, '#c9a24a'); line(8, 6, 25, 22, '#c9a24a');
+}, 'slide.png');
+// a bus shelter (44x34): glass panels, a bench, an e-paper timetable
+prop(44, 34, () => {
+  hline(1, 42, 33, P.shadowA);
+  rect(0, 0, 44, 3, P.metalD); hline(0, 43, 0, P.metal);
+  vline(1, 3, 32, P.metalD); vline(42, 3, 32, P.metalD);
+  for (let y = 4; y < 26; y++) for (let x = 2; x < 42; x++) if ((x + y) % 9 === 0) px(x, y, '#3a4a5a');
+  hline(2, 41, 26, '#2a3a4a'); rect(6, 24, 32, 2, P.wood); vline(8, 26, 30, P.k); vline(35, 26, 30, P.k);
+  rect(30, 6, 9, 12, '#d8d2c4'); for (let y = 8; y < 17; y += 2) hline(31, 37, y, '#6a645c');
+  rect(4, 5, 10, 6, '#3a6a3a'); text('1', 5, 5, '#e9e4d8');
+}, 'bus_shelter.png');
+// a jar of Mum's soup (pickup icon)
+icon('soup_jar.png', () => { rect(3, 1, 6, 2, '#a8302a'); rect(2, 3, 8, 8, '#c9a24a'); rect(3, 4, 6, 6, '#d8963a'); px(4, 5, '#e9c25a'); px(6, 7, '#7a9a3a'); hline(2, 9, 11, '#8a6a2a'); });
+// people: Mum (Kay Kemp), Martha Reed, Alexander Reed, Mrs Hale
+{
+  const LEGS3 = ['..llllllll..', '..lll..lll..', '..lll..lll..', '..lll..lll..', '..lll..lll..', '..lll..lll..', '..lll..lll..', '..WWW..WWW..', '.oooooooooo.'];
+  const person = (pal, up, file, alt) => {
+    C = new Canvas(24, 24);
+    sprite(0, 0, up, pal); sprite(0, 15, LEGS3, pal);
+    const a = up.slice(); for (const [i, r] of Object.entries(alt)) a[i] = r;
+    sprite(12, 1, a, pal); sprite(12, 15, LEGS3, pal);
+    C.save('characters/' + file);
+  };
+  // Kay Kemp, Ari's mum: 54, brown hair with grey roots, plum cardigan, an apron
+  person({ h: '#5a3a28', H: '#7a7068', s: '#d0a888', e: '#2a1d18', c: '#5a2a4a', C: '#6e3a5c', a: '#c9c2b0', l: '#2a2d33', W: '#3a2a20', o: [0, 0, 0, 80] },
+    ['....HHhh....', '...hHHhhh...', '..hhhhhhhh..', '..hhsssshh..', '..hsesseshh.', '..hssssssh..', '...ssssss...',
+      '..cCaaaaCc..', '.cCCaaaaCCc.', '.cCCaaaaCCc.', '.cCCaaaaCCc.', '.cCCaaaaCCc.', '.sCCaaaaCCs.', '..cCaaaaCc..', '..ccaaaacc..'],
+    'mum_sheet.png', { 4: '..hssssssh..', 5: '..hsesseshh.', 12: '.sCCaaaaCs..' });
+  // Martha Reed: 50, dark hair tied back, glasses, white pharmacist's coat
+  person({ h: '#2a2420', H: '#3a322c', s: '#c8a080', e: '#2a1d18', g: '#5f686f', w: '#e9e4d8', W2: '#c9c2b0', v: '#3a4a5a', l: '#2a2d33', W: '#1d1b22', o: [0, 0, 0, 80] },
+    ['....hhhh....', '...hHHHHh...', '..hHHHHHHh..', '..hHssssHh..', '..hgegsegh..', '...ssssss...', '...hssssh...',
+      '..wwvvvvww..', '.wwwvvvvwww.', '.wwwwwwwwww.', '.wwwwwwwwww.', '.wwwwwwwwww.', '.swwwwwwwws.', '..wwwwwwww..', '..wwwwwwww..'],
+    'martha_sheet.png', { 4: '..hHssssHh..', 5: '..hgegsegh..' });
+  // Alexander Reed: 78, thin, white hair, flat cap, long grey coat, a shopping bag he forgot why he brought
+  person({ k: '#3a3f44', K: '#4a4f57', h: '#d8d4cc', s: '#c8a080', e: '#2a1d18', c: '#4a4d52', C: '#5a5e64', b: '#3a5a3a', l: '#2a2d33', W: '#2a2420', o: [0, 0, 0, 80] },
+    ['...kkkkkk...', '..kKKKKKKk..', '.kkkkkkkkkk.', '..hssssssh..', '..hsesseshh.', '..hssssssh..', '...ssssss...',
+      '..cCCCCCCc..', '.cCCCCCCCCc.', '.cCCCCCCCCc.', '.cCCCCCCCCc.', '.cCCCCCCCCc.', '.sCCCCCCCCsb', '..cCCCCCCc.b', '..cCCCCCCcbb'],
+    'reed_sheet.png', { 4: '..hssssssh..', 5: '..hssssssh..' });
+  // Mrs Hale, chair of the block 12 housing association: 60s, yellow raincoat, a clipboard
+  person({ h: '#8a8478', H: '#a8a29a', s: '#d0a888', e: '#2a1d18', y: '#c9a22a', Y: '#e0b83a', p: '#e9e4d8', l: '#2a2d33', W: '#3a2a20', o: [0, 0, 0, 80] },
+    ['....hhhh....', '...hHHHHh...', '..hHHHHHHh..', '..hHssssHh..', '..hHesseHh..', '...hsssshh..', '...ssssss...',
+      '..yYYYYYYy..', '.yYYYYYYYYy.', '.yYYYYYYppy.', '.yYYYYYYppy.', '.yYYYYYYYYy.', '.sYYYYYYYYs.', '..yYYYYYYy..', '..yyyyyyyy..'],
+    'hale_sheet.png', { 4: '..hHssssHh..', 5: '..hHesseHh..', 9: '.yYYYYYYYYy.', 10: '.yYYYYYppYy.' });
+}
+// Mum's kitchen (192x128 cutaway, base + glow): fifth floor, block 12
+C = new Canvas(192, 128); G = new Canvas(192, 128);
+{
+  // back wall: pale green paint, tiled splashback over the counter
+  for (let y = 0; y < 48; y++) for (let x = 0; x < 192; x++) px(x, y, y % 24 === 23 ? '#56604f' : (rnd() < 0.05 ? '#6a7660' : '#626e5a'));
+  for (let y = 26; y < 40; y++) for (let x = 6; x < 78; x++) px(x, y, (x % 6 === 0 || y % 6 === 2) ? '#a9aea6' : '#d8d8cc');
+  hline(0, 191, 47, '#3a4036');
+  // linoleum floor, a faded diamond pattern
+  for (let y = 48; y < 120; y++) for (let x = 0; x < 192; x++) px(x, y, ((x + y) % 16 < 8) !== ((x - y + 256) % 16 < 8) ? '#8a7a5a' : '#7a6a4c');
+  // counter and stove along the back wall, a pot on the stove
+  rect(6, 40, 72, 10, '#c9c2b0'); hline(6, 77, 40, '#e9e4d8'); rect(6, 50, 72, 6, '#8a8478');
+  for (let x = 10; x < 76; x += 12) vline(x, 51, 55, '#6a645c');
+  rect(48, 38, 22, 3, '#2a2d33'); ellipse(56, 36, 5, 3, '#5a6a7a'); rect(51, 33, 11, 4, '#6a7a8a'); hline(51, 61, 33, '#8a9aaa');
+  EMIT = 1; px(53, 40, '#ff6a3a'); px(59, 40, '#ff6a3a'); px(56, 40, '#ff9a4a'); EMIT = 0;
+  for (let k = 0; k < 6; k++) px(54 + (k % 3) * 2, 30 - k, '#c9c2b0'); // steam
+  // window over the table: night outside, other blocks' lit windows
+  rect(92, 6, 44, 28, '#3a3f3a'); rect(94, 8, 40, 24, '#0d1220');
+  EMIT = 1; for (const [wx, wy] of [[98, 12], [106, 12], [122, 16], [98, 24], [114, 20], [130, 12], [126, 26]]) rect(wx, wy, 3, 2, '#f6c47c'); EMIT = 0;
+  vline(113, 8, 31, '#3a3f3a'); hline(94, 133, 20, '#3a3f3a'); rect(90, 33, 48, 3, '#c9c2b0');
+  rect(124, 29, 10, 4, '#3a2a20'); hline(125, 132, 29, '#5a3b2a'); // radio on the sill
+  // fridge with magnets and a photo
+  rect(150, 6, 24, 44, '#d8d8cc'); hline(150, 173, 6, '#e9e9df'); hline(150, 173, 22, '#a9aea6'); vline(171, 10, 18, '#8a8478'); vline(171, 26, 40, '#8a8478');
+  rect(154, 26, 9, 7, '#e9e4d8'); rect(155, 27, 7, 5, '#5a7a9a'); px(158, 29, '#d0a888'); px(159, 29, '#d0a888'); // the photo
+  px(165, 12, '#a8302a'); px(156, 14, '#3a6a3a'); px(162, 38, '#e9c25a');
+  // wall calendar
+  rect(30, 6, 14, 16, '#e9e4d8'); rect(30, 6, 14, 4, '#a8302a'); for (let k = 0; k < 9; k++) px(32 + (k % 3) * 4, 13 + Math.floor(k / 3) * 3, '#6a645c'); ring(40, 17, 2, '#a8302a');
+  // the table: oilcloth with cherries, two chairs
+  rect(78, 70, 44, 18, '#c9c2b0'); for (let y = 71; y < 87; y += 4) for (let x = 80; x < 120; x += 6) { px(x, y, '#a8302a'); px(x + 1, y + 1, '#a8302a'); px(x + 1, y - 1, '#3a6a3a'); }
+  rect(78, 88, 44, 3, '#8a8478'); vline(80, 91, 99, '#5a3b2a'); vline(119, 91, 99, '#5a3b2a');
+  rect(68, 76, 8, 12, '#6e4a33'); rect(124, 76, 8, 12, '#6e4a33'); hline(68, 75, 76, '#8a5a3a'); hline(124, 131, 76, '#8a5a3a');
+  ellipse(100, 76, 4, 2, '#e9e4d8'); ellipse(100, 76, 2, 1, '#d8963a'); // a bowl, already filled
+  // cut walls and the door gap (x 84-107) at the front
+  rect(0, 0, 3, 120, '#16181c'); rect(189, 0, 3, 120, '#16181c');
+  for (let x = 0; x < 192; x++) if (x < 84 || x > 107) { px(x, 120, '#2a2d33'); rect(x, 121, 1, 7, '#16181c'); }
+  rect(84, 120, 24, 8, '#6a5a3c'); hline(84, 107, 120, '#8a7a5a');
+}
+C.save('interiors/mum_flat_base.png'); G.save('interiors/mum_flat_glow.png'); G = null;
+
 console.log('art built into', ROOT);

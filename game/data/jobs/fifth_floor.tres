@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="JobData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/job_data.gd" id="1_job"]
+
+[resource]
+script = ExtResource("1_job")
+id = "fifth_floor"
+title = "Fifth floor"
+client = "Mrs Hale, Block 12 housing association"
+place = "Block 12, Pihlaka (end of Line 4)"
+pay_cents = 3500
+summary = "Since the power cut the lift in block 12 won't stop at the fifth floor. The company says three weeks. Fifth floor includes Kay Kemp, who says she doesn't mind the stairs."
+work_minutes = 25

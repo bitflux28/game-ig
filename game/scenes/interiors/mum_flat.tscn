@@ -1,0 +1,193 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/level.gd" id="1_level"]
+[ext_resource type="Texture2D" path="res://assets/interiors/mum_flat_base.png" id="2_mum_flat_base"]
+[ext_resource type="Texture2D" path="res://assets/interiors/mum_flat_glow.png" id="3_mum_flat_glow"]
+[ext_resource type="Texture2D" path="res://assets/lights/light_192.png" id="4_light_192"]
+[ext_resource type="Texture2D" path="res://assets/lights/light_48.png" id="5_light_48"]
+[ext_resource type="Texture2D" path="res://assets/lights/light_64.png" id="6_light_64"]
+[ext_resource type="PackedScene" path="res://scenes/actors/player.tscn" id="7_player"]
+[ext_resource type="Texture2D" path="res://assets/characters/mum_sheet.png" id="8_mum_sheet"]
+[ext_resource type="Script" path="res://scripts/npc/ambient_idle.gd" id="9_ambient_idle"]
+[ext_resource type="Script" path="res://scripts/npc/mum.gd" id="10_mum"]
+[ext_resource type="Script" path="res://scripts/world/inspectable.gd" id="11_inspectable"]
+[ext_resource type="Script" path="res://scripts/world/door.gd" id="12_door"]
+[ext_resource type="Script" path="res://scripts/world/spawn_point.gd" id="13_spawn_point"]
+
+[sub_resource type="CanvasItemMaterial" id="Mat_unshaded"]
+light_mode = 1
+
+[sub_resource type="RectangleShape2D" id="Rect_24x12"]
+size = Vector2(24, 12)
+
+[sub_resource type="RectangleShape2D" id="Rect_16x8"]
+size = Vector2(16, 8)
+
+[sub_resource type="RectangleShape2D" id="Rect_14x8"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="Rect_30x8"]
+size = Vector2(30, 8)
+
+[sub_resource type="RectangleShape2D" id="Rect_24x10"]
+size = Vector2(24, 10)
+
+[sub_resource type="RectangleShape2D" id="Rect_192x50"]
+size = Vector2(192, 50)
+
+[sub_resource type="RectangleShape2D" id="Rect_72x8"]
+size = Vector2(72, 8)
+
+[sub_resource type="RectangleShape2D" id="Rect_24x8"]
+size = Vector2(24, 8)
+
+[sub_resource type="RectangleShape2D" id="Rect_44x18"]
+size = Vector2(44, 18)
+
+[sub_resource type="RectangleShape2D" id="Rect_4x128"]
+size = Vector2(4, 128)
+
+[sub_resource type="RectangleShape2D" id="Rect_84x8"]
+size = Vector2(84, 8)
+
+[node name="MumFlat" type="Node2D"]
+script = ExtResource("1_level")
+camera_bounds = Rect2i(-144, -71, 480, 270)
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+color = Color(0.62, 0.58, 0.56, 1)
+
+[node name="Room" type="Sprite2D" parent="."]
+texture = ExtResource("2_mum_flat_base")
+centered = false
+
+[node name="Glow" type="Sprite2D" parent="."]
+modulate = Color(1.18, 1.15, 1.03, 1)
+material = SubResource("Mat_unshaded")
+texture = ExtResource("3_mum_flat_glow")
+centered = false
+
+[node name="Lights" type="Node2D" parent="."]
+
+[node name="Ceiling" type="PointLight2D" parent="Lights"]
+position = Vector2(100, 60)
+color = Color(1, 0.8, 0.55, 1)
+energy = 1
+texture = ExtResource("4_light_192")
+
+[node name="Stove" type="PointLight2D" parent="Lights"]
+position = Vector2(56, 42)
+color = Color(1, 0.5, 0.25, 1)
+energy = 0.45
+texture = ExtResource("5_light_48")
+
+[node name="Door" type="PointLight2D" parent="Lights"]
+position = Vector2(96, 120)
+color = Color(0.6, 0.7, 0.85, 1)
+energy = 0.3
+texture = ExtResource("6_light_64")
+
+[node name="YSort" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Player" parent="YSort" instance=ExtResource("7_player")]
+position = Vector2(96, 108)
+
+[node name="Mum" type="Sprite2D" parent="YSort"]
+position = Vector2(44, 64)
+texture = ExtResource("8_mum_sheet")
+centered = false
+offset = Vector2(-6, -23)
+hframes = 2
+script = ExtResource("9_ambient_idle")
+
+[node name="MumTalk" type="Area2D" parent="."]
+position = Vector2(48, 72)
+script = ExtResource("10_mum")
+prompt_offset = Vector2(0, -38)
+
+[node name="Shape" type="CollisionShape2D" parent="MumTalk"]
+shape = SubResource("Rect_24x12")
+
+[node name="Photo" type="Area2D" parent="."]
+position = Vector2(158, 58)
+script = ExtResource("11_inspectable")
+prompt_offset = Vector2(0, -30)
+lines = PackedStringArray("A photo on the fridge, held by a magnet shaped like a lemon.", "Ari at fifteen, in the courtyard, holding up a radio with its back off. Behind, out of focus: Mr Reed, laughing.", "Ari doesn't remember anyone taking it.")
+repeat_lines = PackedStringArray("Fifteen, a radio, Mr Reed laughing.")
+
+[node name="Shape" type="CollisionShape2D" parent="Photo"]
+shape = SubResource("Rect_16x8")
+
+[node name="Calendar" type="Area2D" parent="."]
+position = Vector2(37, 56)
+script = ExtResource("11_inspectable")
+prompt_offset = Vector2(0, -44)
+lines = PackedStringArray("A calendar from the hospital laundry. Every Sunday has a small circle.", "The circles are for phone calls. Most of them have a line through them.")
+repeat_lines = PackedStringArray("Circles. Lines through them.")
+
+[node name="Shape" type="CollisionShape2D" parent="Calendar"]
+shape = SubResource("Rect_14x8")
+
+[node name="Window" type="Area2D" parent="."]
+position = Vector2(113, 50)
+script = ExtResource("11_inspectable")
+prompt_offset = Vector2(0, -30)
+lines = PackedStringArray("Block 14 across the courtyard, all its kitchens lit. Somebody is ironing. Somebody is watching the same quiz show as somebody else.")
+
+[node name="Shape" type="CollisionShape2D" parent="Window"]
+shape = SubResource("Rect_30x8")
+
+[node name="Exit" type="Area2D" parent="."]
+position = Vector2(96, 118)
+script = ExtResource("12_door")
+prompt_offset = Vector2(0, -32)
+target_scene = "res://scenes/world/pihlaka.tscn"
+target_spawn = "from_mum"
+
+[node name="Shape" type="CollisionShape2D" parent="Exit"]
+shape = SubResource("Rect_24x10")
+
+[node name="FromStreet" type="Marker2D" parent="."]
+position = Vector2(96, 112)
+script = ExtResource("13_spawn_point")
+id = "from_street"
+facing = 1
+
+[node name="Walls" type="StaticBody2D" parent="."]
+
+[node name="BackWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(96, 25)
+shape = SubResource("Rect_192x50")
+
+[node name="Counter" type="CollisionShape2D" parent="Walls"]
+position = Vector2(42, 52)
+shape = SubResource("Rect_72x8")
+
+[node name="Fridge" type="CollisionShape2D" parent="Walls"]
+position = Vector2(162, 52)
+shape = SubResource("Rect_24x8")
+
+[node name="Table" type="CollisionShape2D" parent="Walls"]
+position = Vector2(100, 80)
+shape = SubResource("Rect_44x18")
+
+[node name="SideLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2, 64)
+shape = SubResource("Rect_4x128")
+
+[node name="SideRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(190, 64)
+shape = SubResource("Rect_4x128")
+
+[node name="FrontLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(42, 122)
+shape = SubResource("Rect_84x8")
+
+[node name="FrontRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(150, 122)
+shape = SubResource("Rect_84x8")
+
+[node name="Doorway" type="CollisionShape2D" parent="Walls"]
+position = Vector2(96, 128)
+shape = SubResource("Rect_24x8")
