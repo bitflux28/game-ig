@@ -14,6 +14,8 @@ extends Interactable
 @export var required_item := ""
 @export var speaker := ""
 @export_multiline var locked_lines := PackedStringArray()
+## Opens only once this GameState flag is set (e.g. a lock hacked open).
+@export var required_flag := ""
 @export_group("Opening hours")
 ## Opens at this hour (0-23); -1 = always open.
 @export_range(-1, 23) var open_from := -1
@@ -26,6 +28,9 @@ func interact(player: Player) -> void:
 	super(player)
 	if open_from >= 0 and not Clock.is_between(open_from, open_to):
 		await TextBox.say(Inspectable.parse_pages(closed_lines if not closed_lines.is_empty() else locked_lines), speaker)
+		return
+	if required_flag != "" and not GameState.get_flag(required_flag):
+		await TextBox.say(Inspectable.parse_pages(locked_lines), speaker)
 		return
 	var locked := target_scene == "" or (required_item != "" and not GameState.has_item(required_item))
 	if locked:

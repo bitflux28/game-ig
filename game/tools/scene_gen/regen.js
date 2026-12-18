@@ -20,6 +20,7 @@ const SCENES = [
   ['scenes/interiors/pood.tscn', 'write_rooms.js', false],
   ['scenes/interiors/karro_raadio.tscn', 'write_rooms.js', false],
   ['scenes/interiors/cafe_mesi.tscn', 'write_rooms.js', false],
+  ['scenes/interiors/substation.tscn', 'write_rooms.js', false],
 ];
 
 // 1. Refuse if any live scene was edited since we wrote it.

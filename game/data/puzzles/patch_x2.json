@@ -1,0 +1,14 @@
+{
+  "title": "Frame X2  \u00b7  pair 09",
+  "goal": "Route pair 09 through to flat 9's line. Burnt sockets carry nothing.",
+  "in_label": "09 in",
+  "out_label": "flat 9",
+  "w": 6, "h": 4,
+  "in": [0, 1], "out": [5, 2],
+  "tiles": [
+    ["C", 1, null], ["T", 2, null], ["S", 0, null], ["C", 3, null], ["T", 1, null], ["X", 0, null],
+    ["S", 0, 1],    ["C", 3, 2],    ["C", 2, 1],    ["S", 0, 1],    ["C", 1, 2],    ["C", 2, null],
+    ["T", 3, null], ["C", 1, 0],    ["C", 0, 3],    ["X", 0, null], ["C", 3, 0],    ["S", 0, 1],
+    ["C", 2, null], ["S", 1, null], ["T", 0, null], ["C", 1, null], ["S", 0, null], ["C", 3, null]
+  ]
+}

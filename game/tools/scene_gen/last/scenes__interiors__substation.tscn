@@ -1,0 +1,172 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/level.gd" id="1_level"]
+[ext_resource type="Texture2D" path="res://assets/interiors/substation_base.png" id="2_substation_base"]
+[ext_resource type="Texture2D" path="res://assets/interiors/substation_glow.png" id="3_substation_glow"]
+[ext_resource type="Texture2D" path="res://assets/lights/light_192.png" id="4_light_192"]
+[ext_resource type="Texture2D" path="res://assets/lights/light_32.png" id="5_light_32"]
+[ext_resource type="Texture2D" path="res://assets/lights/light_64.png" id="6_light_64"]
+[ext_resource type="PackedScene" path="res://scenes/actors/player.tscn" id="7_player"]
+[ext_resource type="Script" path="res://scripts/jobs/patch_frame.gd" id="8_patch_frame"]
+[ext_resource type="Script" path="res://scripts/world/inspectable.gd" id="9_inspectable"]
+[ext_resource type="Script" path="res://scripts/world/door.gd" id="10_door"]
+[ext_resource type="Script" path="res://scripts/world/spawn_point.gd" id="11_spawn_point"]
+
+[sub_resource type="CanvasItemMaterial" id="Mat_unshaded"]
+light_mode = 1
+
+[sub_resource type="RectangleShape2D" id="Rect_44x10"]
+size = Vector2(44, 10)
+
+[sub_resource type="RectangleShape2D" id="Rect_16x8"]
+size = Vector2(16, 8)
+
+[sub_resource type="RectangleShape2D" id="Rect_44x8"]
+size = Vector2(44, 8)
+
+[sub_resource type="RectangleShape2D" id="Rect_14x8"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="Rect_24x10"]
+size = Vector2(24, 10)
+
+[sub_resource type="RectangleShape2D" id="Rect_192x50"]
+size = Vector2(192, 50)
+
+[sub_resource type="RectangleShape2D" id="Rect_32x16"]
+size = Vector2(32, 16)
+
+[sub_resource type="RectangleShape2D" id="Rect_4x128"]
+size = Vector2(4, 128)
+
+[sub_resource type="RectangleShape2D" id="Rect_84x8"]
+size = Vector2(84, 8)
+
+[sub_resource type="RectangleShape2D" id="Rect_24x8"]
+size = Vector2(24, 8)
+
+[node name="Substation" type="Node2D"]
+script = ExtResource("1_level")
+camera_bounds = Rect2i(-144, -71, 480, 270)
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+color = Color(0.42, 0.43, 0.48, 1)
+
+[node name="Room" type="Sprite2D" parent="."]
+texture = ExtResource("2_substation_base")
+centered = false
+
+[node name="Glow" type="Sprite2D" parent="."]
+modulate = Color(1.18, 1.15, 1.03, 1)
+material = SubResource("Mat_unshaded")
+texture = ExtResource("3_substation_glow")
+centered = false
+
+[node name="Lights" type="Node2D" parent="."]
+
+[node name="Bulb" type="PointLight2D" parent="Lights"]
+position = Vector2(100, 62)
+color = Color(1, 0.82, 0.6, 1)
+energy = 0.9
+texture = ExtResource("4_light_192")
+
+[node name="Gateway" type="PointLight2D" parent="Lights"]
+position = Vector2(162, 24)
+color = Color(1, 0.6, 0.3, 1)
+energy = 0.3
+texture = ExtResource("5_light_32")
+
+[node name="Door" type="PointLight2D" parent="Lights"]
+position = Vector2(96, 120)
+color = Color(0.6, 0.7, 0.85, 1)
+energy = 0.35
+texture = ExtResource("6_light_64")
+
+[node name="YSort" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Player" parent="YSort" instance=ExtResource("7_player")]
+position = Vector2(96, 108)
+
+[node name="FrameX2" type="Area2D" parent="."]
+position = Vector2(112, 54)
+script = ExtResource("8_patch_frame")
+prompt_offset = Vector2(0, -50)
+
+[node name="Shape" type="CollisionShape2D" parent="FrameX2"]
+shape = SubResource("Rect_44x10")
+
+[node name="Gateway" type="Area2D" parent="."]
+position = Vector2(163, 54)
+script = ExtResource("9_inspectable")
+prompt_offset = Vector2(0, -34)
+lines = PackedStringArray("A grey Lumetra box, cable-tied into a frame from 1962. One orange light, one green.", "The new system, standing on the shoulders of the old one, and complaining about it.")
+repeat_lines = PackedStringArray("Lumetra, in the wrong decade.")
+
+[node name="Shape" type="CollisionShape2D" parent="Gateway"]
+shape = SubResource("Rect_16x8")
+
+[node name="Racks" type="Area2D" parent="."]
+position = Vector2(32, 54)
+script = ExtResource("9_inspectable")
+prompt_offset = Vector2(0, -50)
+lines = PackedStringArray("Relay racks. Thousands of little switches that once connected every call on Telephone Hill. Silent now.")
+
+[node name="Shape" type="CollisionShape2D" parent="Racks"]
+shape = SubResource("Rect_44x8")
+
+[node name="Ledger" type="Area2D" parent="."]
+position = Vector2(172, 92)
+script = ExtResource("9_inspectable")
+prompt_offset = Vector2(0, -32)
+lines = PackedStringArray("A switchboard ledger, the last page dated 1994.", "The final entry, in careful capitals: \"LINES TRANSFERRED. BUILDING CLOSED. - V.S.\"")
+repeat_lines = PackedStringArray("\"Building closed. V.S.\"")
+
+[node name="Shape" type="CollisionShape2D" parent="Ledger"]
+shape = SubResource("Rect_14x8")
+
+[node name="Exit" type="Area2D" parent="."]
+position = Vector2(96, 118)
+script = ExtResource("10_door")
+prompt_offset = Vector2(0, -32)
+target_scene = "res://scenes/world/kaaru_street.tscn"
+target_spawn = "from_substation"
+
+[node name="Shape" type="CollisionShape2D" parent="Exit"]
+shape = SubResource("Rect_24x10")
+
+[node name="FromStreet" type="Marker2D" parent="."]
+position = Vector2(96, 112)
+script = ExtResource("11_spawn_point")
+id = "from_street"
+facing = 1
+
+[node name="Walls" type="StaticBody2D" parent="."]
+
+[node name="BackWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(96, 25)
+shape = SubResource("Rect_192x50")
+
+[node name="Desk" type="CollisionShape2D" parent="Walls"]
+position = Vector2(166, 78)
+shape = SubResource("Rect_32x16")
+
+[node name="SideLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2, 64)
+shape = SubResource("Rect_4x128")
+
+[node name="SideRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(190, 64)
+shape = SubResource("Rect_4x128")
+
+[node name="FrontLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(42, 122)
+shape = SubResource("Rect_84x8")
+
+[node name="FrontRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(150, 122)
+shape = SubResource("Rect_84x8")
+
+[node name="Doorway" type="CollisionShape2D" parent="Walls"]
+position = Vector2(96, 128)
+shape = SubResource("Rect_24x8")

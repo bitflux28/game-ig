@@ -29,6 +29,9 @@ extends PointLight2D
 var _reflection: Sprite2D
 var _base_energy := 1.0
 var _flicker_left := 0.0
+## Set by a phone hack: the light is off until switched back on.
+var switched_off := false
+var _burst_left := 0.0
 
 
 func _ready() -> void:
@@ -42,10 +45,21 @@ func _ready() -> void:
 		_build_reflection()
 		Weather.changed.connect(_update_reflection)
 		_update_reflection()
-	set_process(flicker)
+	set_process(true)
 
 
 func _process(delta: float) -> void:
+	if switched_off:
+		return
+	if _burst_left > 0.0:
+		_burst_left -= delta
+		energy = _base_energy * (0.15 if randf() < 0.5 else 1.0)
+		if _burst_left <= 0.0:
+			energy = _base_energy
+		_update_reflection()
+		return
+	if not flicker:
+		return
 	if _flicker_left > 0.0:
 		_flicker_left -= delta
 		if _flicker_left <= 0.0:
@@ -77,3 +91,15 @@ func _update_reflection() -> void:
 		return
 	var strength := reflection_strength * Weather.wetness * (energy / maxf(_base_energy, 0.001))
 	_reflection.modulate = Color(color.r, color.g, color.b, clampf(strength, 0.0, 1.0))
+
+
+## Phone hack: switch the light off or back on.
+func set_switched_off(off: bool) -> void:
+	switched_off = off
+	energy = 0.0 if off else _base_energy
+	_update_reflection()
+
+
+## Phone hack: stutter for a few seconds.
+func burst_flicker(seconds: float) -> void:
+	_burst_left = seconds

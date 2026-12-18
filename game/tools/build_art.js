@@ -581,7 +581,10 @@ function fontText(str, x, y, color, scale = 1) {
     '\u20ac': G7('.### #... ###. #... ###. #... .###'), '%': G7('##..# ##.#. ...#. ..#.. .#... .#.## #..##'),
     '&': G7('.##.. #..#. #.#.. .#... #.#.# #..#. .##.#'), '+': G7('..... ..#.. ..#.. ##### ..#.. ..#..'),
     '*': G7('#.# .#. #.#'), '#': G7('.#.#. ##### .#.#. .#.#. ##### .#.#.'), '=': G7('.... .... #### .... ####'),
-    '_': G7('..... ..... ..... ..... ..... ..... #####'), '[': G7('## #. #. #. #. #. ##'), ']': G7('## .# .# .# .# .# ##'),
+    '_': G7('..... ..... ..... ..... ..... ..... #####'),
+    // terminal characters
+    '@': G7('.###. #...# #.### #.#.# #.### #.... .####'), '~': G7('..... ..... .#..# #.##. ..... ..... .....'), '$': G7('..#.. .#### #.#.. .###. ..#.# ####. ..#..'),
+    '|': G7('# # # # # # #'), '{': G7('.## .#. .#. #.. .#. .#. .##'), '}': G7('##. .#. .#. ..# .#. .#. ##.'), '^': G7('.#. #.# ... ... ... ... ...'), '[': G7('## #. #. #. #. #. ##'), ']': G7('## .# .# .# .# .# ##'),
     '<': G7('... ..# .#. #.. .#. ..#'), '>': G7('... #.. .#. ..# .#. #..'), '\u00b7': G7('. . . #'),
   };
   // Accents: [base, mark rows, mark top row]
@@ -878,4 +881,66 @@ ellipse(28, 4, 2, 1, '#d4b48a'); px(28, 2, '#d4b48a');
 rect(40, 3, 8, 3, '#1a1d22'); EMIT = 1; rect(41, 3, 4, 2, '#5a86b8'); EMIT = 0;
 C.save('interiors/karro_counter.png'); G.save('interiors/karro_counter_glow.png'); G = null;
 
+// ================================================================ M5: hacking on the street
+// CCTV camera on a wall bracket (12x9), with a red LED on the glow layer
+C = new Canvas(12, 9); G = new Canvas(12, 9);
+rect(0, 1, 2, 5, '#3a3f44'); rect(2, 3, 2, 2, '#5f686f');
+rect(4, 1, 7, 5, '#c9c2b0'); hline(4, 10, 1, '#e9e4d8'); hline(4, 10, 5, '#8a8478'); rect(10, 2, 2, 3, '#2a2d33'); px(11, 3, '#5a86b8');
+EMIT = 1; px(5, 2, '#ff4a3a'); EMIT = 0;
+C.save('decals/cctv.png'); G.save('decals/cctv_glow.png'); G = null;
+// keycard reader beside the substation door (5x8)
+C = new Canvas(5, 8); G = new Canvas(5, 8); rect(0, 0, 5, 8, '#3a3f44'); rect(1, 1, 3, 4, '#2a2d33'); EMIT = 1; px(2, 6, '#ff9a3a'); EMIT = 0;
+C.save('decals/card_reader.png'); G.save('decals/card_reader_glow.png'); G = null;
+// Pavel Ignatyev: grey cap, moustache, blue-grey overalls, tool belt
+{
+  C = new Canvas(24, 24);
+  const pal = { k: '#4a4f57', K: '#5f686f', h: '#8a8478', s: '#c8a080', e: '#2a1d18', m: '#6a5a4a', o: '#4d5f78', O: '#5d7290', b: '#3a2a20', y: '#c9a24a', l: '#3d4f68', W: '#2a2420', x: [0, 0, 0, 80] };
+  const up = ['...kkkkk....', '..kKKKKKk...', '.kkkkkkkkkk.', '..hssssssh..', '..hsesseshh.', '..hssssssh..', '...smmmms...',
+    '..oOOOOOOo..', '.oOOoOOoOOo.', '.oOOOOOOOOo.', '.oOOOOOOOOo.', '.bbbybbbybb.', '.sOOOOOOOOs.', '..oOOOOOOo..', '..oooooooo..'];
+  const legs = ['..llllllll..', '..lll..lll..', '..lll..lll..', '..lll..lll..', '..lll..lll..', '..lll..lll..', '..lll..lll..', '..WWW..WWW..', '.xxxxxxxxxx.'];
+  sprite(0, 0, up, pal); sprite(0, 15, legs, pal);
+  const alt = up.slice(); alt[4] = '..hssssssh..'; alt[12] = '.sOOOOOOOs..';
+  sprite(12, 1, alt, pal); sprite(12, 15, legs, pal);
+  C.save('characters/pavel_sheet.png');
+}
+// a folding ladder (14x30), set against a wall
+C = new Canvas(14, 30);
+for (let y = 0; y < 30; y++) { px(2 + Math.floor(y / 10), y, '#8a949b'); px(10 - Math.floor(y / 15), y, '#8a949b'); }
+for (let y = 3; y < 30; y += 6) hline(3 + Math.floor(y / 10), 9 - Math.floor(y / 15), y, '#a9b2b8');
+rect(1, 28, 3, 2, '#2a2d33'); rect(9, 28, 3, 2, '#2a2d33');
+C.save('props/ladder.png');
+
+// ================================================================ M5: the substation (old telephone exchange) interior, 192x128
+C = new Canvas(192, 128); G = new Canvas(192, 128);
+{
+  // cast-concrete walls, stained; terrazzo-ish floor
+  for (let y = 0; y < 48; y++) for (let x = 0; x < 192; x++) px(x, y, rnd() < 0.12 ? '#4a4840' : (y % 16 === 15 ? '#3a3830' : '#56534a'));
+  for (let x = 0; x < 192; x += 2) if (rnd() < 0.5) vline(x, 30 + Math.floor(rnd() * 6), 47, '#46433b'); // damp
+  hline(0, 191, 47, '#2a2824');
+  for (let y = 48; y < 120; y++) for (let x = 0; x < 192; x++) px(x, y, rnd() < 0.06 ? '#5a5850' : (rnd() < 0.05 ? '#3a3830' : '#48463f'));
+  // relay racks along the left wall: tall grey cabinets with rows of relays
+  for (const rx of [8, 34]) {
+    rect(rx, 6, 22, 42, '#3a3f44'); rect(rx + 1, 7, 20, 40, '#4a4f57');
+    for (let y = 9; y < 45; y += 4) for (let x = rx + 2; x < rx + 20; x += 3) { rect(x, y, 2, 3, '#2a2d33'); px(x, y, '#8a949b'); }
+  }
+  // the X2 distribution frame on the back wall: a big panel of jack sockets with old jumper wires
+  rect(70, 6, 84, 40, '#2a2420'); rect(72, 8, 80, 36, '#3a3028');
+  for (let y = 11; y < 42; y += 5) for (let x = 75; x < 150; x += 5) { px(x, y, '#c9a24a'); px(x + 1, y, '#8a6a2a'); }
+  const wires = ['#a8302a', '#e9e4d8', '#3a6aa8', '#c9a24a', '#2f8a4a'];
+  for (let k = 0; k < 9; k++) { const x0 = 76 + Math.floor(rnd() * 15) * 5, y0 = 11 + Math.floor(rnd() * 7) * 5, x1 = 76 + Math.floor(rnd() * 15) * 5, y1 = 11 + Math.floor(rnd() * 7) * 5; const c = wires[k % 5]; line(x0, y0, x1, y1 + 3, c); }
+  rect(104, 2, 16, 5, '#e9e2c8'); hline(106, 117, 4, '#2a2d33'); // label plate "X2"
+  // a newer grey box spliced into the frame: the keycard intercom's gateway, with a blinking light
+  rect(156, 18, 14, 18, '#8a8f88'); hline(156, 169, 18, '#a9aea6'); line(156, 26, 150, 22, '#2a2d33'); line(156, 30, 151, 34, '#2a2d33');
+  EMIT = 1; px(160, 22, '#ff9a3a'); px(163, 22, '#7ad08f'); EMIT = 0;
+  // a desk with an old switchboard phone and a ledger
+  rect(150, 70, 32, 6, '#5a3b2a'); hline(150, 181, 70, '#6e4a33'); rect(150, 76, 32, 10, '#3a2a20');
+  rect(154, 65, 10, 5, '#2a2d33'); ellipse(159, 66, 3, 1, '#3a3f44'); rect(168, 66, 10, 4, '#7a2a24'); hline(168, 177, 66, '#9a3a30');
+  // one bare bulb's pool of light on the floor, dust
+  for (let i = 0; i < 40; i++) px(60 + Math.floor(rnd() * 80), 60 + Math.floor(rnd() * 50), '#5e5b52');
+  // cut walls; door gap x 84-108 at the front
+  rect(0, 0, 3, 120, '#16181c'); rect(189, 0, 3, 120, '#16181c');
+  for (let x = 0; x < 192; x++) if (x < 84 || x > 107) { px(x, 120, '#2a2d33'); rect(x, 121, 1, 7, '#16181c'); }
+  rect(84, 120, 24, 8, '#3a3830'); hline(84, 107, 120, '#5a5850');
+}
+C.save('interiors/substation_base.png'); G.save('interiors/substation_glow.png'); G = null;
 console.log('art built into', ROOT);

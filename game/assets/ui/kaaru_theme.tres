@@ -2,7 +2,7 @@
 
 [ext_resource type="FontFile" path="res://assets/fonts/kaaru_pixel.tres" id="1_m2mo7"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q6ncj"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m2mo7"]
 content_margin_left = 4.0
 content_margin_top = 0.0
 content_margin_right = 4.0
@@ -10,7 +10,7 @@ content_margin_bottom = 1.0
 bg_color = Color(0.29411766, 0.32941177, 0.3764706, 1)
 anti_aliasing = false
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ejlwq"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q6ncj"]
 content_margin_left = 5.0
 content_margin_top = 5.0
 content_margin_right = 5.0
@@ -33,9 +33,9 @@ Label/colors/font_color = Color(0.9137255, 0.89411765, 0.84705883, 1)
 Label/colors/font_shadow_color = Color(0, 0, 0, 0)
 Label/constants/line_spacing = 1
 NameTag/base_type = &"PanelContainer"
-NameTag/styles/panel = SubResource("StyleBoxFlat_q6ncj")
-Panel/styles/panel = SubResource("StyleBoxFlat_ejlwq")
-PanelContainer/styles/panel = SubResource("StyleBoxFlat_ejlwq")
+NameTag/styles/panel = SubResource("StyleBoxFlat_m2mo7")
+Panel/styles/panel = SubResource("StyleBoxFlat_q6ncj")
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_q6ncj")
 RichTextLabel/colors/default_color = Color(0.9137255, 0.89411765, 0.84705883, 1)
 RichTextLabel/colors/font_color = Color(0.9137255, 0.89411765, 0.84705883, 1)
 RichTextLabel/constants/line_separation = 1

@@ -12,6 +12,7 @@ extends CanvasLayer
 ##   --warp=<x>,<y>@<frame>    move the player there at that frame (whatever level is loaded)
 ##   --press=<action>@<frame>  tap an input action once at that frame (e.g. interact@20)
 ##   --give=<item> --clue=<id> --flag=<name>[=<value>] --money=<cents> --time=HH:MM   set up state for a test
+##   --type=<text>@<frame>     type text as key presses, then Enter (terminal)
 ##   --fast-text               text types instantly (so presses can be close together)
 ## It is an autoload so a capture survives level changes (e.g. going through a door).
 
@@ -22,6 +23,7 @@ var _capture_frames := 90
 var _presses: Array[Array] = []  # [action, frame]
 var _holds: Array[Array] = []  # [action, from, to]
 var _warps: Array[Array] = []  # [Vector2, frame]
+var _types: Array[Array] = []  # [text, frame]
 var _frame := 0
 var _capture_at := 0
 
@@ -66,6 +68,9 @@ func _ready() -> void:
 				_holds.append([spec[0], span[0].to_int(), span[1].to_int()])
 			else:
 				push_error("--hold: expected <action>@<from>-<to>, got '%s'" % arg)
+		elif arg.begins_with("--type="):
+			var at := arg.rfind("@")
+			_types.append([arg.substr(7, at - 7), arg.substr(at + 1).to_int()])
 		elif arg.begins_with("--warp="):
 			var spec := arg.trim_prefix("--warp=").split("@")
 			var xy := spec[0].split(",")
@@ -110,12 +115,31 @@ func _physics_process(_delta: float) -> void:
 			Input.action_press(hold[0])
 		elif hold[2] == _frame:
 			Input.action_release(hold[0])
+	for typed in _types:
+		if typed[1] == _frame:
+			_type_text(typed[0])
 	for warp in _warps:
 		if warp[1] == _frame:
 			var player := get_tree().get_first_node_in_group("player") as Node2D
 			if player != null:
 				player.global_position = warp[0]
 				print("debug: warped to %s at frame %d" % [warp[0], _frame])
+
+
+## Types text as real key presses, then Enter (for the phone terminal).
+func _type_text(text: String) -> void:
+	for ch in text:
+		var key := InputEventKey.new()
+		key.pressed = true
+		key.unicode = ch.unicode_at(0)
+		key.keycode = OS.find_keycode_from_string(ch.to_upper()) if ch != " " else KEY_SPACE
+		Input.parse_input_event(key)
+	for pressed in [true, false]:
+		var enter := InputEventKey.new()
+		enter.keycode = KEY_ENTER
+		enter.pressed = pressed
+		Input.parse_input_event(enter)
+	print("debug: typed '%s' at frame %d" % [text, _frame])
 
 
 func _send_action(action: String, pressed: bool) -> void:

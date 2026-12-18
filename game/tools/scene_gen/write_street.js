@@ -56,6 +56,8 @@ const decals = [
   ['SkylightSouth1', 'skylight_lit', 296, 244, 1], ['SkylightSouth2', 'skylight_lit', 691, 247, 1],
   ['PuddleA', 'puddle_large', 92, 163, 0], ['PuddleB', 'puddle_large', 542, 167, 0], ['PuddleC', 'puddle_small', 243, 196, 0],
   ['PuddleD', 'puddle_small', 417, 148, 0], ['PuddleE', 'puddle_small', 153, 113, 0], ['PuddleF', 'puddle_small', 463, 215, 0],
+  ['Cctv', 'cctv', 659, 13, 0], ['CctvGlow', 'cctv_glow', 659, 13, 1], ['CardReader', 'card_reader', 659, 30, 0], ['CardReaderGlow', 'card_reader_glow', 659, 30, 1],
+  ['IntercomPagari', 'intercom', 579, 76, 0],
   ['PuddleG', 'puddle_small', 753, 193, 0], ['PuddleH', 'puddle_small', 873, 148, 0], ['PuddleI', 'puddle_small', 643, 70, 0],
 ];
 for (const [name, file, x, y, em] of decals) {
@@ -123,6 +125,7 @@ const door = (name, x, y, o) => {
   const p = { position: V(x, y), script: res('Script', 'res://scripts/world/door.gd'), prompt_offset: V(0, o.prompt || -36) };
   if (o.scene) { p.target_scene = JSON.stringify(o.scene); p.target_spawn = JSON.stringify(o.spawn); }
   if (o.locked) p.locked_lines = LINES(o.locked);
+  if (o.flag) p.required_flag = JSON.stringify(o.flag);
   if (o.hours) { p.open_from = o.hours[0]; p.open_to = o.hours[1]; p.closed_lines = LINES(o.closed); }
   N(name, 'Area2D', 'Doors', p);
   N('Shape', 'CollisionShape2D', 'Doors/' + name, { position: V(0, 2), shape: rectShape(16, 10) });
@@ -134,9 +137,10 @@ door('KarroRaadio', 376, 100, { scene: 'res://scenes/interiors/karro_raadio.tscn
 door('Koie9', 456, 100, { locked: ['9 Ropewalk. One name on the intercom has been crossed out and written back in.'] });
 door('Apteek', 792, 100, { locked: ['A paper sign: "Night pharmacy: 3 Market Square."'] });
 door('Koie21', 888, 100, { locked: ['21 Ropewalk. Not Ari\'s building.'] });
-door('Substation', 648, 44, { locked: ['TELEPHONE, in concrete letters over the door.', 'The door has been painted shut so many times the hinges are just paint now.'], prompt: -38 });
+door('Substation', 648, 44, { scene: 'res://scenes/interiors/substation.tscn', spawn: 'from_street', flag: 'substation_unlocked', locked: ['TELEPHONE, in concrete letters over the door.', 'Painted shut so many times the hinges are just paint. Except for a keycard reader beside it, light still on.'], prompt: -38 });
 N('FromApartment', 'Marker2D', '.', { position: V(568, 106), script: res('Script', 'res://scripts/world/spawn_point.gd'), id: '"from_apartment"' });
 N('FromPood', 'Marker2D', '.', { position: V(120, 106), script: res('Script', 'res://scripts/world/spawn_point.gd'), id: '"from_pood"' });
+N('FromSubstation', 'Marker2D', '.', { position: V(648, 52), script: res('Script', 'res://scripts/world/spawn_point.gd'), id: '"from_substation"' });
 N('FromCafe', 'Marker2D', '.', { position: V(232, 106), script: res('Script', 'res://scripts/world/spawn_point.gd'), id: '"from_cafe"' });
 N('FromKarro', 'Marker2D', '.', { position: V(376, 106), script: res('Script', 'res://scripts/world/spawn_point.gd'), id: '"from_karro"' });
 const look = (name, x, y, w, h, lines, prompt, repeat) => {
@@ -147,6 +151,55 @@ const look = (name, x, y, w, h, lines, prompt, repeat) => {
 };
 look('Smoker', 219, 106, 16, 10, ['The smoker from the third floor nods. Ari nods back.', 'Eleven years of this. Neither of them has ever said a word.'], -34, ['A nod.']);
 look('TramStop', 432, 127, 14, 8, ['Line 4: Kaaru \u2013 Market Square \u2013 Telephone Hill.', 'Ari hasn\'t ridden it to the end of the line in years.'], -40, ['Line 4. Next tram: whenever.']);
+
+// ---------------------------------------------------------------- Pavel at Ari's door (9-18)
+const SCHED = res('Script', 'res://scripts/world/scheduled.gd');
+N('Ladder', 'Sprite2D', 'YSort', { position: V(584, 101), texture: res('Texture2D', 'res://assets/props/ladder.png'), centered: 'false', offset: V(-7, -30) });
+N('Scheduled', 'Node', 'YSort/Ladder', { script: SCHED, from_hour: 9, to_hour: 18 });
+N('Pavel', 'Sprite2D', 'YSort', { position: V(596, 104), texture: res('Texture2D', 'res://assets/characters/pavel_sheet.png'), centered: 'false', offset: V(-6, -23), hframes: 2, script: res('Script', 'res://scripts/npc/ambient_idle.gd') });
+N('Scheduled', 'Node', 'YSort/Pavel', { script: SCHED, from_hour: 9, to_hour: 18 });
+N('PavelTalk', 'Area2D', '.', { position: V(596, 110), script: res('Script', 'res://scripts/npc/pavel.gd'), prompt_offset: V(0, -38) });
+N('Shape', 'CollisionShape2D', 'PavelTalk', { shape: rectShape(20, 10) });
+N('Scheduled', 'Node', 'PavelTalk', { script: SCHED, from_hour: 9, to_hour: 18 });
+
+// ---------------------------------------------------------------- devices Ari's phone can reach (scripts/hacking/). All fictional.
+const H = n => res('Script', 'res://scripts/hacking/' + n + '.gd');
+const R2 = (x, y, w, h) => `Rect2(${x}, ${y}, ${w}, ${h})`;
+const Q = JSON.stringify;
+const DICT = o => '{' + Object.entries(o).map(([k, v]) => Q(k) + ': ' + Q(v)).join(', ') + '}';
+N('Hack', 'Node2D', 'Lights/LampCafe', { script: H('hack_streetlight'), label: Q('Streetlight'), subtitle: Q('Valo LN-2 light node'), box: R2(-9, -22, 10, 6),
+  device_id: Q('light14'), ssid: Q('lightnode-14'), network: Q('open'), ip: Q('172.16.14.1'), ports: LINES(['8080/tcp  maintenance api (no auth: maintenance mode on)']) });
+N('Hack', 'Node2D', 'Lights/LampBrick', { script: H('hack_streetlight'), label: Q('Streetlight'), subtitle: Q('Valo LN-2 light node'), box: R2(-9, -22, 10, 6),
+  device_id: Q('light15'), ssid: Q('lightnode-15'), network: Q('open'), ip: Q('172.16.15.1'), ports: LINES(['8080/tcp  maintenance api (no auth: maintenance mode on)']) });
+N('Hacks', 'Node2D', '.');
+N('IntercomKoie9', 'Node2D', 'Hacks', { position: V(469, 80), script: H('hackable'), label: Q('Intercom, 9 Ropewalk'), subtitle: Q('analogue, 1987'), box: R2(-4, -5, 8, 10) });
+N('IntercomKoie21', 'Node2D', 'Hacks', { position: V(902, 80), script: H('hack_intercom'), label: Q('Intercom, 21 Ropewalk'), subtitle: Q('Lumetra BK-14 intercom'), box: R2(-4, -5, 8, 10),
+  device_id: Q('bk14_21'), ssid: Q('LUMETRA-BK14-91C0'), network: Q('wpa2'), wifi_key_clue: Q('never'), ip: Q('192.168.4.1') });
+const MANUAL = 'Lumetra BK-14 installation guide, rev C.\n4.2 First login: user admin, password lm-setup-0000.\n4.3 Change the password and disable the setup network after installation.\n(Both of those are optional. Nobody does 4.3.)';
+N('IntercomPagari', 'Node2D', 'Hacks', { position: V(582, 80), script: H('hack_intercom'), label: Q('Intercom, Ari\'s building'), subtitle: Q('Lumetra BK-14 intercom'), box: R2(-4, -5, 8, 10),
+  device_id: Q('bk14_ari'), ssid: Q('LUMETRA-BK14-3F2A'), network: Q('open'), ip: Q('192.168.4.1'),
+  ports: LINES(['80/tcp   http   Lumetra web admin 2.1.3', '23/tcp   telnet filtered', '5060/udp sip    lines to the flats']),
+  has_web: 'true', web_pages: DICT({ '/': 'BK-14 web admin, firmware 2.1.3.\nPlease log in.\nInstaller documentation: /docs/bk14_install.txt', '/docs/bk14_install.txt': MANUAL }),
+  page_clues: DICT({ '/docs/bk14_install.txt': 'lumetra_default' }),
+  needs_login: 'true', auth_vendor: Q('lumetra'), auth_user: Q('admin'), auth_pass: Q('lm-setup-0000'),
+  files: DICT({ 'calls.log': 'last 48 h, mostly Pavel testing.\n03:12 mains lost. 03:14 mains restored.\n03:14 self-test: pair 04 FAIL at frame X2. pair 09 FAIL at frame X2.\n03:15 fallback: route 09 via 04.\n(frame X2: the old telephone exchange, across the courtyard.)',
+    'routing.cfg': 'flat 1 -> pair 01\nflat 4 -> pair 04\nflat 7 -> pair 07\nflat 9 -> pair 04   # fallback, see calls.log', 'residents.db': '(encrypted. good.)' }),
+  file_clues: DICT({ 'calls.log': 'x2_fault' }),
+  flats: LINES(['1', '4', '7', '9']), answers: LINES(['Mr Saar: Saar. Who? No.', 'Mrs Lepp: Pavel, I know it\'s you.', '', 'Mrs Lepp: this is flat four.']), crossed_job: Q('buzz_me_in') });
+N('TramDisplay', 'Node2D', 'Hacks', { position: V(432, 92), script: H('hackable'), label: Q('Tram stop display'), subtitle: Q('Infoskilt 300 display'), box: R2(-5, -5, 10, 8),
+  device_id: Q('tram04'), ssid: Q('TRAM-DISP-04'), network: Q('open'), ip: Q('10.4.0.2'), ports: LINES(['80/tcp   http   timetable', '8443/tcp https  /debug (login)']),
+  has_web: 'true', web_pages: DICT({ '/': 'Line 4 to Telephone Hill: 7 min. Then 22 min. Then "check app".\nDebug console: /debug', '/debug': 'Infoskilt debug console. Login required.\n(Ari closes the tab. A tram stop is not a toy. Mostly.)' }),
+  needs_login: 'true', auth_vendor: Q('infoskilt'), auth_user: Q('debug'), auth_pass: Q('unknown-to-ari') });
+const CAM_NET = { network: Q('open'), ssid: Q('cam0417-maint') };
+N('SubstationCam', 'Node2D', 'Hacks', Object.assign({ position: V(665, 16), script: H('hack_camera'), label: Q('Camera'), subtitle: Q('Ostro C4 camera, city CCTV'), box: R2(-6, -3, 12, 8),
+  device_id: Q('cam0417'), ip: Q('10.0.17.4'), ports: LINES(['554/tcp  rtsp   live stream, no auth', '80/tcp   http   (blank page)']), camera_id: Q('substation_cam'),
+  feed_text: Q('grey picture, one frame a second: the courtyard, the bike shed, the exchange door.\nnobody has opened that door in eleven months of footage.') }, CAM_NET));
+N('SubstationLock', 'Node2D', 'Hacks', Object.assign({ position: V(661, 34), script: H('hack_lock'), label: Q('Door controller, exchange'), subtitle: Q('Lumetra DC-2 door controller'), box: R2(-3, -5, 6, 9),
+  device_id: Q('dc2_x2'), ip: Q('10.0.17.9'), ports: LINES(['80/tcp   http   Lumetra web admin 1.9', '(same maintenance network as camera 0417)']),
+  has_web: 'true', web_pages: DICT({ '/': 'DC-2 door controller, firmware 1.9. Please log in.' }),
+  needs_login: 'true', auth_vendor: Q('lumetra'), auth_user: Q('admin'), auth_pass: Q('lm-setup-0000'),
+  unlock_flag: Q('substation_unlocked'), job_id: Q('buzz_me_in'), watched_by: Q('substation_cam'),
+  doorlog: Q('last opened: 14 months ago, card MAINT-03.\ncamera link: cam 0417. alarm link: unplugged.') }, CAM_NET));
 
 // ---------------------------------------------------------------- overhead
 subs.push(`[sub_resource type="ShaderMaterial" id="Mat_canopy"]\nshader = ${res('Shader', 'res://shaders/dither_fade.gdshader')}\nshader_parameter/fade = 0.0\n`);

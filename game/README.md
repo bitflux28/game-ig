@@ -1,6 +1,11 @@
-# Kaaru (working title): Milestone 4 build
+# Kaaru (working title): Milestone 5 build
 
-The first real job. Ari wakes at 10:40 and reads the messages on the computer. Edvin, at Karro Radio, gives Ari the job and lends the repair kit. At Honey Café, Ülle's menu screen shows garbage. Ari finds the PIN by looking around or by asking, opens the wall panel, logs in with the phone and repairs the corrupted menu in the Recovery puzzle. Ülle pays €40, and the screen in the street window shows the menu again. All in-game text and signs are now in English.
+Hacking happens on the street now, from Ari's phone, with real techniques instead of minigames:
+- Raise the phone (Q) and the devices around Ari get marked.
+- Open a terminal on one: scan Wi-Fi, join an open setup network, probe ports, read a web page that leaks the installer manual, log in with the factory password, read logs.
+- Record a camera's stream and loop it back into the live feed, then unlock the door it watches.
+
+The second job, "Buzz Me In" for Pavel, uses all of it, and ends with rewiring a 1962 frame in the old telephone exchange (the Patchboard). Everything from M4 still works.
 
 **Engine:** Godot **4.7.2** stable (pinned). Renderer: Compatibility.
 
@@ -19,6 +24,8 @@ The first real job. Ari wakes at 10:40 and reads the messages on the computer. E
 | E | A | interact (an **E** sign appears when something is in reach); turn text pages; pick a choice |
 | Esc | B | turn text pages; back out of choices; close pockets |
 | Tab / I | Y | pockets; left/right switches to Notes (what Ari has learned) |
+| Q | X | phone up / down (hack mode). Left/right: device, E: open terminal on it |
+| (terminal) | | type commands, Enter runs, Up/Down history, Tab completes, Esc closes. Gamepad: Up/Down picks a suggested command, A runs it |
 | F3 | — | debug line: fps, position, rain, wetness |
 | F4 | — | toggle rain (the ground dries slowly and stays damp) |
 
@@ -121,6 +128,22 @@ Select **Ground** → the **TileMap** panel at the bottom → pick tiles from `g
 - Add an **Area2D** with `door.gd` and a **CollisionShape2D** where Ari must stand. Set **Target Scene** and **Target Spawn**.
 - In the target level, add a **Marker2D** with `spawn_point.gd`, set the same **Id** and the direction Ari should face.
 
+### Devices and the phone terminal (M5)
+
+- **A device:** a Node2D with `scripts/hacking/hackable.gd` (or a subclass) where the device is. In the Inspector:
+  - **Box:** the bracketed area.
+  - **Network group:** **Ssid**, **Network** (`open` or `wpa2`), **Ip**, **Ports** (what `probe` prints), **Web Pages** (path → text; any `/path` mentioned in a page becomes a hint), **Page Clues**, **Needs Login** with **Auth Vendor / User / Pass**, **Files** and **File Clues**.
+  - Two devices with the same SSID share a network: `hosts` lists them and `use <ip>` switches.
+- **Subclasses add commands:**
+  - `hack_intercom.gd`: `ring <flat>`
+  - `hack_camera.gd`: `stream`, `record`, `replay`
+  - `hack_lock.gd`: `doorlog`, `unlock`; it checks `HackCamera.is_looped()`
+  - `hack_streetlight.gd`: `light off|on|flicker`
+  - To write a new device, override `shell_commands()` and `shell_command()`.
+- **A login Ari can learn:** a ClueData with tag `login` and answer `<vendor>:<user> <password>`. Once known, the terminal suggests it. The player can type anything, but three wrong tries lock the device for 60 s, as real ones do, so guessing doesn't pay.
+- **Everything is fictional:** vendors (Lumetra, Ostro, Valo, Infoskilt), networks, addresses. The techniques are real in kind (default credentials, exposed docs, open setup networks, unauthenticated streams, replay) but shown at the level a player needs, not as instructions for real products.
+- **Patchboard** (`scripts/puzzles/patchboard_puzzle.gd`): physical rewiring, laid out in a JSON file (`data/puzzles/patch_x2.json`). It's used for wiring, never for hacking. There is a test scene: `scenes/test/patchboard_test.tscn`.
+
 ### People, jobs, clues and opening hours (M4)
 
 - **Someone to talk to:** an Area2D whose script `extends Conversation` and overrides `run(player)`. Inside, `await TextBox.say(...)` and `await TextBox.choose(...)` freely. While it runs Ari can't move, even between text boxes. Examples: `scripts/npc/edvin.gd`, `scripts/npc/ulle.gd`.
@@ -193,6 +216,8 @@ To rebuild the TileSet (and repaint Köie Street's ground from the text map; see
 - `--capture=<png>`: wait, save a ×3 screenshot, print the scene, Ari's position and animation frame, quit.
 - `--player-pos=x,y`, `--hold=<action>` (repeatable) or `--hold=<action>@<from>-<to>`, `--press=<action>@<physics frame>` (a real input event, so doors and text boxes react), `--warp=x,y@<frame>`, `--at=<physics frame>` (capture then; best with presses), `--frames=<n>` (rendered frames before the capture, if no `--at`), `--dry` (no rain).
 - The capture also prints money, pockets and whether the text box is open.
+- Typing: `--type=<text>@<frame>` types into the terminal as real key presses, then Enter.
+- **Test runner:** `node tools/test/run.js <scene> <name> '<steps>'` with the `GODOT` env var set. Saved regressions: `tools/test/full_slice.json` (start in the flat; ends €63.40, menu job paid) and `tools/test/buzz_me_in.json` (start on the street with `--give=phone`; ends €48.40, Pavel's job paid).
 - State setup: `--give=<item>`, `--clue=<id>`, `--flag=<name>[=<value>]` (e.g. `--flag=job:menu_board=accepted`), `--money=<cents>`, `--time=HH:MM`. `--fast-text` makes text appear instantly. With these you can start any scene in the middle of the story.
 - The capture prints the time, clues, money, pockets and job states.
 - To start in another scene, put its path before the `--`: `... --path . res://scenes/interiors/ari_apartment.tscn -- --capture=flat.png`
@@ -210,6 +235,56 @@ Frames are rendered frames; presses count physics ticks (60/s). At 300 fps, 600 
 - **Lit signs look dull:** decals that emit light need the unshaded material and the 1.18/1.15/1.03 modulate (copy from `SignPood`).
 - **Door does nothing:** Ari's feet must be inside the door's CollisionShape2D (the E sign shows when they are), and **Target Spawn** must match a SpawnPoint **Id** in the target scene (a warning is printed if not).
 - **Ari slides slightly when using a gamepad:** a worn stick. Raise `AXIS_DEADZONE` in `player.gd`.
+
+---
+
+## Development log: Milestone 5 (2026-12-18), "Hacking depth"
+
+### Completed
+- **Phone hack mode** (Q / X):
+  - Devices in reach and on screen get corner brackets.
+  - The selected one shows make, model, network and live status in a panel that never covers Ari or the device, with a dotted line to it.
+  - E opens the terminal aimed at it.
+- **Phone terminal**, typed and real-feeling:
+  - Commands: `scan`, `connect`, `hosts`, `use`, `probe`, `http`, `login` (lockout after 3 failures), `ls`, `cat`, `notes`, plus device commands.
+  - History, Tab completion, a hint line of sensible next commands, and gamepad support through those hints.
+- **Devices on Ropewalk:**
+  - Ari's building intercom: open setup Wi-Fi; its web page leaks the installer manual with the factory login; the call log points to the fault at the old exchange; `ring` reaches flats.
+  - 21 Ropewalk's intercom: WPA2, no way in.
+  - 9 Ropewalk: analogue, nothing to hack.
+  - Two streetlights: maintenance mode left on.
+  - The tram stop display: its debug console needs a login Ari doesn't have.
+  - The city camera over the exchange door, and the door's controller, on the same maintenance network.
+- **The chain:** record the camera, replay the clip into the live feed, then unlock the door. Unlocking without the replay also works, but sets `seen_at_exchange` for the story to use later. Being seen isn't failure.
+- **"Buzz Me In"**, the second job, end to end:
+  1. Pavel (new character, 9–18 on a ladder by Ari's door) gives it.
+  2. The intercom hack finds the cause; Pavel hears it ("I didn't hear you say you'd go in there").
+  3. The camera and door chain gets Ari in.
+  4. The old exchange is a new interior: relay racks, a ledger from 1994, Frame X2.
+  5. The Patchboard rewires pairs 04/09. Pavel pays €25.
+- **Patchboard puzzle:** brass and bakelite drawn at native resolution, jumpers light up as far as the signal gets, two burnt sockets, a fixed layout from JSON, no timer or fail state.
+- **Font:** `@ ~ $ | { } ^` added for the terminal.
+- **Tests:** the test runner moved into the project (`tools/test/`), with no machine-specific paths, a Patchboard solver, typing, and saved regression step lists.
+
+### Tested (actually run, Godot 4.7.2, Windows)
+- Buzz Me In from the street, one scripted run with typed commands: accept, intercom hack, tell Pavel, camera replay, door unlock, exchange, Patchboard, paid. End: €48.40, job paid, clues lumetra_default and x2_fault.
+- The M4 regression from a fresh start, rerun: still €63.40, menu job paid.
+- All five interiors and the street load without errors.
+- Refusals: `ls` before login, three wrong logins then a 60 s lockout (even the right password is refused during it). Captures: `m5_hack_mode`, `m5_terminal`, `m5_chain`, `m5_patchboard_start`, `m5_patchboard_solved`, `m5_buzz_me_in`, `m5_refusals`.
+
+### Not tested
+- Playing by hand, with a real keyboard or gamepad. In particular, typing into the terminal while letters like E, W and Q are also game keys. The code routes them to the text field while the terminal is open, but only scripted key events were tested.
+- The unlock without the camera replay (the `seen_at_exchange` path), the streetlight commands, the 60 s replay running out, and Tab completion.
+
+### Known issues and decisions
+- **Typed commands.** The design said "no free text" for passwords. I kept the spirit: nothing rewards guessing (lockouts), and every login Ari needs is findable in the world. Typing itself is what you asked for.
+- **Realism is simplified where it would only cost time:** joining a network takes half a second, "record 30" takes one second, and there's one host per network address.
+- The PC desktop has no terminal yet. Its Files app still has `router_notes.txt`, which should also teach logins; that's for later.
+- Pavel stands on the street rather than in a stairwell. The stairwell is still not built.
+- It still always looks like night.
+
+### Next recommended milestone
+**The whole city** (your earlier request): a city map, then the next district, each with its own devices and people. The hacking framework is data-driven, so new districts mostly add devices and jobs.
 
 ---
 

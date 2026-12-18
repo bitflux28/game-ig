@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="JobData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/job_data.gd" id="1_job"]
+
+[resource]
+script = ExtResource("1_job")
+id = "buzz_me_in"
+title = "Buzz me in"
+client = "Pavel Ignatyev"
+place = "Ari's building, above the bakery"
+pay_cents = 2500
+summary = "The new keycard intercom rings the wrong flats. Press 9 and Mrs Lepp in flat 4 answers. Pavel blames \"the new system\"."
+work_minutes = 30

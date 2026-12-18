@@ -190,4 +190,36 @@ const GLOW = 'Color(1.18, 1.15, 1.03, 1)';
     ['FrontLeft', 10, 122, 20, 8], ['FrontRight', 118, 122, 148, 8], ['Doorway', 32, 128, 24, 8]]);
   fs.writeFileSync(path.join(game, 'scenes/interiors/cafe_mesi.tscn'), S.text());
 }
+
+// ================================================================ THE OLD EXCHANGE (substation). Buzz Me In's physical fix.
+{
+  const S = makeScene();
+  S.sub(`[sub_resource type="CanvasItemMaterial" id="Mat_unshaded"]\nlight_mode = 1\n`);
+  S.root('Substation', 'Node2D', { script: S.res('Script', 'res://scripts/world/level.gd'), camera_bounds: 'Rect2i(-144, -71, 480, 270)' });
+  S.node('CanvasModulate', 'CanvasModulate', '.', { color: S.C(0.42, 0.43, 0.48) });
+  S.node('Room', 'Sprite2D', '.', { texture: S.res('Texture2D', 'res://assets/interiors/substation_base.png'), centered: 'false' });
+  S.node('Glow', 'Sprite2D', '.', { modulate: GLOW, material: 'SubResource("Mat_unshaded")', texture: S.res('Texture2D', 'res://assets/interiors/substation_glow.png'), centered: 'false' });
+  S.node('Lights', 'Node2D', '.');
+  const L = (n, x, y, c, e, t) => S.node(n, 'PointLight2D', 'Lights', { position: S.V(x, y), color: S.C(...c), energy: e, texture: S.res('Texture2D', `res://assets/lights/${t}.png`) });
+  L('Bulb', 100, 62, [1, 0.82, 0.6], 0.9, 'light_192'); L('Gateway', 162, 24, [1, 0.6, 0.3], 0.3, 'light_32');
+  L('Door', 96, 120, [0.6, 0.7, 0.85], 0.35, 'light_64');
+  S.node('YSort', 'Node2D', '.', { y_sort_enabled: 'true' });
+  S.instance('Player', 'YSort', 'res://scenes/actors/player.tscn', { position: S.V(96, 108) });
+
+  S.node('FrameX2', 'Area2D', '.', { position: S.V(112, 54), script: S.res('Script', 'res://scripts/jobs/patch_frame.gd'), prompt_offset: S.V(0, -50) });
+  S.node('Shape', 'CollisionShape2D', 'FrameX2', { shape: S.rect(44, 10) });
+  S.inspect('Gateway', '.', 163, 54, 16, 8, [
+    'A grey Lumetra box, cable-tied into a frame from 1962. One orange light, one green.',
+    'The new system, standing on the shoulders of the old one, and complaining about it.'], { repeat: ['Lumetra, in the wrong decade.'], prompt: [0, -34] });
+  S.inspect('Racks', '.', 32, 54, 44, 8, ['Relay racks. Thousands of little switches that once connected every call on Telephone Hill. Silent now.'], { prompt: [0, -50] });
+  S.inspect('Ledger', '.', 172, 92, 14, 8, [
+    'A switchboard ledger, the last page dated 1994.',
+    'The final entry, in careful capitals: "LINES TRANSFERRED. BUILDING CLOSED. - V.S."'], { repeat: ['"Building closed. V.S."'], prompt: [0, -32] });
+
+  S.door('Exit', '.', 96, 118, 24, 10, { scene: 'res://scenes/world/kaaru_street.tscn', spawn: 'from_substation', prompt: [0, -32] });
+  S.spawn('FromStreet', '.', 96, 112, 'from_street', 1);
+  S.walls('Walls', [['BackWall', 96, 25, 192, 50], ['Desk', 166, 78, 32, 16], ['SideLeft', 2, 64, 4, 128], ['SideRight', 190, 64, 4, 128],
+    ['FrontLeft', 42, 122, 84, 8], ['FrontRight', 150, 122, 84, 8], ['Doorway', 96, 128, 24, 8]]);
+  fs.writeFileSync(path.join(game, 'scenes/interiors/substation.tscn'), S.text());
+}
 console.log('rooms written');
