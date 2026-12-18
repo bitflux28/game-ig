@@ -1,0 +1,1 @@
+["w 60","i 2","w 10","warp 520 120","w 20","p phone","w 10","p interact","w 20","t connect KALDMAA-SITE","t http /timelapse/12-17","t exit","w 10","p phone","w 20","p map","w 20"]

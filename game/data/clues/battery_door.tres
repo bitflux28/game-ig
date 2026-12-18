@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ClueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/clue_data.gd" id="1_clue"]
+
+[resource]
+script = ExtResource("1_clue")
+id = "battery_door"
+title = "The battery room door"
+text = "Kaldmaa's public construction timelapse: at 03:12 the night before last, the exchange's battery room door stood open. By 03:40 it was shut again. Someone up there still has keys."
+answer_label = ""
+answer = ""
+tags = PackedStringArray()

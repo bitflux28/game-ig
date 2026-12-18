@@ -1,0 +1,1 @@
+["w 60","p interact","w 10","warp 530 112","w 20","i 6","w 10","warp 397 98","w 20","p phone","w 10","p interact","w 20","t connect DEPOT-OT","t clock","t schedule","t hosts","t clock sync 10.20.0.1","t exit","w 10","p phone","w 20","warp 530 112","w 20","i 3","w 30"]

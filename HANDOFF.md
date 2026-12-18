@@ -40,21 +40,14 @@ Run from `game/`, with the `GODOT` env var set to the Godot console exe:
 - A terminal on the PC desktop, the same Terminal class aimed at no device.
 - Each new device should teach one real idea, at the level of "how it works", never real product steps. Keep all vendors and addresses fictional.
 
-### 3. The whole city: STARTED in M6 (see the M6 log in game/README.md)
-Done: the city map (M), Market Square as the second district (walk off the east end of Ropewalk or take Line 4), Dora and Georgie, the job "Closed forever", and four new devices. M7 added Pihlaka (Line 4, end of the line): Mum's kitchen, Martha, Mr Reed, Mrs Hale and the job "Fifth floor". Next: Telephone Hill (story-critical, Acts 3–4; plan its access with the user, since the story says Ari avoids it) or interiors for the square (Kolm Kassi, Old PCs, the library). The user wants to see building, with fewer playtest runs: test once at the end of a chunk.
-
-The original note:
-A city map, then district by district (districts are in design/02). New districts mostly mean:
-- new Hackable devices (data in the scene, see "Devices and the phone terminal" in game/README.md)
-- jobs (data/jobs)
-- people (Conversation scripts)
-Plan it with the user before building. Suggest one new district plus a simple map screen first.
+### 3. The whole city: DONE in M6–M8 (see the M6, M7 and M8 logs in game/README.md)
+All six districts can be reached: Kaaru, Market Square, Telephone Hill, Pihlaka, Kolde and the Quay, on Line 4, Line 2, Bus 17 and two walking links. Each has devices, people and (except Telephone Hill) a job. Trams drive past and people walk on every street. The exchange on Telephone Hill stays locked: opening it is the story's job (Acts 3–4), so plan that with the user. Next: save/load, then interiors (Kolm Kassi, Georgie's shop, the depot, Harbour Tower's lobby). The user wants to see building, with fewer playtest runs: test once at the end of a chunk.
 
 ### 4. Also open, later
 - art quality pass on the rooms and characters (the user has twice criticised the art quality)
 - the stairwell of Ari's building (Paul currently stands on the street)
 - time-of-day lighting (it's always night now)
-- save/load (planned as M7)
+- save/load (not done yet; the most needed thing now)
 - known issues: Ellen has no collision; Esc during the Recovery puzzle resets the scramble; the tree covers Ari at the exchange door
 
 ## Working conventions that matter

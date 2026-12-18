@@ -1,0 +1,1 @@
+["w 60","p interact","w 10","warp 622 112","w 20","i 7","w 10","warp 640 106","w 20","p phone","w 10","p interact","w 20","t connect HT-FACILITIES","t use 10.50.0.10","t http /status","t use 10.50.0.31","t schedule","t schedule set 21:00","t exit","w 10","p phone","w 20","warp 622 112","w 20","i 4","w 30"]

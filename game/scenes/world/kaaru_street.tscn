@@ -54,25 +54,32 @@
 [ext_resource type="Texture2D" path="res://assets/decals/laundry_line.png" id="52_laundry_line"]
 [ext_resource type="Texture2D" path="res://assets/characters/smoker_sheet.png" id="53_smoker_sheet"]
 [ext_resource type="Script" path="res://scripts/npc/ambient_smoker.gd" id="54_ambient_smoker"]
-[ext_resource type="Script" path="res://scripts/world/door.gd" id="55_door"]
-[ext_resource type="Script" path="res://scripts/world/spawn_point.gd" id="56_spawn_point"]
-[ext_resource type="Script" path="res://scripts/world/inspectable.gd" id="57_inspectable"]
-[ext_resource type="Script" path="res://scripts/world/tram_stop.gd" id="58_tram_stop"]
-[ext_resource type="Script" path="res://scripts/world/edge_exit.gd" id="59_edge_exit"]
-[ext_resource type="Script" path="res://scripts/world/scheduled.gd" id="60_scheduled"]
-[ext_resource type="Texture2D" path="res://assets/props/ladder.png" id="61_ladder"]
-[ext_resource type="Texture2D" path="res://assets/characters/pavel_sheet.png" id="62_pavel_sheet"]
-[ext_resource type="Script" path="res://scripts/npc/ambient_idle.gd" id="63_ambient_idle"]
-[ext_resource type="Script" path="res://scripts/npc/pavel.gd" id="64_pavel"]
-[ext_resource type="Script" path="res://scripts/hacking/hack_streetlight.gd" id="65_hack_streetlight"]
-[ext_resource type="Script" path="res://scripts/hacking/hackable.gd" id="66_hackable"]
-[ext_resource type="Script" path="res://scripts/hacking/hack_intercom.gd" id="67_hack_intercom"]
-[ext_resource type="Script" path="res://scripts/hacking/hack_camera.gd" id="68_hack_camera"]
-[ext_resource type="Script" path="res://scripts/hacking/hack_lock.gd" id="69_hack_lock"]
-[ext_resource type="Shader" path="res://shaders/dither_fade.gdshader" id="70_dither_fade"]
-[ext_resource type="Texture2D" path="res://assets/props/linden_canopy.png" id="71_linden_canopy"]
-[ext_resource type="Script" path="res://scripts/world/overhead_fader.gd" id="72_overhead_fader"]
-[ext_resource type="Script" path="res://scripts/world/rain.gd" id="73_rain"]
+[ext_resource type="Texture2D" path="res://assets/props/tram_line4.png" id="55_tram_line4"]
+[ext_resource type="Script" path="res://scripts/world/passing_tram.gd" id="56_passing_tram"]
+[ext_resource type="Texture2D" path="res://assets/props/tram_line4_glow.png" id="57_tram_line4_glow"]
+[ext_resource type="Texture2D" path="res://assets/characters/walker_umbrella.png" id="58_walker_umbrella"]
+[ext_resource type="Script" path="res://scripts/npc/ambient_walker.gd" id="59_ambient_walker"]
+[ext_resource type="Texture2D" path="res://assets/characters/walker_bag.png" id="60_walker_bag"]
+[ext_resource type="Texture2D" path="res://assets/characters/walker_hood.png" id="61_walker_hood"]
+[ext_resource type="Script" path="res://scripts/world/door.gd" id="62_door"]
+[ext_resource type="Script" path="res://scripts/world/spawn_point.gd" id="63_spawn_point"]
+[ext_resource type="Script" path="res://scripts/world/inspectable.gd" id="64_inspectable"]
+[ext_resource type="Script" path="res://scripts/world/tram_stop.gd" id="65_tram_stop"]
+[ext_resource type="Script" path="res://scripts/world/edge_exit.gd" id="66_edge_exit"]
+[ext_resource type="Script" path="res://scripts/world/scheduled.gd" id="67_scheduled"]
+[ext_resource type="Texture2D" path="res://assets/props/ladder.png" id="68_ladder"]
+[ext_resource type="Texture2D" path="res://assets/characters/pavel_sheet.png" id="69_pavel_sheet"]
+[ext_resource type="Script" path="res://scripts/npc/ambient_idle.gd" id="70_ambient_idle"]
+[ext_resource type="Script" path="res://scripts/npc/pavel.gd" id="71_pavel"]
+[ext_resource type="Script" path="res://scripts/hacking/hack_streetlight.gd" id="72_hack_streetlight"]
+[ext_resource type="Script" path="res://scripts/hacking/hackable.gd" id="73_hackable"]
+[ext_resource type="Script" path="res://scripts/hacking/hack_intercom.gd" id="74_hack_intercom"]
+[ext_resource type="Script" path="res://scripts/hacking/hack_camera.gd" id="75_hack_camera"]
+[ext_resource type="Script" path="res://scripts/hacking/hack_lock.gd" id="76_hack_lock"]
+[ext_resource type="Shader" path="res://shaders/dither_fade.gdshader" id="77_dither_fade"]
+[ext_resource type="Texture2D" path="res://assets/props/linden_canopy.png" id="78_linden_canopy"]
+[ext_resource type="Script" path="res://scripts/world/overhead_fader.gd" id="79_overhead_fader"]
+[ext_resource type="Script" path="res://scripts/world/rain.gd" id="80_rain"]
 [ext_resource type="TileSet" path="res://assets/tiles/ground_tiles.tres" id="ground_tileset"]
 
 [sub_resource type="CanvasItemMaterial" id="Mat_unshaded"]
@@ -118,7 +125,7 @@ size = Vector2(12, 112)
 size = Vector2(20, 10)
 
 [sub_resource type="ShaderMaterial" id="Mat_canopy"]
-shader = ExtResource("70_dither_fade")
+shader = ExtResource("77_dither_fade")
 shader_parameter/fade = 0.0
 
 [sub_resource type="RectangleShape2D" id="Rect_64x48"]
@@ -728,11 +735,59 @@ texture = ExtResource("40_light_32")
 position = Vector2(0, -1)
 shape = SubResource("Rect_6x3")
 
+[node name="Tram4" type="Sprite2D" parent="YSort"]
+position = Vector2(-200, 160)
+texture = ExtResource("55_tram_line4")
+centered = false
+offset = Vector2(0, -30)
+script = ExtResource("56_passing_tram")
+start_delay = 5
+
+[node name="Glow" type="Sprite2D" parent="YSort/Tram4"]
+texture = ExtResource("57_tram_line4_glow")
+centered = false
+offset = Vector2(0, -30)
+modulate = Color(1.18, 1.15, 1.03, 1)
+material = SubResource("Mat_unshaded")
+
+[node name="Walker0" type="Sprite2D" parent="YSort"]
+position = Vector2(470, 222)
+texture = ExtResource("58_walker_umbrella")
+centered = false
+offset = Vector2(-6, -23)
+hframes = 2
+script = ExtResource("59_ambient_walker")
+from_x = 40
+to_x = 900
+speed = 20
+
+[node name="Walker1" type="Sprite2D" parent="YSort"]
+position = Vector2(470, 222)
+texture = ExtResource("60_walker_bag")
+centered = false
+offset = Vector2(-6, -23)
+hframes = 2
+script = ExtResource("59_ambient_walker")
+from_x = 120
+to_x = 820
+speed = 24
+
+[node name="Walker2" type="Sprite2D" parent="YSort"]
+position = Vector2(620, 222)
+texture = ExtResource("61_walker_hood")
+centered = false
+offset = Vector2(-6, -23)
+hframes = 2
+script = ExtResource("59_ambient_walker")
+from_x = 300
+to_x = 940
+speed = 28
+
 [node name="Doors" type="Node2D" parent="."]
 
 [node name="Pagari14" type="Area2D" parent="Doors"]
 position = Vector2(568, 100)
-script = ExtResource("55_door")
+script = ExtResource("62_door")
 prompt_offset = Vector2(0, -36)
 target_scene = "res://scenes/interiors/ari_apartment.tscn"
 target_spawn = "from_street"
@@ -743,7 +798,7 @@ shape = SubResource("Rect_16x10")
 
 [node name="Pood" type="Area2D" parent="Doors"]
 position = Vector2(120, 100)
-script = ExtResource("55_door")
+script = ExtResource("62_door")
 prompt_offset = Vector2(0, -36)
 target_scene = "res://scenes/interiors/pood.tscn"
 target_spawn = "from_street"
@@ -754,7 +809,7 @@ shape = SubResource("Rect_16x10")
 
 [node name="CafeMesi" type="Area2D" parent="Doors"]
 position = Vector2(232, 100)
-script = ExtResource("55_door")
+script = ExtResource("62_door")
 prompt_offset = Vector2(0, -36)
 target_scene = "res://scenes/interiors/cafe_mesi.tscn"
 target_spawn = "from_street"
@@ -768,7 +823,7 @@ shape = SubResource("Rect_16x10")
 
 [node name="KarroRaadio" type="Area2D" parent="Doors"]
 position = Vector2(376, 100)
-script = ExtResource("55_door")
+script = ExtResource("62_door")
 prompt_offset = Vector2(0, -36)
 target_scene = "res://scenes/interiors/karro_raadio.tscn"
 target_spawn = "from_street"
@@ -782,7 +837,7 @@ shape = SubResource("Rect_16x10")
 
 [node name="Koie9" type="Area2D" parent="Doors"]
 position = Vector2(456, 100)
-script = ExtResource("55_door")
+script = ExtResource("62_door")
 prompt_offset = Vector2(0, -36)
 locked_lines = PackedStringArray("9 Ropewalk. One name on the intercom has been crossed out and written back in.")
 
@@ -792,7 +847,7 @@ shape = SubResource("Rect_16x10")
 
 [node name="Apteek" type="Area2D" parent="Doors"]
 position = Vector2(792, 100)
-script = ExtResource("55_door")
+script = ExtResource("62_door")
 prompt_offset = Vector2(0, -36)
 locked_lines = PackedStringArray("A paper sign: \"Night pharmacy: 3 Market Square.\"")
 
@@ -802,7 +857,7 @@ shape = SubResource("Rect_16x10")
 
 [node name="Koie21" type="Area2D" parent="Doors"]
 position = Vector2(888, 100)
-script = ExtResource("55_door")
+script = ExtResource("62_door")
 prompt_offset = Vector2(0, -36)
 locked_lines = PackedStringArray("21 Ropewalk. Not Ari's building.")
 
@@ -812,7 +867,7 @@ shape = SubResource("Rect_16x10")
 
 [node name="Substation" type="Area2D" parent="Doors"]
 position = Vector2(648, 44)
-script = ExtResource("55_door")
+script = ExtResource("62_door")
 prompt_offset = Vector2(0, -38)
 target_scene = "res://scenes/interiors/substation.tscn"
 target_spawn = "from_street"
@@ -825,32 +880,32 @@ shape = SubResource("Rect_16x10")
 
 [node name="FromApartment" type="Marker2D" parent="."]
 position = Vector2(568, 106)
-script = ExtResource("56_spawn_point")
+script = ExtResource("63_spawn_point")
 id = "from_apartment"
 
 [node name="FromPood" type="Marker2D" parent="."]
 position = Vector2(120, 106)
-script = ExtResource("56_spawn_point")
+script = ExtResource("63_spawn_point")
 id = "from_pood"
 
 [node name="FromSubstation" type="Marker2D" parent="."]
 position = Vector2(648, 52)
-script = ExtResource("56_spawn_point")
+script = ExtResource("63_spawn_point")
 id = "from_substation"
 
 [node name="FromCafe" type="Marker2D" parent="."]
 position = Vector2(232, 106)
-script = ExtResource("56_spawn_point")
+script = ExtResource("63_spawn_point")
 id = "from_cafe"
 
 [node name="FromKarro" type="Marker2D" parent="."]
 position = Vector2(376, 106)
-script = ExtResource("56_spawn_point")
+script = ExtResource("63_spawn_point")
 id = "from_karro"
 
 [node name="Smoker" type="Area2D" parent="Doors"]
 position = Vector2(219, 106)
-script = ExtResource("57_inspectable")
+script = ExtResource("64_inspectable")
 prompt_offset = Vector2(0, -34)
 lines = PackedStringArray("The smoker from the third floor nods. Ari nods back.", "Eleven years of this. Neither of them has ever said a word.")
 repeat_lines = PackedStringArray("A nod.")
@@ -860,17 +915,17 @@ shape = SubResource("Rect_16x10")
 
 [node name="TramStop" type="Area2D" parent="Doors"]
 position = Vector2(432, 127)
-script = ExtResource("58_tram_stop")
+script = ExtResource("65_tram_stop")
 prompt_offset = Vector2(0, -40)
 sign_lines = PackedStringArray("Line 4: Kaaru – Market Square – Telephone Hill.")
-stops = PackedStringArray("Market Square|res://scenes/world/turuplats.tscn|from_tram|7", "Pihlaka (end of the line)|res://scenes/world/pihlaka.tscn|from_tram|25")
+stops = PackedStringArray("Market Square|res://scenes/world/turuplats.tscn|from_tram|7", "Telephone Hill|res://scenes/world/telefonimagi.tscn|from_tram|14", "Pihlaka (end of the line)|res://scenes/world/pihlaka.tscn|from_tram|25")
 
 [node name="Shape" type="CollisionShape2D" parent="Doors/TramStop"]
 shape = SubResource("Rect_14x8")
 
 [node name="ToSquare" type="Area2D" parent="."]
 position = Vector2(954, 152)
-script = ExtResource("59_edge_exit")
+script = ExtResource("66_edge_exit")
 target_scene = "res://scenes/world/turuplats.tscn"
 target_spawn = "from_koie"
 
@@ -879,55 +934,55 @@ shape = SubResource("Rect_12x112")
 
 [node name="FromSquare" type="Marker2D" parent="."]
 position = Vector2(930, 112)
-script = ExtResource("56_spawn_point")
+script = ExtResource("63_spawn_point")
 id = "from_square"
 facing = 2
 face_left = true
 
 [node name="FromTram" type="Marker2D" parent="."]
 position = Vector2(432, 116)
-script = ExtResource("56_spawn_point")
+script = ExtResource("63_spawn_point")
 id = "from_tram"
 
 [node name="Ladder" type="Sprite2D" parent="YSort"]
 position = Vector2(584, 101)
-texture = ExtResource("61_ladder")
+texture = ExtResource("68_ladder")
 centered = false
 offset = Vector2(-7, -30)
 
 [node name="Scheduled" type="Node" parent="YSort/Ladder"]
-script = ExtResource("60_scheduled")
+script = ExtResource("67_scheduled")
 from_hour = 9
 to_hour = 18
 
 [node name="Paul" type="Sprite2D" parent="YSort"]
 position = Vector2(596, 104)
-texture = ExtResource("62_pavel_sheet")
+texture = ExtResource("69_pavel_sheet")
 centered = false
 offset = Vector2(-6, -23)
 hframes = 2
-script = ExtResource("63_ambient_idle")
+script = ExtResource("70_ambient_idle")
 
 [node name="Scheduled" type="Node" parent="YSort/Paul"]
-script = ExtResource("60_scheduled")
+script = ExtResource("67_scheduled")
 from_hour = 9
 to_hour = 18
 
 [node name="PavelTalk" type="Area2D" parent="."]
 position = Vector2(596, 110)
-script = ExtResource("64_pavel")
+script = ExtResource("71_pavel")
 prompt_offset = Vector2(0, -38)
 
 [node name="Shape" type="CollisionShape2D" parent="PavelTalk"]
 shape = SubResource("Rect_20x10")
 
 [node name="Scheduled" type="Node" parent="PavelTalk"]
-script = ExtResource("60_scheduled")
+script = ExtResource("67_scheduled")
 from_hour = 9
 to_hour = 18
 
 [node name="Hack" type="Node2D" parent="Lights/LampCafe"]
-script = ExtResource("65_hack_streetlight")
+script = ExtResource("72_hack_streetlight")
 label = "Streetlight"
 subtitle = "Valo LN-2 light node"
 box = Rect2(-9, -22, 10, 6)
@@ -938,7 +993,7 @@ ip = "172.16.14.1"
 ports = PackedStringArray("8080/tcp  maintenance api (no auth: maintenance mode on)")
 
 [node name="Hack" type="Node2D" parent="Lights/LampBrick"]
-script = ExtResource("65_hack_streetlight")
+script = ExtResource("72_hack_streetlight")
 label = "Streetlight"
 subtitle = "Valo LN-2 light node"
 box = Rect2(-9, -22, 10, 6)
@@ -952,14 +1007,14 @@ ports = PackedStringArray("8080/tcp  maintenance api (no auth: maintenance mode 
 
 [node name="IntercomKoie9" type="Node2D" parent="Hacks"]
 position = Vector2(469, 80)
-script = ExtResource("66_hackable")
+script = ExtResource("73_hackable")
 label = "Intercom, 9 Ropewalk"
 subtitle = "analogue, 1987"
 box = Rect2(-4, -5, 8, 10)
 
 [node name="IntercomKoie21" type="Node2D" parent="Hacks"]
 position = Vector2(902, 80)
-script = ExtResource("67_hack_intercom")
+script = ExtResource("74_hack_intercom")
 label = "Intercom, 21 Ropewalk"
 subtitle = "Lumetra BK-14 intercom"
 box = Rect2(-4, -5, 8, 10)
@@ -971,7 +1026,7 @@ ip = "192.168.4.1"
 
 [node name="IntercomPagari" type="Node2D" parent="Hacks"]
 position = Vector2(582, 80)
-script = ExtResource("67_hack_intercom")
+script = ExtResource("74_hack_intercom")
 label = "Intercom, Ari's building"
 subtitle = "Lumetra BK-14 intercom"
 box = Rect2(-4, -5, 8, 10)
@@ -995,7 +1050,7 @@ crossed_job = "buzz_me_in"
 
 [node name="TramDisplay" type="Node2D" parent="Hacks"]
 position = Vector2(432, 92)
-script = ExtResource("66_hackable")
+script = ExtResource("73_hackable")
 label = "Tram stop display"
 subtitle = "Infoskilt 300 display"
 box = Rect2(-5, -5, 10, 8)
@@ -1013,7 +1068,7 @@ auth_pass = "unknown-to-ari"
 
 [node name="SubstationCam" type="Node2D" parent="Hacks"]
 position = Vector2(665, 16)
-script = ExtResource("68_hack_camera")
+script = ExtResource("75_hack_camera")
 label = "Camera"
 subtitle = "Ostro C4 camera, city CCTV"
 box = Rect2(-6, -3, 12, 8)
@@ -1027,7 +1082,7 @@ ssid = "cam0417-maint"
 
 [node name="SubstationLock" type="Node2D" parent="Hacks"]
 position = Vector2(661, 34)
-script = ExtResource("69_hack_lock")
+script = ExtResource("76_hack_lock")
 label = "Door controller, exchange"
 subtitle = "Lumetra DC-2 door controller"
 box = Rect2(-3, -5, 6, 9)
@@ -1053,10 +1108,10 @@ z_index = 10
 [node name="LindenCanopy" type="Sprite2D" parent="Overhead"]
 material = SubResource("Mat_canopy")
 position = Vector2(652, 62)
-texture = ExtResource("71_linden_canopy")
+texture = ExtResource("78_linden_canopy")
 
 [node name="OverheadFader" type="Area2D" parent="Overhead/LindenCanopy"]
-script = ExtResource("72_overhead_fader")
+script = ExtResource("79_overhead_fader")
 
 [node name="Shape" type="CollisionShape2D" parent="Overhead/LindenCanopy/OverheadFader"]
 position = Vector2(0, 24)
@@ -1086,4 +1141,4 @@ shape = SubResource("Rect_960x46")
 
 [node name="Rain" type="Node2D" parent="."]
 z_index = 50
-script = ExtResource("73_rain")
+script = ExtResource("80_rain")

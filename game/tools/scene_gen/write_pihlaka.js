@@ -105,6 +105,10 @@ const person = (name, sheet, x, y, from, to, script, talkW) => {
 person('Martha', 'martha_sheet', 192, 104, 8, 16, 'martha');
 person('Hale', 'hale_sheet', 284, 104, 9, 18, 'hale');
 person('Reed', 'reed_sheet', 846, 112, 9, 12, 'reed');
+// city life (M8): Line 4 trams turning at the end of the line, people on the far pavement
+S.node('Tram4', 'Sprite2D', 'YSort', { position: V(-200, 160), texture: S.res('Texture2D', 'res://assets/props/tram_line4.png'), centered: 'false', offset: V(0, -30), script: S.res('Script', 'res://scripts/world/passing_tram.gd'), start_delay: 8 });
+S.node('Glow', 'Sprite2D', 'YSort/Tram4', { texture: S.res('Texture2D', 'res://assets/props/tram_line4_glow.png'), centered: 'false', offset: V(0, -30), modulate: GLOW, material: 'SubResource("Mat_unshaded")' });
+[['walker_bag', 40, 700, 18], ['walker_hood', 200, 940, 30], ['walker_umbrella', 300, 900, 16]].forEach(([sheet, a, b, sp], i) => S.node(`Walker${i}`, 'Sprite2D', 'YSort', { position: V(Math.round((a + b) / 2), 222), texture: S.res('Texture2D', `res://assets/characters/${sheet}.png`), centered: 'false', offset: V(-6, -23), hframes: 2, script: S.res('Script', 'res://scripts/npc/ambient_walker.gd'), from_x: a, to_x: b, speed: sp }));
 
 // ---------------------------------------------------------------- doors, things to read, the tram
 S.node('Doors', 'Node2D', '.');
@@ -122,10 +126,15 @@ S.inspect('LiftLabel', 'Doors', 328, 98, 12, 8, ['The lift\'s controller, in a g
 S.inspect('MosaicLook', 'Doors', 488, 76, 40, 8, ['The mosaic on the school wall: a sun, a rocket, and two workers stringing a telephone wire between poles.', 'Ari used to stand on the bench to touch the wire. Mr Reed said it was made of real copper. It isn\'t.'],
   { prompt: [0, -46], repeat: ['The telephone wire, in tiles. Not real copper.'] });
 S.inspect('Playground', 'Doors', 432, 96, 30, 8, ['The swings. The chains are new; the frame is the same one.', 'At fifteen this was where you waited for Mr Reed to come down with a box of broken radios.'], { prompt: [0, -38], repeat: ['The swings.'] });
-S.inspect('BusStop', 'Doors', 800, 128, 20, 8, ['Bus 17: Pihlaka \u2013 Telephone Hill (back road). Every 40 minutes, roughly.', 'Ari hasn\'t taken the 17 in eight years. Not even once.'], { prompt: [0, -44], repeat: ['Bus 17. Telephone Hill.'] });
+S.node('BusStop', 'Area2D', 'Doors', { position: V(800, 128), script: S.res('Script', 'res://scripts/world/tram_stop.gd'), prompt_offset: V(0, -44),
+  sign_lines: lines(['Bus 17: Pihlaka \u2013 Telephone Hill (back road). Every 40 minutes, roughly. Ari hasn\'t taken it in eight years.']),
+  stops: lines(['Telephone Hill (Bus 17)|res://scenes/world/telefonimagi.tscn|from_bus|20']),
+  ride_lines: lines(['The 17 is late, and then it isn\'t. Ari gets on before deciding to.', 'Up the back road: the allotments, the old fence, the red lights of the tower getting bigger in the window.']) });
+S.node('Shape', 'CollisionShape2D', 'Doors/BusStop', { shape: S.rect(20, 8) });
+S.spawn('FromBus', '.', 800, 120, 'from_bus');
 S.node('TramStop', 'Area2D', 'Doors', { position: V(80, 127), script: S.res('Script', 'res://scripts/world/tram_stop.gd'), prompt_offset: V(0, -40),
   sign_lines: lines(['Line 4: Pihlaka, end of the line. To Telephone Hill, Market Square, Kaaru.']),
-  stops: lines(['Market Square|res://scenes/world/turuplats.tscn|from_tram|18', 'Kaaru (Ropewalk)|res://scenes/world/kaaru_street.tscn|from_tram|25']) });
+  stops: lines(['Telephone Hill|res://scenes/world/telefonimagi.tscn|from_tram|11', 'Market Square|res://scenes/world/turuplats.tscn|from_tram|18', 'Kaaru (Ropewalk)|res://scenes/world/kaaru_street.tscn|from_tram|25']) });
 S.node('Shape', 'CollisionShape2D', 'Doors/TramStop', { shape: S.rect(14, 8) });
 S.spawn('FromTram', '.', 80, 116, 'from_tram');
 S.spawn('FromMum', '.', 312, 106, 'from_mum');

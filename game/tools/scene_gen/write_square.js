@@ -106,6 +106,12 @@ const person = (name, sheet, x, y, from, to) => {
   S.node('Shape', 'CollisionShape2D', `YSort/${name}/Body`, { position: V(0, -1), shape: S.rect(8, 3) });
 };
 person('Dora', 'dora_sheet', 656, 104, 10, 24);
+// city life (M8): both tram lines pass through the square; people on the far pavement
+for (const [n, line, y, d] of [['Tram4', 'line4', 160, 3], ['Tram2', 'line2', 192, 15]]) {
+  S.node(n, 'Sprite2D', 'YSort', { position: V(-200, y), texture: S.res('Texture2D', `res://assets/props/tram_${line}.png`), centered: 'false', offset: V(0, -30), script: S.res('Script', 'res://scripts/world/passing_tram.gd'), start_delay: d });
+  S.node('Glow', 'Sprite2D', `YSort/${n}`, { texture: S.res('Texture2D', `res://assets/props/tram_${line}_glow.png`), centered: 'false', offset: V(0, -30), modulate: GLOW, material: 'SubResource("Mat_unshaded")' });
+}
+[['walker_bag', 40, 900, 22], ['walker_umbrella', 100, 940, 18], ['walker_hood', 200, 700, 28], ['walker_hivis', 400, 940, 24]].forEach(([sheet, a, b, sp], i) => S.node(`Walker${i}`, 'Sprite2D', 'YSort', { position: V(Math.round((a + b) / 2), 222), texture: S.res('Texture2D', `res://assets/characters/${sheet}.png`), centered: 'false', offset: V(-6, -23), hframes: 2, script: S.res('Script', 'res://scripts/npc/ambient_walker.gd'), from_x: a, to_x: b, speed: sp }));
 person('Georgie', 'gosha_sheet', 778, 104, 9, 20);
 
 // ---------------------------------------------------------------- doors, talk, things to read
@@ -128,8 +134,8 @@ S.node('GeorgieTalk', 'Area2D', '.', { position: V(778, 110), script: S.res('Scr
 S.node('Shape', 'CollisionShape2D', 'GeorgieTalk', { shape: S.rect(18, 10) });
 S.schedule('GeorgieTalk', 9, 20);
 S.node('TramStop', 'Area2D', 'Doors', { position: V(200, 127), script: S.res('Script', 'res://scripts/world/tram_stop.gd'), prompt_offset: V(0, -40),
-  sign_lines: lines(['Line 4: Kaaru \u2013 Market Square \u2013 Telephone Hill.']),
-  stops: lines(['Kaaru (Ropewalk)|res://scenes/world/kaaru_street.tscn|from_tram|7', 'Pihlaka (end of the line)|res://scenes/world/pihlaka.tscn|from_tram|18']) });
+  sign_lines: lines(['Market Square. Line 4: Kaaru \u2013 Telephone Hill \u2013 Pihlaka. Line 2: Kolde \u2013 the Quay.']),
+  stops: lines(['Kaaru, Ropewalk (Line 4)|res://scenes/world/kaaru_street.tscn|from_tram|7', 'Telephone Hill (Line 4)|res://scenes/world/telefonimagi.tscn|from_tram|8', 'Pihlaka (Line 4)|res://scenes/world/pihlaka.tscn|from_tram|18', 'Kolde (Line 2)|res://scenes/world/kolde.tscn|from_tram|9', 'the Quay (Line 2)|res://scenes/world/the_quay.tscn|from_tram|15']) });
 S.node('Shape', 'CollisionShape2D', 'Doors/TramStop', { shape: S.rect(14, 8) });
 // the west end runs on into Ropewalk (Köie Street)
 S.node('ToKoie', 'Area2D', '.', { position: V(6, 152), script: S.res('Script', 'res://scripts/world/edge_exit.gd'), target_scene: str('res://scenes/world/kaaru_street.tscn'), target_spawn: str('from_square') });

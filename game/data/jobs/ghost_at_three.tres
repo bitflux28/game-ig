@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="JobData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/job_data.gd" id="1_job"]
+
+[resource]
+script = ExtResource("1_job")
+id = "ghost_at_three"
+title = "Ghost at three"
+client = "Oscar Pike, night guard"
+place = "Harbour Tower, the Quay (Line 2)"
+pay_cents = 3000
+summary = "Every night at three the lobby alarm goes off and there is nobody there. The company thinks Oscar is letting people in. Or sleeping. Oscar would like to keep his job."
+work_minutes = 20

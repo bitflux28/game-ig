@@ -153,6 +153,18 @@ tile(2, 2, (x, y) => tin(x, y));
 tile(3, 2, (x, y) => clay(x, y));
 tile(4, 2, (x, y) => x === 0 ? P.k : tin(x, y));
 tile(5, 2, (x, y) => x === 0 ? P.k : clay(x, y));
+// M8 tiles. Fixed hash noise instead of rnd(), so adding them changes no other image.
+const hsh = (x, y, k = 0) => (((x * 73856093) ^ (y * 19349663) ^ (k * 83492791)) >>> 0) % 1000 / 1000;
+// water (harbour): near-black blue, short ripple highlights
+tile(5, 1, (x, y) => ((y % 5 === 2) && ((x + y * 3) % 11 < 3)) ? '#24384c' : (hsh(x, y, 1) < 0.08 ? '#16273a' : '#0f1c2a'));
+// quay edge: granite coping, a dark drop, then water
+tile(6, 1, (x, y) => y < 4 ? (y === 0 ? '#6a6f76' : (x % 8 === 0 ? '#3e434a' : '#545a62')) : y < 6 ? '#070b10' : (((y % 5 === 2) && ((x + y * 3) % 11 < 3)) ? '#24384c' : '#0f1c2a'));
+// modern paving (the Quay): big pale slabs
+tile(7, 0, (x, y) => (x === 0 || y === 0) ? '#3a4048' : (hsh(x, y, 2) < 0.05 ? '#4e555e' : '#454c55'));
+// rail ballast with sleepers and a rail pair (railyards)
+tile(6, 2, (x, y) => (y === 5 || y === 11) ? P.rail : (y === 6 || y === 12) ? P.railS : (x % 6 < 2 && y > 2 && y < 15) ? '#3a2a20' : (hsh(x, y, 3) < 0.3 ? '#4a4038' : '#38322c'));
+// plain yard gravel
+tile(7, 2, (x, y) => hsh(x, y, 5) < 0.1 ? '#55504a' : (hsh(x, y, 6) < 0.35 ? '#4a4540' : '#3a3632'));
 C.save('tiles/ground_tiles.png');
 
 // ================================================================ FACADE KIT
@@ -1120,5 +1132,159 @@ C = new Canvas(192, 128); G = new Canvas(192, 128);
   rect(84, 120, 24, 8, '#6a5a3c'); hline(84, 107, 120, '#8a7a5a');
 }
 C.save('interiors/mum_flat_base.png'); G.save('interiors/mum_flat_glow.png'); G = null;
+
+
+// ================================================================ M8: THE WHOLE CITY (Telephone Hill, Kolde, the Quay) + city life
+Object.assign(FONT, { '0': ['111', '101', '101', '101', '111'], '3': ['111', '001', '011', '001', '111'], '5': ['111', '100', '111', '001', '111'], '6': ['111', '100', '111', '101', '111'],
+  '7': ['111', '001', '010', '010', '010'], '8': ['111', '101', '111', '101', '111'], '9': ['111', '101', '111', '001', '111'], Q: ['010', '101', '101', '011', '001'], Z: ['111', '001', '010', '100', '111'], J: ['001', '001', '001', '101', '010'] });
+const withGlow = (w, h, file, draw) => { C = new Canvas(w, h); G = new Canvas(w, h); draw(); C.save(file); G.save(file.replace('.png', '_glow.png')); G = null; };
+// ---- trams, seen from above at the street's angle (120x30, origin bottom-left). Line 4 green, Line 2 yellow.
+const tramArt = (body, bodyD, file) => withGlow(120, 30, file, () => {
+  rect(2, 27, 116, 3, P.shadowA);
+  rect(3, 1, 114, 9, '#6a7078'); hline(3, 116, 1, '#8a9098'); hline(3, 116, 9, '#4a5058');
+  for (const x of [30, 88]) { rect(x - 6, 3, 12, 4, '#3a3f44'); line(x - 4, 3, x + 2, -2, '#2a2d33'); }
+  rect(1, 10, 118, 16, body); hline(1, 118, 10, '#e9e4d8'); rect(1, 22, 118, 4, bodyD); hline(1, 118, 21, '#e9e4d8');
+  for (let x = 6; x < 114; x += 9) { rect(x, 12, 7, 7, '#20252c'); EMIT = 1; rect(x + 1, 13, 5, 5, pick(['#f6c47c', '#f6c47c', '#dd944c', '#ffe2b0'])); EMIT = 0; }
+  for (const x of [40, 78]) { rect(x, 12, 6, 13, '#2a2d33'); vline(x + 3, 12, 24, '#4a4f57'); }
+  rect(0, 11, 2, 14, '#20252c'); rect(118, 11, 2, 14, '#20252c');
+  EMIT = 1; px(119, 23, '#ffe2b0'); px(119, 24, '#ffe2b0'); px(0, 23, '#ff4a3a'); EMIT = 0;
+  for (const x of [14, 50, 70, 106]) rect(x, 26, 6, 2, '#0b0d11');
+});
+tramArt('#2f7a4a', '#225a36', 'props/tram_line4.png');
+tramArt('#c9a22a', '#9a7a1a', 'props/tram_line2.png');
+// ---- pedestrians for the far pavement (12x24, two frames = a walk cycle)
+{
+  const legsA = ['..llllllll..', '..lll..lll..', '..lll...ll..', '..ll....ll..', '..ll....ll..', '..lll..lll..', '.lll....lll.', '.WWW....WWW.', '.oooooooooo.'];
+  const legsB = ['..llllllll..', '..lll..lll..', '...ll.lll...', '...ll.ll....', '...llll.....', '...lll......', '...lll......', '...WWW......', '.oooooooooo.'];
+  const walker = (pal, up, file) => { C = new Canvas(24, 24); sprite(0, 0, up, pal); sprite(0, 15, legsA, pal); sprite(12, 0, up, pal); sprite(12, 15, legsB, pal); C.save('characters/' + file); };
+  walker({ u: '#2a3a5a', U: '#3a4a6a', h: '#3a2a20', s: '#c8a080', e: '#2a1d18', c: '#5a5e64', C: '#6a6e74', l: '#1d2532', W: '#1d1b22', o: [0, 0, 0, 70] },
+    ['uuuuuuuuuuuu', '.UUUUUUUUUU.', '....hhhh....', '...hssssh...', '...hsesse...', '....ssss....', '...cCCCCc...', '..cCCCCCCc..', '..cCCCCCCc..', '..cCCCCCCc..', '..cCCCCCCc..', '..sCCCCCCs..', '...cCCCCc...', '...cccccc...', '...cccccc...'], 'walker_umbrella.png');
+  walker({ h: '#8a4a2a', H: '#a85a32', s: '#d8b89f', e: '#2a1d18', r: '#8a2a2a', R: '#a83a3a', b: '#e9e2c8', l: '#2a2d33', W: '#2a2420', o: [0, 0, 0, 70] },
+    ['....hhhh....', '...hHHHHh...', '..hHHHHHHh..', '..hHssssHh..', '..hhesseh...', '...ssssss...', '...rRRRRr...', '..rRRRRRRr..', '..rRRRRRRr..', '..rRRRRRRrb.', '..rRRRRRRrbb', '..sRRRRRRsbb', '...rRRRRr.bb', '...rrrrrr...', '...rrrrrr...'], 'walker_bag.png');
+  walker({ k: '#3a5a3a', K: '#4a6a4a', s: '#c49a7a', e: '#2a1d18', l: '#1d2532', W: '#cfc8b8', o: [0, 0, 0, 70] },
+    ['...kkkkkk...', '..kKKKKKKk..', '..kKKKKKKk..', '..kksssskk..', '..kseesesk..', '..kkssssk...', '..kKKKKKKk..', '.kKKKKKKKKk.', '.kKKKKKKKKk.', '.kKKKKKKKKk.', '.kKKKKKKKKk.', '.sKKKKKKKKs.', '..kKKKKKKk..', '..kkkkkkkk..', '..kkkkkkkk..'], 'walker_hood.png');
+  walker({ h: '#2a2420', s: '#8a5a3a', e: '#1d1210', v: '#e98a2a', V: '#f0a040', d: '#2a3a5a', l: '#2a3a5a', W: '#2a2420', o: [0, 0, 0, 70] },
+    ['....hhhh....', '...hhhhhh...', '...hsssshh..', '...hsessh...', '....ssss....', '....ssss....', '...vVVVVv...', '..vVddddVv..', '..vVddddVv..', '..vVVVVVVv..', '..vVddddVv..', '..sVddddVs..', '...dddddd...', '...dddddd...', '...dddddd...'], 'walker_hivis.png');
+}
+// ---- more people with names (12x24, two frames)
+{
+  const LEGS4 = ['..llllllll..', '..lll..lll..', '..lll..lll..', '..lll..lll..', '..lll..lll..', '..lll..lll..', '..lll..lll..', '..WWW..WWW..', '.oooooooooo.'];
+  const person = (pal, up, file, alt) => { C = new Canvas(24, 24); sprite(0, 0, up, pal); sprite(0, 15, LEGS4, pal); const a = up.slice(); for (const [i, r] of Object.entries(alt)) a[i] = r; sprite(12, 1, a, pal); sprite(12, 15, LEGS4, pal); C.save('characters/' + file); };
+  // Gary Pell, annex guard: navy uniform, peaked cap, a flask
+  person({ k: '#1d2a3a', K: '#2a3a52', y: '#c9a24a', s: '#c8a080', e: '#2a1d18', n: '#1d2a3a', N: '#2a3a52', l: '#1d2532', W: '#101214', o: [0, 0, 0, 80] },
+    ['...kkkkkk...', '..kKKyKKKk..', '.kkkkkkkkkk.', '..sssssssss.', '..sesssess..', '..ssssssss..', '...ssssss...', '..nNNNNNNn..', '.nNNyNNNNNn.', '.nNNNNNNNNn.', '.nNNNNNNNNn.', '.nNNNNNNNNn.', '.sNNNNNNNNs.', '..nNNNNNNn..', '..nnnnnnnn..'], 'gary_sheet.png', { 4: '..ssssssss..' });
+  // Sophie Mann, tram driver: blue uniform jacket, orange hi-vis tabard, short fair hair
+  person({ h: '#d8b86a', H: '#e8c87a', s: '#e0c0a0', e: '#2a1d18', b: '#2a4a8a', B: '#3a5a9a', v: '#e98a2a', l: '#1d2532', W: '#1d1b22', o: [0, 0, 0, 80] },
+    ['....hhhh....', '...hHHHHh...', '..hHHHHHHh..', '..hHssssHh..', '..hsesseshh.', '...ssssss...', '...ssssss...', '..vbbbbbbv..', '.bvBBBBBBvb.', '.bvBBBBBBvb.', '.bvvvvvvvvb.', '.bBBBBBBBBb.', '.sBBBBBBBBs.', '..bBBBBBBb..', '..bbbbbbbb..'], 'sophie_sheet.png', { 4: '..hssssssh..' });
+  // Ron Price, scrap dealer: big, beanie, brown overalls, gloves
+  person({ k: '#6a2a2a', K: '#8a3a3a', s: '#c49a7a', e: '#2a1d18', g: '#6a645c', o2: '#5a4030', c: '#5a4030', C: '#6e5038', G: '#3a3530', l: '#3a3020', W: '#1d1b16', o: [0, 0, 0, 80] },
+    ['...kkkkkk...', '..kKKKKKKk..', '.kkkkkkkkkk.', '.sssssssssss', '.ssesssesss.', '.sggsssggss.', '..gggggggg..', '.cCCCCCCCCc.', 'cCCCCCCCCCCc', 'cCCCCCCCCCCc', 'cCCCCCCCCCCc', 'cCCCCCCCCCCc', 'GCCCCCCCCCCG', '.cCCCCCCCCc.', '.cccccccccc.'], 'ron_sheet.png', { 4: '.sssssssssss' });
+  // Oscar Pike, night guard: young, grey security blazer, lanyard, tired eyes
+  person({ h: '#3a2a20', H: '#4a3a2a', s: '#c8a080', e: '#2a1d18', t: '#6a4a4a', g: '#5a5e64', G: '#6a6e74', r: '#a8302a', w: '#e9e4d8', l: '#2a2d33', W: '#101214', o: [0, 0, 0, 80] },
+    ['...hhhhhh...', '..hHHHHHHh..', '..hHHHHHHh..', '..hssssssh..', '..hseteseh..', '...ssssss...', '...ssssss...', '..gGwrrwGg..', '.gGGwrrwGGg.', '.gGGGrrGGGg.', '.gGGGwwGGGg.', '.gGGGGGGGGg.', '.sGGGGGGGGs.', '..gGGGGGGg..', '..gggggggg..'], 'oscar_sheet.png', { 4: '..hssssssh..' });
+  // Rose, office cleaner: teal tunic, hair wrapped in a scarf, a mop
+  person({ h: '#a8402a', H: '#c85a3a', s: '#6a4a32', e: '#1d1210', t: '#2a7a7a', T: '#3a8a8a', m: '#c9c2b0', M: '#8a8478', l: '#1d2532', W: '#1d1b22', o: [0, 0, 0, 80] },
+    ['....hhhh....', '...hHHHHh...', '..hHhHHhHh..', '..hHssssHh..', '...sesses...', '...ssssss...', '....ssss..M.', '..tTTTTTTtM.', '.tTTTTTTTTM.', '.tTTTTTTTTM.', '.tTTTTTTTTM.', '.tTTTTTTTtM.', '.sTTTTTTTsM.', '..tTTTTTt.mm', '..tttttt.mmm'], 'rose_sheet.png', { 4: '...sssss...' });
+  // Mrs Kask's dog-walking neighbour on the hill: a long coat, and a small terrier drawn separately
+  person({ h: '#d8d4cc', H: '#e9e4dc', s: '#d0a888', e: '#2a1d18', c: '#3a4a3a', C: '#4a5a4a', l: '#2a2d33', W: '#2a2420', o: [0, 0, 0, 80] },
+    ['....hhhh....', '...hHHHHh...', '..hHHHHHHh..', '..hHssssHh..', '..hHesseHh..', '...ssssss...', '...ssssss...', '..cCCCCCCc..', '.cCCCCCCCCc.', '.cCCCCCCCCc.', '.cCCCCCCCCc.', '.cCCCCCCCCc.', '.sCCCCCCCCs.', '..cCCCCCCc..', '..cCCCCCCc..'], 'doglady_sheet.png', { 4: '..hHssssHh..' });
+  C = new Canvas(24, 10); // the terrier, two frames
+  for (const ox of [0, 12]) { rect(ox + 2, 3, 7, 4, '#e9e4d8'); rect(ox + 8, 1, 3, 4, '#e9e4d8'); px(ox + 10, 2, '#1d1b16'); px(ox + 1, 2, '#e9e4d8'); px(ox + 8, 0, '#8a6a4a'); for (const lx of ox === 0 ? [3, 7] : [4, 8]) vline(ox + lx, 7, 9, '#c9c2b0'); }
+  C.save('characters/terrier_sheet.png');
+}
+// ---- Telephone Hill
+// the radio relay tower: a lattice mast with dishes and red aviation lights (on the glow layer; blink.gd flashes them)
+withGlow(40, 190, 'props/relay_tower.png', () => {
+  ellipse(20, 187, 16, 3, P.shadowA);
+  for (let y = 8; y < 188; y++) { const half = Math.round(4 + (y - 8) * 0.07); px(20 - half, y, '#8a949b'); px(20 + half, y, '#5f686f'); }
+  for (let y = 12; y < 186; y += 10) { const h1 = Math.round(4 + (y - 8) * 0.07), h2 = Math.round(4 + (y + 2) * 0.07); line(20 - h1, y, 20 + h2, y + 10, '#6a747b'); line(20 + h1, y, 20 - h2, y + 10, '#6a747b'); hline(20 - h1, 20 + h1, y, '#7a848b'); }
+  vline(20, 0, 8, '#8a949b');
+  for (const [dy, dx] of [[40, -9], [70, 9], [95, -11]]) { ellipse(20 + dx, dy, 4, 5, '#c9c2b0'); ellipse(20 + dx + (dx < 0 ? -1 : 1), dy, 2, 3, '#8a8478'); }
+  EMIT = 1; for (const y of [0, 60, 120]) { const h = Math.round(4 + Math.max(0, y - 8) * 0.07); rect(20 - h - 1, y, 2, 2, '#ff3a2a'); rect(20 + h, y, 2, 2, '#ff3a2a'); } EMIT = 0;
+});
+// the developer's hoarding in front of the exchange (256x34): printed towers, KALDMAA, EXCHANGE LOFTS, a gate
+prop(256, 34, () => {
+  hline(0, 255, 33, P.shadowA);
+  rect(0, 2, 256, 30, '#1d2a3a'); hline(0, 255, 2, '#e9e4d8'); hline(0, 255, 31, '#3a3f44');
+  for (let x = 0; x < 256; x += 32) vline(x, 2, 31, '#0f1820');
+  for (const [tx, th] of [[20, 20], [34, 26], [48, 16], [150, 24], [166, 18]]) { rect(tx, 30 - th, 12, th, '#5a86b8'); for (let y = 31 - th; y < 30; y += 3) hline(tx + 1, tx + 10, y, '#8ab0d8'); }
+  text('EXCHANGE LOFTS', 66, 8, '#e9e4d8'); text('KALDMAA', 86, 16, '#e9c25a'); text('2028', 98, 23, '#8ab0d8');
+  text('NO ENTRY', 200, 8, '#ff6a4a');
+  rect(120, 10, 16, 22, '#2a3a4a'); vline(128, 10, 31, '#1d2a3a'); for (let y = 12; y < 31; y += 3) hline(121, 135, y, '#3a4a5a'); rect(125, 20, 6, 2, '#8a949b');
+}, 'hoarding.png');
+// a city payphone with a hood (14x34); its little lamp lit
+withGlow(14, 34, 'props/payphone.png', () => {
+  hline(2, 11, 33, P.shadowA);
+  vline(6, 14, 33, '#3a3f44'); vline(7, 14, 33, '#4a4f57');
+  rect(0, 0, 14, 4, '#2a4a7a'); hline(0, 13, 0, '#3a5a9a'); rect(1, 4, 12, 12, '#1d2a3a');
+  rect(3, 5, 8, 9, '#8a8f88'); rect(4, 6, 3, 6, '#2a2d33'); for (let k = 0; k < 6; k++) px(8 + (k % 2), 6 + Math.floor(k / 2) * 2, '#c9c2b0');
+  EMIT = 1; hline(2, 11, 3, '#e9e2a8'); EMIT = 0;
+});
+decal(22, 14, () => { ellipse(11, 7, 10, 6, '#3a3f44'); ellipse(11, 7, 8, 4, '#4a4f57'); for (let x = 4; x < 19; x += 3) vline(x, 3, 11, '#3a3f44'); line(0, 2, 21, 12, '#8a949b'); line(0, 3, 21, 13, '#5f686f'); rect(9, 6, 4, 3, '#c9a24a'); }, 'vault_hatch.png');
+decal(31, 7, () => { rect(0, 0, 31, 7, '#1d2a3a'); text('ANNEX B', 2, 1, '#9ab8a8'); }, 'sign_annex.png');
+prop(16, 44, () => {
+  ellipse(7, 42, 6, 2, P.shadowA);
+  rect(6, 8, 3, 34, '#d8d4cc'); for (let y = 10; y < 42; y += 4) hline(6, 8, y, '#2a2d33');
+  for (let n = 0; n < 22; n++) { const a = rnd() * 6.283, r = Math.sqrt(rnd()); ellipse(7 + Math.round(Math.cos(a) * r * 7), 11 + Math.round(Math.sin(a) * r * 9), 2, 1, pick(['#3a5a3a', '#4a6a3a', '#5a7a4a'])); }
+}, 'birch.png');
+decal(40, 16, () => { ellipse(20, 9, 19, 7, '#4a4f57'); ellipse(16, 7, 12, 5, '#5f686f'); ellipse(26, 10, 8, 4, '#3a3f44'); for (let k = 0; k < 14; k++) px(6 + Math.floor(rnd() * 28), 4 + Math.floor(rnd() * 9), '#7a848b'); }, 'granite.png');
+prop(10, 34, () => { hline(2, 7, 33, P.shadowA); vline(4, 8, 33, '#1b2025'); vline(5, 8, 33, '#2a3036'); rect(0, 0, 10, 8, '#e9c25a'); hline(0, 9, 7, '#b9922a'); text('17', 1, 1, '#2a2d33'); }, 'bus_stop_sign.png');
+// ---- Kolde (industrial)
+decal(43, 7, () => { rect(0, 0, 43, 7, '#1d2a3a'); text('TRAM DEPOT', 2, 1, '#e9c25a'); }, 'sign_depot.png');
+prop(10, 34, () => { hline(2, 7, 33, P.shadowA); vline(4, 8, 33, '#1b2025'); vline(5, 8, 33, '#2a3036'); rect(0, 0, 10, 8, '#e9e2c8'); hline(0, 9, 7, '#b9b29a'); text('2', 3, 1, '#8a6a1a'); }, 'tram_stop_sign2.png');
+decal(47, 7, () => { rect(0, 0, 47, 7, '#3a2a20'); text('KOLDE CABLE', 2, 1, '#e7c48e'); }, 'sign_cable.png');
+decal(47, 7, () => { rect(0, 0, 47, 7, '#2a2d33'); text('SCRAP METAL', 2, 1, '#c9c2b0'); text('CASH', 32, 1, '#e9c25a'); }, 'sign_scrap.png');
+// grain silos (two tall concrete cylinders, 64x150), seen behind the yard
+prop(64, 150, () => {
+  for (const cx of [16, 46]) {
+    for (let y = 12; y < 148; y++) for (let x = -14; x <= 14; x++) { const t = (x + 14) / 28; px(cx + x, y, t < 0.15 ? '#3a3f44' : t < 0.5 ? '#6a6f76' : t < 0.85 ? '#5a5f66' : '#3a3f44'); }
+    ellipse(cx, 12, 14, 4, '#7a7f86'); for (let y = 30; y < 148; y += 22) hline(cx - 14, cx + 14, y, '#4a4f57');
+    vline(cx + 10, 14, 146, '#2a2d33');
+  }
+  rect(28, 20, 8, 6, '#4a4f57'); text('KOLDE', 4, 60, '#8a8f88');
+}, 'silos.png');
+// a freight wagon on a siding (64x26), rust brown, with a chalk number
+prop(64, 26, () => {
+  hline(2, 61, 25, P.shadowA);
+  rect(1, 2, 62, 18, '#6a3a2a'); hline(1, 62, 2, '#8a4a32'); for (let x = 5; x < 62; x += 8) vline(x, 3, 19, '#5a3022');
+  rect(0, 20, 64, 2, '#2a2d33'); for (const x of [8, 18, 44, 54]) { ellipse(x, 22, 3, 3, '#1b1d20'); px(x, 22, '#5f686f'); }
+  line(24, 8, 36, 8, '#e9e4d8'); line(24, 8, 28, 14, '#e9e4d8'); text('3', 38, 9, '#e9e4d8');
+}, 'freight_wagon.png');
+prop(30, 22, () => { ellipse(15, 20, 14, 2, P.shadowA); for (const [x, y, w, c] of [[2, 10, 26, '#5a5048'], [6, 4, 18, '#6a5a48'], [10, 0, 10, '#7a6a52']]) rect(x, y, w, 20 - y, c); for (let k = 0; k < 20; k++) px(2 + Math.floor(rnd() * 26), 2 + Math.floor(rnd() * 18), pick(['#a86a3a', '#8a949b', '#c9a24a', '#3a3f44'])); line(4, 6, 12, 2, '#c97a3a'); }, 'scrap_pile.png');
+prop(20, 18, () => { ellipse(10, 16, 9, 2, P.shadowA); ellipse(10, 9, 9, 8, '#6e4a33'); ellipse(10, 9, 6, 5, '#2a2d33'); ellipse(10, 9, 3, 2, '#6e4a33'); for (let a = 0; a < 6.28; a += 0.5) px(10 + Math.round(Math.cos(a) * 5), 9 + Math.round(Math.sin(a) * 4), '#c97a3a'); }, 'cable_drum.png');
+prop(10, 14, () => { ellipse(5, 13, 5, 1, P.shadowA); rect(1, 1, 8, 12, '#2a5a8a'); hline(1, 8, 4, '#1d4a7a'); hline(1, 8, 9, '#1d4a7a'); ellipse(5, 1, 4, 1, '#3a6a9a'); }, 'oil_drum.png');
+// the points heater cabinet by the depot throat (10x16), status LED on the glow layer
+withGlow(10, 16, 'decals/points_box.png', () => { rect(0, 0, 10, 16, '#3a5a3a'); hline(0, 9, 0, '#4a6a4a'); rect(1, 3, 8, 5, '#2a3a2a'); rect(3, 10, 4, 3, '#e9c25a'); EMIT = 1; px(2, 4, '#ff4a3a'); EMIT = 0; });
+decal(64, 30, () => { for (let x = 0; x < 64; x += 4) vline(x, 0, 29, '#5f686f'); hline(0, 63, 1, '#8a949b'); hline(0, 63, 14, '#5f686f'); for (let x = 0; x < 64; x += 2) px(x, 0, x % 4 ? '#8a949b' : '#c9c2b0'); }, 'fence.png');
+// a gantry crane over the scrap yard (80x96), yellow
+prop(80, 96, () => {
+  hline(4, 75, 95, P.shadowA);
+  for (const x of [6, 70]) { rect(x, 14, 4, 82, '#c9a22a'); for (let y = 18; y < 94; y += 8) line(x, y, x + 3, y + 7, '#9a7a1a'); }
+  rect(0, 8, 80, 6, '#c9a22a'); hline(0, 79, 8, '#e0b83a'); for (let x = 2; x < 78; x += 6) line(x, 9, x + 5, 13, '#9a7a1a');
+  rect(34, 4, 12, 4, '#3a3f44'); vline(40, 14, 52, '#2a2d33'); rect(34, 52, 12, 6, '#5f686f'); line(36, 58, 33, 64, '#5f686f'); line(44, 58, 47, 64, '#5f686f');
+}, 'gantry_crane.png');
+// ---- The Quay
+decal(31, 7, () => { rect(0, 0, 31, 7, '#0f1820'); text('KALDMAA', 2, 1, '#e9c25a'); }, 'sign_kaldmaa.png');
+decal(51, 5, () => text('HARBOUR TOWER', 0, 0, '#c9d4e0'), 'sign_tower.png');
+decal(19, 5, () => text('SADAM', 0, 0, '#f6c47c'), 'sign_sadam.png');
+decal(19, 7, () => { rect(0, 0, 19, 7, '#2a5a9a'); text('PARK', 2, 1, '#e9e4d8'); }, 'sign_park.png');
+// a moored yacht (72x30) and a small motor boat (40x20), from above at the street angle
+prop(72, 30, () => {
+  ellipse(36, 26, 34, 3, '#0a121c');
+  for (let y = 10; y < 26; y++) { const w = Math.round(34 - Math.abs(y - 18) * 1.6); hline(36 - w, 36 + w - (y > 18 ? 6 : 0), y, y < 13 ? '#e9e4d8' : '#c9c2b0'); }
+  rect(26, 6, 22, 6, '#d8d4cc'); for (let x = 28; x < 46; x += 4) rect(x, 7, 2, 2, '#2a3a5a');
+  vline(36, 0, 9, '#8a949b'); line(36, 0, 60, 12, '#5f686f');
+  hline(4, 66, 18, '#2a5a8a');
+}, 'yacht.png');
+prop(40, 20, () => { ellipse(20, 17, 19, 2, '#0a121c'); for (let y = 6; y < 17; y++) { const w = Math.round(18 - Math.abs(y - 11) * 1.8); hline(20 - w, 20 + w, y, y < 9 ? '#a8302a' : '#e9e4d8'); } rect(14, 3, 10, 5, '#5a86b8'); }, 'motorboat.png');
+prop(8, 10, () => { ellipse(4, 9, 4, 1, P.shadowA); rect(1, 2, 6, 7, '#2a2d33'); ellipse(4, 2, 3, 1, '#4a4f57'); }, 'bollard.png');
+prop(30, 18, () => { hline(1, 28, 17, P.shadowA); rect(0, 6, 30, 11, '#5a5f66'); hline(0, 29, 6, '#7a7f86'); for (let n = 0; n < 14; n++) ellipse(3 + Math.floor(rnd() * 24), 4 + Math.floor(rnd() * 3), 2, 2, pick(['#3a5a3a', '#4a6a3a', '#2a4a2a'])); }, 'planter.png');
+// abstract steel sculpture on the Quay plaza (30x40): a twisted loop
+prop(30, 40, () => { ellipse(15, 38, 12, 2, P.shadowA); rect(8, 34, 14, 4, '#4a4f57'); for (let a = 0; a < 6.283; a += 0.04) { const x = 15 + Math.round(Math.sin(a) * 11), y = 18 + Math.round(Math.sin(a * 2) * 14); rect(x, y, 2, 2, a % 1.2 < 0.6 ? '#c9d4e0' : '#8a949b'); } }, 'sculpture.png');
+// parking barrier (40x16) and its ticket post
+prop(40, 16, () => { hline(1, 38, 15, P.shadowA); rect(0, 2, 6, 13, '#e9c25a'); rect(1, 4, 4, 4, '#2a2d33'); for (let x = 6; x < 40; x++) { px(x, 6, (Math.floor(x / 4) % 2) ? '#e9e4d8' : '#a8302a'); px(x, 7, (Math.floor(x / 4) % 2) ? '#c9c2b0' : '#8a2a24'); } }, 'parking_barrier.png');
+// the cleaning robot seen through the lobby glass (12x6, two frames)
+C = new Canvas(24, 6); for (const ox of [0, 12]) { ellipse(ox + 6, 3, 5, 2, '#d8d4cc'); px(ox + 6 + (ox ? 2 : -2), 2, '#5ad8ff'); } C.save('props/robot.png');
+decal(30, 14, () => { rect(0, 0, 30, 14, '#0f1820'); hline(0, 29, 0, '#5a86b8'); text('LOBBY', 2, 2, '#5ad8ff'); text('0300', 2, 8, '#ff6a4a'); }, 'alarm_panel.png');
 
 console.log('art built into', ROOT);

@@ -119,6 +119,11 @@ N('Ember', 'PointLight2D', 'YSort/Smoker', { position: V(3, -15), color: COL(1, 
 N('Body', 'StaticBody2D', 'YSort/Smoker');
 N('Shape', 'CollisionShape2D', 'YSort/Smoker/Body', { position: V(0, -1), shape: rectShape(6, 3) });
 
+// city life (M8): a Line 4 tram that drives past, people on the far pavement
+N('Tram4', 'Sprite2D', 'YSort', { position: V(-200, 160), texture: res('Texture2D', 'res://assets/props/tram_line4.png'), centered: 'false', offset: V(0, -30), script: res('Script', 'res://scripts/world/passing_tram.gd'), start_delay: 5 });
+N('Glow', 'Sprite2D', 'YSort/Tram4', { texture: res('Texture2D', 'res://assets/props/tram_line4_glow.png'), centered: 'false', offset: V(0, -30), modulate: GLOW, material: 'SubResource("Mat_unshaded")' });
+for (const [i, sheet, a, b, sp] of [[0, 'walker_umbrella', 40, 900, 20], [1, 'walker_bag', 120, 820, 24], [2, 'walker_hood', 300, 940, 28]]) N(`Walker${i}`, 'Sprite2D', 'YSort', { position: V(Math.round((a + b) / 2), 222), texture: res('Texture2D', `res://assets/characters/${sheet}.png`), centered: 'false', offset: V(-6, -23), hframes: 2, script: res('Script', 'res://scripts/npc/ambient_walker.gd'), from_x: a, to_x: b, speed: sp });
+
 // ---------------------------------------------------------------- doors, spawn points, things to read
 const LINES = a => `PackedStringArray(${a.map(t => JSON.stringify(t)).join(', ')})`;
 N('Doors', 'Node2D', '.');
@@ -152,7 +157,7 @@ const look = (name, x, y, w, h, lines, prompt, repeat) => {
 };
 look('Smoker', 219, 106, 16, 10, ['The smoker from the third floor nods. Ari nods back.', 'Eleven years of this. Neither of them has ever said a word.'], -34, ['A nod.']);
 N('TramStop', 'Area2D', 'Doors', { position: V(432, 127), script: res('Script', 'res://scripts/world/tram_stop.gd'), prompt_offset: V(0, -40),
-  sign_lines: LINES(['Line 4: Kaaru \u2013 Market Square \u2013 Telephone Hill.']), stops: LINES(['Market Square|res://scenes/world/turuplats.tscn|from_tram|7', 'Pihlaka (end of the line)|res://scenes/world/pihlaka.tscn|from_tram|25']) });
+  sign_lines: LINES(['Line 4: Kaaru \u2013 Market Square \u2013 Telephone Hill.']), stops: LINES(['Market Square|res://scenes/world/turuplats.tscn|from_tram|7', 'Telephone Hill|res://scenes/world/telefonimagi.tscn|from_tram|14', 'Pihlaka (end of the line)|res://scenes/world/pihlaka.tscn|from_tram|25']) });
 N('Shape', 'CollisionShape2D', 'Doors/TramStop', { shape: rectShape(14, 8) });
 // the east end of Ropewalk runs on into Market Square (scenes/world/turuplats.tscn)
 N('ToSquare', 'Area2D', '.', { position: V(954, 152), script: res('Script', 'res://scripts/world/edge_exit.gd'), target_scene: '"res://scenes/world/turuplats.tscn"', target_spawn: '"from_koie"' });

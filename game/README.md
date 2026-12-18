@@ -246,6 +246,48 @@ Frames are rendered frames; presses count physics ticks (60/s). At 300 fps, 600 
 
 ---
 
+## Development log: Milestone 8 (2026-12-18), "The whole city"
+
+### What was added
+- **All six districts can now be reached.** Three new streets, each 960x270, generated like the others:
+  - **Telephone Hill** (`telefonimagi.tscn`, `tools/scene_gen/write_hill.js`, `HILL_MAP`): the radio relay tower with blinking red lights, the 1964 exchange behind Kaldmaa's "Exchange Lofts" hoarding (gate locked; the story opens it later), an alley with a chained cable-vault hatch and a payphone at its mouth, Annex B (guard Gary Pell), birches, granite, and the Bus 17 stop. A one-time arrival thought: Ari hasn't been up here in eight years.
+  - **Kolde** (`kolde.tscn`, `write_kolde.js`, `KOLDE_MAP`): a warehouse, the railyard (ballast sidings, freight wagons, the grain silos), the tram depot, Kolde Cable, and the scrap yard with a gantry crane. Sodium lights, so everything is orange. People: Sophie Mann (tram driver), Ron Price (scrap dealer), a cable worker on a smoke break.
+  - **The Quay** (`the_quay.tscn`, `write_quay.js`, `QUAY_MAP`): Sadam restaurant, Kaldmaa Development's HQ, a plaza with a steel sculpture, Harbour Tower (Oscar Pike, cleaner Rose, a lobby robot), a parking garage. The south side is a promenade, the quay edge and the marina (water tiles, yachts, bollards) instead of roofs.
+- **Getting around:**
+  - Line 4: Kaaru – Market Square – Telephone Hill – Pihlaka. Line 2: Market Square – Kolde – the Quay. Every stop offers every stop on its line(s); Market Square is the interchange.
+  - Bus 17 runs between Pihlaka and Telephone Hill (20 min, its own ride text). `TramStop` gained `ride_lines` for that.
+  - Walking: off the west end of Kolde to the Quay, and off the east end of the Quay to Kolde.
+- **Life on every street:** a tram (Line 4 green, Line 2 yellow, lit windows) drives past every 14–40 s (`scripts/world/passing_tram.gd`), and two to four people walk the far pavement (`scripts/npc/ambient_walker.gd`, four walker sheets). Added to all six streets.
+- **Two new jobs:**
+  - **"Cold points"** (Sophie, €40, Kolde): the depot's points heater controller lost its clock in a power cut and woke up as 1 January 2000, so its seasonal schedule thinks it's summer and the heaters stay off. Teaches: schedules are only as right as the clock; sync with a time server (`clock`, `schedule`, `hosts`, `clock sync 10.20.0.1`). The wifi key comes from Sophie (it's on the mess-room kettle).
+  - **"Ghost at three"** (Oscar, €30, the Quay): the lobby alarm goes off at 03:00 every night. The alarm panel's read-only status page says it's armed 23:00–06:00; the cleaning robot's open local API says it cleans the lobby at 03:00. Fix: `schedule set 21:00` (a time inside the armed hours is accepted but doesn't fix it). Teaches: two systems that each work and don't know about each other.
+- **More devices:**
+  - Telephone Hill: the tower's aviation light controller (open telnet; Ari refuses to turn the lights off), Kaldmaa's construction timelapse camera (public; one frame shows the exchange's battery room door open at 03:12, clue `battery_door`), Annex B's camera (secured), the payphone (not hackable, on purpose), a streetlight.
+  - Kolde: the depot time server, the weighbridge (anonymous FTP; tickets show old lead-jacket telephone cable sold for cash at 3 a.m. by "R."), a streetlight.
+  - The Quay: the alarm panel, the garage's number-plate barrier (logs every car; clue `daniel_car`: Daniel Ash's car comes in every day), the marina webcam, Kaldmaa's office wifi (WPA2-Enterprise, done properly, no way in).
+- New people with dialogue: Gary, Sophie, Ron, Oscar (Oscar grew up two blocks from Ari's mum). Lines only: Mrs Moss and her terrier on the hill, Rose, a diner, the cable worker.
+- New shared pieces: `tools/scene_gen/district_kit.js` (helpers so a district generator stays short), `scripts/world/blink.gd`, `scripts/world/arrival_note.gd`, five new ground tiles (water, quay edge, modern paving, rail ballast, yard gravel) and the legend characters `~ # q b g`, a Line 2 stop sign, and digits plus Q/Z/J in the tiny font.
+
+### Tested (one pass at the end)
+- `tools/test/cold_points.json` (start in Kolde, `--give=phone`): take the job, connect, read the clock and schedule, sync, paid. Ends €63.40, `job:cold_points=paid`, at 11:00.
+- `tools/test/ghost_at_three.json` (start on the Quay, `--give=phone`): take the job, read the alarm status page, move the robot's schedule, paid. Ends €53.40, `job:ghost_at_three=paid`, clue `alarm_hours`.
+- `tools/test/hill_sitecam.json`: the timelapse page gives `battery_door`; the map opens on Telephone Hill.
+- Walking off Kolde's west end lands on the Quay at (930,112). Bus 17 from Pihlaka lands on Telephone Hill at 11:01, and the arrival thought shows.
+- Regressions: `full_slice` €63.40 `menu_board=paid`, `buzz_me_in` €48.40 `buzz_me_in=paid`.
+- Screenshots looked at: Telephone Hill, the depot, the railyard, Harbour Tower and the marina. Fixed from them: the yard gravel's oil stains repeated in a grid (now plain gravel), the TRAM DEPOT sign was clipped, Line 2 stops showed a "4".
+
+### Not tested
+- Gary's, Ron's and the minor characters' lines past the first; the lights refusal; the weighbridge, barrier, marina webcam and time server pages; the Quay → Kolde walk; the tram rides from the new stops; trams and walkers over a long session.
+- Whether a passing tram drawn over Ari looks right when Ari stands on the tracks.
+
+### Known issues
+- None of the new buildings have interiors; their doors say why they're locked.
+- Time still only moves with actions, so the scheduled people (Ron 8–18, Mrs Moss 9–13) are there whenever you arrive in the morning.
+- Trams pass straight through Ari: there's no collision or danger on the tracks.
+
+### Next recommended milestone
+Save/load (still not done, and the city is now big enough that losing progress hurts), then interiors for the places people will want to enter (Kolm Kassi, Georgie's shop, the depot, Harbour Tower's lobby), then time of day.
+
 ## Development log: Milestone 7 (2026-12-18), "End of the line": Pihlaka
 
 ### Done

@@ -47,18 +47,28 @@
 [ext_resource type="Texture2D" path="res://assets/characters/dora_sheet.png" id="45_dora_sheet"]
 [ext_resource type="Script" path="res://scripts/npc/ambient_idle.gd" id="46_ambient_idle"]
 [ext_resource type="Script" path="res://scripts/world/scheduled.gd" id="47_scheduled"]
-[ext_resource type="Texture2D" path="res://assets/characters/gosha_sheet.png" id="48_gosha_sheet"]
-[ext_resource type="Script" path="res://scripts/world/door.gd" id="49_door"]
-[ext_resource type="Script" path="res://scripts/world/inspectable.gd" id="50_inspectable"]
-[ext_resource type="Script" path="res://scripts/npc/dora.gd" id="51_dora"]
-[ext_resource type="Script" path="res://scripts/npc/georgie.gd" id="52_georgie"]
-[ext_resource type="Script" path="res://scripts/world/tram_stop.gd" id="53_tram_stop"]
-[ext_resource type="Script" path="res://scripts/world/edge_exit.gd" id="54_edge_exit"]
-[ext_resource type="Script" path="res://scripts/world/spawn_point.gd" id="55_spawn_point"]
-[ext_resource type="Script" path="res://scripts/hacking/hack_streetlight.gd" id="56_hack_streetlight"]
-[ext_resource type="Script" path="res://scripts/hacking/hackable.gd" id="57_hackable"]
-[ext_resource type="Script" path="res://scripts/hacking/hack_signage.gd" id="58_hack_signage"]
-[ext_resource type="Script" path="res://scripts/world/rain.gd" id="59_rain"]
+[ext_resource type="Texture2D" path="res://assets/props/tram_line4.png" id="48_tram_line4"]
+[ext_resource type="Script" path="res://scripts/world/passing_tram.gd" id="49_passing_tram"]
+[ext_resource type="Texture2D" path="res://assets/props/tram_line4_glow.png" id="50_tram_line4_glow"]
+[ext_resource type="Texture2D" path="res://assets/props/tram_line2.png" id="51_tram_line2"]
+[ext_resource type="Texture2D" path="res://assets/props/tram_line2_glow.png" id="52_tram_line2_glow"]
+[ext_resource type="Texture2D" path="res://assets/characters/walker_bag.png" id="53_walker_bag"]
+[ext_resource type="Script" path="res://scripts/npc/ambient_walker.gd" id="54_ambient_walker"]
+[ext_resource type="Texture2D" path="res://assets/characters/walker_umbrella.png" id="55_walker_umbrella"]
+[ext_resource type="Texture2D" path="res://assets/characters/walker_hood.png" id="56_walker_hood"]
+[ext_resource type="Texture2D" path="res://assets/characters/walker_hivis.png" id="57_walker_hivis"]
+[ext_resource type="Texture2D" path="res://assets/characters/gosha_sheet.png" id="58_gosha_sheet"]
+[ext_resource type="Script" path="res://scripts/world/door.gd" id="59_door"]
+[ext_resource type="Script" path="res://scripts/world/inspectable.gd" id="60_inspectable"]
+[ext_resource type="Script" path="res://scripts/npc/dora.gd" id="61_dora"]
+[ext_resource type="Script" path="res://scripts/npc/georgie.gd" id="62_georgie"]
+[ext_resource type="Script" path="res://scripts/world/tram_stop.gd" id="63_tram_stop"]
+[ext_resource type="Script" path="res://scripts/world/edge_exit.gd" id="64_edge_exit"]
+[ext_resource type="Script" path="res://scripts/world/spawn_point.gd" id="65_spawn_point"]
+[ext_resource type="Script" path="res://scripts/hacking/hack_streetlight.gd" id="66_hack_streetlight"]
+[ext_resource type="Script" path="res://scripts/hacking/hackable.gd" id="67_hackable"]
+[ext_resource type="Script" path="res://scripts/hacking/hack_signage.gd" id="68_hack_signage"]
+[ext_resource type="Script" path="res://scripts/world/rain.gd" id="69_rain"]
 [ext_resource type="TileSet" path="res://assets/tiles/ground_tiles.tres" id="ground_tileset"]
 
 [sub_resource type="CanvasItemMaterial" id="Mat_unshaded"]
@@ -616,9 +626,83 @@ to_hour = 24
 position = Vector2(0, -1)
 shape = SubResource("Rect_8x3")
 
+[node name="Tram4" type="Sprite2D" parent="YSort"]
+position = Vector2(-200, 160)
+texture = ExtResource("48_tram_line4")
+centered = false
+offset = Vector2(0, -30)
+script = ExtResource("49_passing_tram")
+start_delay = 3
+
+[node name="Glow" type="Sprite2D" parent="YSort/Tram4"]
+texture = ExtResource("50_tram_line4_glow")
+centered = false
+offset = Vector2(0, -30)
+modulate = Color(1.18, 1.15, 1.03, 1)
+material = SubResource("Mat_unshaded")
+
+[node name="Tram2" type="Sprite2D" parent="YSort"]
+position = Vector2(-200, 192)
+texture = ExtResource("51_tram_line2")
+centered = false
+offset = Vector2(0, -30)
+script = ExtResource("49_passing_tram")
+start_delay = 15
+
+[node name="Glow" type="Sprite2D" parent="YSort/Tram2"]
+texture = ExtResource("52_tram_line2_glow")
+centered = false
+offset = Vector2(0, -30)
+modulate = Color(1.18, 1.15, 1.03, 1)
+material = SubResource("Mat_unshaded")
+
+[node name="Walker0" type="Sprite2D" parent="YSort"]
+position = Vector2(470, 222)
+texture = ExtResource("53_walker_bag")
+centered = false
+offset = Vector2(-6, -23)
+hframes = 2
+script = ExtResource("54_ambient_walker")
+from_x = 40
+to_x = 900
+speed = 22
+
+[node name="Walker1" type="Sprite2D" parent="YSort"]
+position = Vector2(520, 222)
+texture = ExtResource("55_walker_umbrella")
+centered = false
+offset = Vector2(-6, -23)
+hframes = 2
+script = ExtResource("54_ambient_walker")
+from_x = 100
+to_x = 940
+speed = 18
+
+[node name="Walker2" type="Sprite2D" parent="YSort"]
+position = Vector2(450, 222)
+texture = ExtResource("56_walker_hood")
+centered = false
+offset = Vector2(-6, -23)
+hframes = 2
+script = ExtResource("54_ambient_walker")
+from_x = 200
+to_x = 700
+speed = 28
+
+[node name="Walker3" type="Sprite2D" parent="YSort"]
+position = Vector2(670, 222)
+texture = ExtResource("57_walker_hivis")
+centered = false
+offset = Vector2(-6, -23)
+hframes = 2
+script = ExtResource("54_ambient_walker")
+from_x = 400
+to_x = 940
+speed = 24
+
 [node name="Georgie" type="Sprite2D" parent="YSort"]
 position = Vector2(778, 104)
-texture = ExtResource("48_gosha_sheet")
+texture = ExtResource("58_gosha_sheet")
 centered = false
 offset = Vector2(-6, -23)
 hframes = 2
@@ -639,7 +723,7 @@ shape = SubResource("Rect_8x3")
 
 [node name="Elektra" type="Area2D" parent="Doors"]
 position = Vector2(104, 100)
-script = ExtResource("49_door")
+script = ExtResource("59_door")
 prompt_offset = Vector2(0, -36)
 locked_lines = PackedStringArray("ELEKTRA. Forty phones in rows, all switched on, all playing the same advert.", "Ari doesn't go in. Ari has opinions about Elektra.")
 
@@ -648,7 +732,7 @@ shape = SubResource("Rect_16x10")
 
 [node name="Records" type="Area2D" parent="Doors"]
 position = Vector2(200, 100)
-script = ExtResource("49_door")
+script = ExtResource("59_door")
 prompt_offset = Vector2(0, -36)
 locked_lines = PackedStringArray("Closed. A card in the window: \"Back at 12. Probably.\"")
 
@@ -657,7 +741,7 @@ shape = SubResource("Rect_16x10")
 
 [node name="Bank" type="Area2D" parent="Doors"]
 position = Vector2(296, 100)
-script = ExtResource("49_door")
+script = ExtResource("59_door")
 prompt_offset = Vector2(0, -36)
 locked_lines = PackedStringArray("The bank. A queue, a number machine, a plant nobody waters.")
 
@@ -666,7 +750,7 @@ shape = SubResource("Rect_16x10")
 
 [node name="Library" type="Area2D" parent="Doors"]
 position = Vector2(488, 52)
-script = ExtResource("49_door")
+script = ExtResource("59_door")
 prompt_offset = Vector2(0, -38)
 locked_lines = PackedStringArray("Central Library. Closed this morning for \"stocktaking\".", "Through the glass: the public terminals, under dust sheets like furniture in an empty flat.")
 
@@ -675,7 +759,7 @@ shape = SubResource("Rect_16x10")
 
 [node name="KolmKassi" type="Area2D" parent="Doors"]
 position = Vector2(680, 100)
-script = ExtResource("49_door")
+script = ExtResource("59_door")
 prompt_offset = Vector2(0, -36)
 locked_lines = PackedStringArray("Kolm Kassi. Three Cats. There are no cats.", "Closed until three. Dora is outside anyway. Dora is always outside.")
 
@@ -684,7 +768,7 @@ shape = SubResource("Rect_16x10")
 
 [node name="OldPcs" type="Area2D" parent="Doors"]
 position = Vector2(755, 104)
-script = ExtResource("49_door")
+script = ExtResource("59_door")
 prompt_offset = Vector2(0, -36)
 locked_lines = PackedStringArray("OLD PCS, down the steps. A sign on the door: BACK IN 5 MIN.", "It has said that since 2011. Georgie is standing right there.")
 
@@ -693,7 +777,7 @@ shape = SubResource("Rect_16x10")
 
 [node name="OldPcsFlats" type="Area2D" parent="Doors"]
 position = Vector2(808, 100)
-script = ExtResource("49_door")
+script = ExtResource("59_door")
 prompt_offset = Vector2(0, -36)
 locked_lines = PackedStringArray("Flats above Old PCs. Six names, two of them Georgie's relatives.")
 
@@ -702,7 +786,7 @@ shape = SubResource("Rect_16x10")
 
 [node name="Turu7" type="Area2D" parent="Doors"]
 position = Vector2(888, 100)
-script = ExtResource("49_door")
+script = ExtResource("59_door")
 prompt_offset = Vector2(0, -36)
 locked_lines = PackedStringArray("7 Market Square. NO ADVERTS on the letterbox, in four languages.")
 
@@ -711,7 +795,7 @@ shape = SubResource("Rect_16x10")
 
 [node name="StatueLook" type="Area2D" parent="Doors"]
 position = Vector2(488, 86)
-script = ExtResource("50_inspectable")
+script = ExtResource("60_inspectable")
 prompt_offset = Vector2(0, -52)
 lines = PackedStringArray("A worker in green bronze, holding a coil of cable over his head like a trophy.", "The plaque: \"To the builders of the city telephone network, 1964.\"", "Somebody has put a traffic cone on his head. Somebody always does.")
 repeat_lines = PackedStringArray("The cable man. Still wearing the cone.")
@@ -721,7 +805,7 @@ shape = SubResource("Rect_18x8")
 
 [node name="StallLook" type="Area2D" parent="Doors"]
 position = Vector2(430, 90)
-script = ExtResource("50_inspectable")
+script = ExtResource("60_inspectable")
 prompt_offset = Vector2(0, -40)
 lines = PackedStringArray("Market stalls, shut. Crates of apples under a tarp, the awning dripping.", "On Saturdays this square smells of smoked fish and nobody can hear anything.")
 repeat_lines = PackedStringArray("Apples under a tarp.")
@@ -731,7 +815,7 @@ shape = SubResource("Rect_40x8")
 
 [node name="DoraTalk" type="Area2D" parent="."]
 position = Vector2(656, 110)
-script = ExtResource("51_dora")
+script = ExtResource("61_dora")
 prompt_offset = Vector2(0, -38)
 
 [node name="Shape" type="CollisionShape2D" parent="DoraTalk"]
@@ -744,7 +828,7 @@ to_hour = 24
 
 [node name="GeorgieTalk" type="Area2D" parent="."]
 position = Vector2(778, 110)
-script = ExtResource("52_georgie")
+script = ExtResource("62_georgie")
 prompt_offset = Vector2(0, -38)
 
 [node name="Shape" type="CollisionShape2D" parent="GeorgieTalk"]
@@ -757,17 +841,17 @@ to_hour = 20
 
 [node name="TramStop" type="Area2D" parent="Doors"]
 position = Vector2(200, 127)
-script = ExtResource("53_tram_stop")
+script = ExtResource("63_tram_stop")
 prompt_offset = Vector2(0, -40)
-sign_lines = PackedStringArray("Line 4: Kaaru – Market Square – Telephone Hill.")
-stops = PackedStringArray("Kaaru (Ropewalk)|res://scenes/world/kaaru_street.tscn|from_tram|7", "Pihlaka (end of the line)|res://scenes/world/pihlaka.tscn|from_tram|18")
+sign_lines = PackedStringArray("Market Square. Line 4: Kaaru – Telephone Hill – Pihlaka. Line 2: Kolde – the Quay.")
+stops = PackedStringArray("Kaaru, Ropewalk (Line 4)|res://scenes/world/kaaru_street.tscn|from_tram|7", "Telephone Hill (Line 4)|res://scenes/world/telefonimagi.tscn|from_tram|8", "Pihlaka (Line 4)|res://scenes/world/pihlaka.tscn|from_tram|18", "Kolde (Line 2)|res://scenes/world/kolde.tscn|from_tram|9", "the Quay (Line 2)|res://scenes/world/the_quay.tscn|from_tram|15")
 
 [node name="Shape" type="CollisionShape2D" parent="Doors/TramStop"]
 shape = SubResource("Rect_14x8")
 
 [node name="ToKoie" type="Area2D" parent="."]
 position = Vector2(6, 152)
-script = ExtResource("54_edge_exit")
+script = ExtResource("64_edge_exit")
 target_scene = "res://scenes/world/kaaru_street.tscn"
 target_spawn = "from_square"
 
@@ -776,17 +860,17 @@ shape = SubResource("Rect_12x112")
 
 [node name="FromKoie" type="Marker2D" parent="."]
 position = Vector2(30, 112)
-script = ExtResource("55_spawn_point")
+script = ExtResource("65_spawn_point")
 id = "from_koie"
 facing = 2
 
 [node name="FromTram" type="Marker2D" parent="."]
 position = Vector2(200, 116)
-script = ExtResource("55_spawn_point")
+script = ExtResource("65_spawn_point")
 id = "from_tram"
 
 [node name="Hack" type="Node2D" parent="Lights/LampWest"]
-script = ExtResource("56_hack_streetlight")
+script = ExtResource("66_hack_streetlight")
 label = "Streetlight"
 subtitle = "Valo LN-2 light node"
 box = Rect2(-9, -22, 10, 6)
@@ -797,7 +881,7 @@ ip = "172.16.21.1"
 ports = PackedStringArray("8080/tcp  maintenance api (no auth: maintenance mode on)")
 
 [node name="Hack" type="Node2D" parent="Lights/LampEast"]
-script = ExtResource("56_hack_streetlight")
+script = ExtResource("66_hack_streetlight")
 label = "Streetlight"
 subtitle = "Valo LN-2 light node"
 box = Rect2(-9, -22, 10, 6)
@@ -811,7 +895,7 @@ ports = PackedStringArray("8080/tcp  maintenance api (no auth: maintenance mode 
 
 [node name="FreeWifi" type="Node2D" parent="Hacks"]
 position = Vector2(214, 70)
-script = ExtResource("57_hackable")
+script = ExtResource("67_hackable")
 label = "Free wifi access point"
 subtitle = "Ostro AP-2, city free wifi"
 box = Rect2(-4, -3, 8, 6)
@@ -825,7 +909,7 @@ network = "open"
 
 [node name="SquareScreen" type="Node2D" parent="Hacks"]
 position = Vector2(584, 56)
-script = ExtResource("58_hack_signage")
+script = ExtResource("68_hack_signage")
 label = "Big screen, Market Square"
 subtitle = "Signa DS-40 display player"
 box = Rect2(-25, -12, 50, 24)
@@ -841,7 +925,7 @@ network = "open"
 
 [node name="PrintKiosk" type="Node2D" parent="Hacks"]
 position = Vector2(504, 40)
-script = ExtResource("57_hackable")
+script = ExtResource("67_hackable")
 label = "Print kiosk, library"
 subtitle = "PrintPoint K3 kiosk"
 box = Rect2(-5, -7, 10, 14)
@@ -857,7 +941,7 @@ file_clues = {"spool.txt": "vp0471_print"}
 
 [node name="BankCam" type="Node2D" parent="Hacks"]
 position = Vector2(340, 68)
-script = ExtResource("57_hackable")
+script = ExtResource("67_hackable")
 label = "Camera, bank"
 subtitle = "Ostro C6 camera, private"
 box = Rect2(-6, -3, 12, 8)
@@ -869,7 +953,7 @@ ip = "10.1.0.6"
 
 [node name="TramDisplay" type="Node2D" parent="Hacks"]
 position = Vector2(200, 92)
-script = ExtResource("57_hackable")
+script = ExtResource("67_hackable")
 label = "Tram stop display"
 subtitle = "Infoskilt 300 display"
 box = Rect2(-5, -5, 10, 8)
@@ -913,4 +997,4 @@ shape = SubResource("Rect_960x46")
 
 [node name="Rain" type="Node2D" parent="."]
 z_index = 50
-script = ExtResource("59_rain")
+script = ExtResource("69_rain")

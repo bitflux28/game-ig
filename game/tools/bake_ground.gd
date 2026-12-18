@@ -22,6 +22,9 @@ const TEXTURE_PATH := "res://assets/tiles/ground_tiles.png"
 const STREET_PATH := "res://scenes/world/kaaru_street.tscn"
 const SQUARE_PATH := "res://scenes/world/turuplats.tscn"
 const PIHLAKA_PATH := "res://scenes/world/pihlaka.tscn"
+const HILL_PATH := "res://scenes/world/telefonimagi.tscn"
+const KOLDE_PATH := "res://scenes/world/kolde.tscn"
+const QUAY_PATH := "res://scenes/world/the_quay.tscn"
 
 ## Character -> atlas coordinates in ground_tiles.png (see tools/build_art.js).
 const LEGEND := {
@@ -29,12 +32,14 @@ const LEGEND := {
 	"o": Vector2i(4, 0), "%": Vector2i(5, 0), ":": Vector2i(6, 0),
 	"=": Vector2i(0, 1), "+": Vector2i(1, 1), "1": Vector2i(2, 1), "2": Vector2i(3, 1), "3": Vector2i(4, 1),
 	"t": Vector2i(0, 2), "c": Vector2i(1, 2), "T": Vector2i(2, 2), "K": Vector2i(3, 2), "[": Vector2i(4, 2), "{": Vector2i(5, 2),
+	"~": Vector2i(5, 1), "#": Vector2i(6, 1), "q": Vector2i(7, 0), "b": Vector2i(6, 2), "g": Vector2i(7, 2),
 }
 ## Tiles present in the atlas (8 x 3 grid, some empty).
 const ATLAS_TILES := [
 	Vector2i(0, 0), Vector2i(1, 0), Vector2i(2, 0), Vector2i(3, 0), Vector2i(4, 0), Vector2i(5, 0), Vector2i(6, 0),
 	Vector2i(0, 1), Vector2i(1, 1), Vector2i(2, 1), Vector2i(3, 1), Vector2i(4, 1),
 	Vector2i(0, 2), Vector2i(1, 2), Vector2i(2, 2), Vector2i(3, 2), Vector2i(4, 2), Vector2i(5, 2),
+	Vector2i(5, 1), Vector2i(6, 1), Vector2i(7, 0), Vector2i(6, 2), Vector2i(7, 2),
 ]
 
 ## Köie Street, 60 x 17 tiles (960 x 272 px). Space = no tile (under buildings).
@@ -105,6 +110,67 @@ const PIHLAKA_MAP := [
 	"{KKKKKKKKKKKK[TTTTTTTTTTT{KKKKKKKKKKKKKKKKKKKK[TTTTTTT{KKKKK",
 ]
 
+## M8 districts. Legend extras: ~ water, # quay edge, q modern paving, b rail ballast, g yard gravel.
+const HILL_MAP := [
+	"%%%%%%%%%%%%                                      %%%%%%%%%%",
+	"%%%%%%%%%%%%                                      %%%%%%%%%%",
+	"%%%%::%%%%%%                                      %%%%%%%%%%",
+	"%%%::::%%%%%                       ggggg          %%%%::%%%%",
+	"%%::::::%%%%                       ggggg          %%%::::%%%",
+	"%%%::::%%%%%                       ggggg          %%::::::%%",
+	"-----/-------------/-------------/-------------/----------/-",
+	"____________________________________________________________",
+	"111111111111111111111111111111111111111111111111111111111111",
+	"222222222222222222222222222222222222222222222222222222222222",
+	"333333333333333333333333333333333333333333333333333333333333",
+	"222222222222222222222222222222222222222222222222222222222222",
+	"=+==+===+====+==+===+===+==+====+==+===+====+==+===+===+==+=",
+	"^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+	"cccccccttttttttccccccccccccccccccttttttttttccccccccccccccccc",
+	"{KKKKKK[TTTTTTT{KKKKKKKKKKKKKKKKK[TTTTTTTTT{KKKKKKKKKKKKKKKK",
+	"{KKKKKK[TTTTTTT{KKKKKKKKKKKKKKKKK[TTTTTTTTT{KKKKKKKKKKKKKKKK",
+]
+
+const KOLDE_MAP := [
+	"          gggggggggggggggg                      gggggggggggg",
+	"          bbbbbbbbbbbbbbbb                      gggggggggggg",
+	"          gggggggggggggggg                      gggggggggggg",
+	"          bbbbbbbbbbbbbbbb                      gggggggggggg",
+	"          gggggggggggggggg                      gggggggggggg",
+	"          gggggggggggggggg                      gggggggggggg",
+	"-----/-------------/-------------/-------------/----------/-",
+	"____________________________________________________________",
+	"111111111111111111111111111111111111111111111111111111111111",
+	"222222222222222222222222222222222222222222222222222222222222",
+	"333333333333333333333333333333333333333333333333333333333333",
+	"222222222222222222222222222222222222222222222222222222222222",
+	"=+==+===+====+==+===+===+==+====+==+===+====+==+===+===+==+=",
+	"^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+	"tttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt",
+	"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+	"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+]
+
+const QUAY_MAP := [
+	"                                                            ",
+	"                                                            ",
+	"                                                            ",
+	"                         qqqqqqqqqq                         ",
+	"                         qqqqqqqqqq                         ",
+	"                         qqqqqqqqqq                         ",
+	"qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq",
+	"____________________________________________________________",
+	"111111111111111111111111111111111111111111111111111111111111",
+	"222222222222222222222222222222222222222222222222222222222222",
+	"333333333333333333333333333333333333333333333333333333333333",
+	"222222222222222222222222222222222222222222222222222222222222",
+	"=+==+===+====+==+===+===+==+====+==+===+====+==+===+===+==+=",
+	"qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq",
+	"############################################################",
+	"~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+	"~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+]
+
 
 func _init() -> void:
 	var tileset := _build_tileset()
@@ -112,7 +178,7 @@ func _init() -> void:
 		quit(1)
 		return
 	var ok := true
-	for job in [[STREET_PATH, MAP], [SQUARE_PATH, SQUARE_MAP], [PIHLAKA_PATH, PIHLAKA_MAP]]:
+	for job in [[STREET_PATH, MAP], [SQUARE_PATH, SQUARE_MAP], [PIHLAKA_PATH, PIHLAKA_MAP], [HILL_PATH, HILL_MAP], [KOLDE_PATH, KOLDE_MAP], [QUAY_PATH, QUAY_MAP]]:
 		if FileAccess.file_exists(job[0]):
 			ok = _paint(tileset, job[0], job[1]) == OK and ok
 	quit(0 if ok else 1)

@@ -6,6 +6,8 @@ extends Conversation
 
 @export var sign_lines := PackedStringArray()
 @export var stops := PackedStringArray()
+## What Ari sees on the ride. Empty = the default tram lines.
+@export var ride_lines := PackedStringArray()
 
 
 func run(_player: Player) -> void:
@@ -25,6 +27,7 @@ func run(_player: Player) -> void:
 		await CityMap.open(self)
 		return
 	var t: Array = targets[pick]
-	await TextBox.say(["The tram comes out of the rain, bright and nearly empty. Ari sits at the back.", "%d minutes. Ari watches the city go past in the window and doesn't think about anything. Almost." % int(t[3])])
+	var ride: Array = Array(ride_lines) if not ride_lines.is_empty() else ["The tram comes out of the rain, bright and nearly empty. Ari sits at the back.", "%d minutes. Ari watches the city go past in the window and doesn't think about anything. Almost." % int(t[3])]
+	await TextBox.say(ride)
 	Clock.advance(int(t[3]))
 	SceneLoader.change_level(t[1], t[2])
