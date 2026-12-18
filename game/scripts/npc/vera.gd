@@ -18,10 +18,10 @@ func run(_player: Player) -> void:
 	if GameState.has_item("log_tin"):
 		await TextBox.say(["You found it. (She looks at the tin and doesn't reach for it.) Whatever you decide, decide it properly, Kemp. Don't just leave it somewhere."], "Vera")
 		return
-	if GameState.has_clue("daniel_nights") and not GameState.get_flag("ch2:daniel_cornered"):
+	if GameState.get_flag("ch2:antenna_row") and not GameState.get_flag("ch2:daniel_cornered"):
 		await TextBox.say(["Daniel. Of course it's Daniel. He's always outside Harbour Tower around lunch, on the phone, pretending to be busy. Go and look at his face when you ask."], "Vera")
 		return
-	await TextBox.say(["Someone's going in there at night. Ron at the scrap yard buys their cable. Gary on the hill sees their torch. The barrier on the Quay sees every car. Somebody's careless."], "Vera")
+	await TextBox.say(["Someone's going into the exchange at night. Gary on the hill sees a torch. My money's on Daniel: he works for the people who bought it. Talk to Martha first, though. Her dad had the keys."], "Vera")
 
 
 func _first() -> void:

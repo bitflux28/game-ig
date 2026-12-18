@@ -266,12 +266,127 @@ bed('flat_bed', 12, side => { const a = lowpass(noiseBuf(12, 0.12), 150);
   if (side === 0) for (const t of [4.2, 4.6, 9.1]) add(a, room(add(tone(140, 0.2, 20, 'square'), tone(90, 0.3, 14))), t, 0.25);  // the radiator knocking
   return add(a, hum(12, 120, 0.01)); }, 0.35);
 bed('hum_bed', 10, () => add(hum(10, 50, 0.3), lowpass(noiseBuf(10, 0.1), 400)), 0.4);
+// ---- ambience, second pass (M13). The first beds were white noise through gentle
+// one-pole filters: hiss, a visible loop every 12 s, and fake "voices". These use
+// steep two-pole filters, pink and brown noise (softer, like real air and water),
+// 24-second loops, and only sounds a real street would make.
+const biquad = (a, type, f, Q = 0.707) => {
+  const w = TAU * f / RATE, cs = Math.cos(w), al = Math.sin(w) / (2 * Q);
+  let b0, b1, b2, a0 = 1 + al, a1 = -2 * cs, a2 = 1 - al;
+  if (type === 'lp') { b0 = (1 - cs) / 2; b1 = 1 - cs; b2 = b0; }
+  else if (type === 'hp') { b0 = (1 + cs) / 2; b1 = -(1 + cs); b2 = b0; }
+  else { b0 = al; b1 = 0; b2 = -al; }  // band-pass, peak gain 1
+  let x1 = 0, x2 = 0, y1 = 0, y2 = 0;
+  for (let i = 0; i < a.length; i++) { const x = a[i], y = (b0 * x + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2) / a0; x2 = x1; x1 = x; y2 = y1; y1 = y; a[i] = y; }
+  return a;
+};
+const lp2 = (a, f) => biquad(biquad(a, 'lp', f), 'lp', f);
+const hp2 = (a, f) => biquad(biquad(a, 'hp', f), 'hp', f);
+const pink = (sec, amp = 1) => { let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+  return Float32Array.from(buf(sec), () => { const w = noise(); b0 = 0.99886 * b0 + w * 0.0555179; b1 = 0.99332 * b1 + w * 0.0750759; b2 = 0.969 * b2 + w * 0.153852; b3 = 0.8665 * b3 + w * 0.3104856; b4 = 0.55 * b4 + w * 0.5329522; b5 = -0.7616 * b5 - w * 0.016898; const v = b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362; b6 = w * 0.115926; return v * 0.11 * amp; }); };
+const brown = (sec, amp = 1) => { let y = 0; return Float32Array.from(buf(sec), () => { y = (y + noise() * 0.02) * 0.998; return y * 3.5 * amp; }); };
+// slow, wandering level: the sum of a few slow sines with random phases
+const drift = (rate, depth) => { const ph = [rnd(), rnd(), rnd()].map(v => v * TAU); return t => 1 + depth * (0.5 * Math.sin(TAU * rate * t + ph[0]) + 0.3 * Math.sin(TAU * rate * 2.3 * t + ph[1]) + 0.2 * Math.sin(TAU * rate * 0.41 * t + ph[2])); };
+// a struck piece of metal: inharmonic partials, each dying at its own rate
+const metal = (f, sec, amp = 1) => { const a = buf(sec), parts = [[1, 1, 6], [2.76, 0.5, 9], [5.4, 0.25, 14], [8.93, 0.12, 20]];
+  for (const [m, g, d] of parts) for (let i = 0; i < a.length; i++) a[i] += Math.sin(TAU * f * m * i / RATE) * g * Math.exp(-d * i / RATE) * amp;
+  return a; };
+// a car going by at a distance: a swell of low road noise whose brightness rises and falls; L and R are offset so it moves across
+const carPass = (a, at, dur, amp, side, dir) => { const c = lp2(brown(dur, 1), 500); add(c, lp2(pink(dur, 0.5), 1200));
+  const off = (side === 0 ? -1 : 1) * dir * 0.35;
+  env(c, t => { const x = (t - off - dur / 2) / (dur / 4); return Math.exp(-x * x); }); return add(a, c, at, amp); };
+// a single raindrop landing on something
+const drop = (cut, len = 0.012) => biquad(env(noiseBuf(len, 1), t => Math.exp(-t * 400)), 'bp', cut, 1.4);
+const LOOP = 24;
+function bed2(name, build, peak) { seed = 3100 + name.length * 37; const L = loopable(build(0), 2.5); seed = 4100 + name.length * 53; const R = loopable(build(1), 2.5); saveStereo(name, L, R, peak); }
+
+bed2('rain_out', side => {
+  const n = LOOP + 2.5, a = hp2(lp2(pink(n, 1), 3200), 280);           // the wash: soft, no hiss above 3 kHz
+  env(a, drift(0.05, 0.15));
+  for (let k = 0; k < 900; k++) add(a, drop(1200 + rnd() * 2600), rnd() * (n - 0.05), Math.pow(rnd(), 3) * 0.5);   // patter, mostly quiet
+  for (let k = 0; k < 40; k++) add(a, room(lp2(drop(700 + rnd() * 500, 0.02), 2000), 0.3), rnd() * (n - 0.2), 0.25 + rnd() * 0.2);  // fat drops off a ledge
+  const gutter = biquad(brown(n, 1), 'bp', 420, 1.2); env(gutter, drift(0.11, 0.4)); add(a, gutter, 0, 0.35);
+  return add(a, lp2(brown(n, 1), 140), 0, 0.6);                        // the city under it
+}, 0.42);
+bed2('rain_in', side => {
+  const n = LOOP + 2.5, a = lp2(lp2(pink(n, 1), 700), 500); hp2(a, 70);   // through the glass
+  env(a, drift(0.04, 0.2));
+  for (let k = 0; k < 160; k++) add(a, lp2(drop(900 + rnd() * 900), 1800), rnd() * (n - 0.05), Math.pow(rnd(), 2) * 0.35);  // on the window
+  if (side === 0) for (let t = 1.2; t < n - 1; t += 2.6 + rnd() * 1.8) add(a, room(env(Float32Array.from(buf(0.08), (v, i) => Math.sin(TAU * (900 - 2000 * i / RATE) * i / RATE)), x => Math.exp(-x * 60)), 0.4), t, 0.05);  // gutter drip
+  return a;
+}, 0.3);
+bed2('city_bed', side => {
+  const n = LOOP + 2.5, a = lp2(brown(n, 1), 260); env(a, drift(0.03, 0.25));       // traffic, far off
+  for (const t of [1.5, 6.8, 12.4, 17.0, 21.3]) carPass(a, t + rnd(), 4 + rnd() * 2, 0.6 + rnd() * 0.3, side, t % 2 < 1 ? 1 : -1);
+  return a;
+}, 0.38);
+bed2('square_bed', side => {
+  const n = LOOP + 2.5, a = lp2(brown(n, 1), 240); env(a, drift(0.04, 0.2));
+  for (const t of [3.2, 14.5]) carPass(a, t, 5, 0.45, side, 1);
+  // footsteps on wet stone, someone crossing the square
+  for (const [t0, steps, cut] of [[2, 9, 1700], [10.5, 12, 1300], [18, 7, 2000]]) for (let s = 0; s < steps; s++) {
+    const pan = (s / steps) * (side ? 1 : -1) * 0.5 + 0.6;
+    add(a, room(lp2(env(noiseBuf(0.05, 1), x => Math.exp(-x * 90)), cut), 0.3), t0 + s * 0.52 + rnd() * 0.03, 0.07 * pan); }
+  if (side === 1) add(a, room(env(add(tone(2950, 0.9, 5, 'sine'), tone(4130, 0.9, 7, 'sine'), 0, 0.5), x => 1), 0.4), 8.3, 0.03);  // a bicycle bell, far off
+  return a;
+}, 0.36);
+bed2('hill_bed', side => {   // wind on the hill: brown noise through a slowly sweeping resonant filter
+  const n = LOOP + 2.5, src = brown(n, 1), a = buf(n), seg = Math.round(RATE * 0.05);
+  const sweep = drift(0.06, 0.6), level = drift(0.09, 0.55);
+  for (let i0 = 0; i0 < src.length; i0 += seg) { const t = i0 / RATE, chunk = src.slice(Math.max(0, i0 - 400), i0 + seg); biquad(chunk, 'bp', 260 * sweep(t + side * 0.8), 1.1);
+    for (let i = 0; i < seg && i0 + i < a.length; i++) a[i0 + i] = chunk[i + Math.min(400, i0)] * level(t + side * 0.5); }
+  add(a, lp2(brown(n, 1), 120), 0, 0.5);
+  const wires = biquad(pink(n, 1), 'bp', 880, 12); env(wires, t => Math.max(0, sweep(t) - 1.1) * 3); add(a, wires, 0, 0.5);  // the wind in the wires, only in the gusts
+  return a;
+}, 0.4);
+bed2('estate_bed', side => {
+  const n = LOOP + 2.5, a = lp2(brown(n, 1), 200); env(a, drift(0.05, 0.3));
+  carPass(a, 9, 6, 0.35, side, 1);
+  if (side === 0) for (const t of [5.5, 19.2]) add(a, room(lp2(env(noiseBuf(0.15, 1), x => Math.exp(-x * 30)), 260), 0.6), t, 0.3);  // a door going shut somewhere in the blocks
+  if (side === 1) add(a, room(env(tone(620, 1.2, 1.5, 'sine'), x => Math.min(1, x * 8) * Math.exp(-x * 2)), 0.6), 14, 0.015);  // a window, someone's radio
+  return a;
+}, 0.34);
+bed2('yard_bed', side => {
+  const n = LOOP + 2.5, a = lp2(brown(n, 1), 120); env(a, drift(0.03, 0.2));
+  const comp = lp2(brown(n, 1), 300); env(comp, t => 0.6 + 0.4 * Math.sin(TAU * 7.5 * t)); add(a, comp, 0, 0.2);   // a compressor in a shed
+  for (const t of side ? [4.1, 4.55, 15.8] : [9.2, 20.4, 20.8]) add(a, room(metal(140 + rnd() * 90, 1.6, 1), 0.6), t, 0.09);  // wagons coupling, far off
+  return a;
+}, 0.38);
+bed2('harbour_bed', side => {
+  const n = LOOP + 2.5, a = lp2(brown(n, 1), 180);
+  for (let t = 0.2 + side * 0.4; t < n - 2; t += 1.1 + rnd() * 0.9) { const d = 1.0 + rnd() * 0.8;  // each wave against the quay
+    const w = lp2(brown(d, 1), 380 + rnd() * 200); env(w, x => Math.sin(Math.PI * x / d) ** 2); add(a, w, t, 0.6 + rnd() * 0.4);
+    add(a, hp2(lp2(env(pink(0.4, 1), x => Math.exp(-x * 8)), 3000), 900), t + d * 0.45, 0.12); }
+  for (let k = 0; k < 6; k++) add(a, metal(1150 + rnd() * 500, 1.5, 1), rnd() * (n - 2), 0.025);  // halyards against masts
+  return a;
+}, 0.4);
+bed2('cafe_bed', side => {
+  const n = LOOP + 2.5, a = lp2(pink(n, 1), 450); hp2(a, 90); env(a, drift(0.07, 0.35));  // a room with people in it
+  for (let k = 0; k < 7; k++) add(a, metal(2400 + rnd() * 1600, 0.5, 1), rnd() * (n - 1), 0.02);  // cups on saucers
+  if (side === 0) add(a, env(hp2(pink(2.2, 1), 1800), x => Math.sin(Math.PI * x / 2.2)), 11, 0.25);  // the milk steamer
+  return a;
+}, 0.3);
+bed2('shop_bed', side => {
+  const n = LOOP + 2.5, a = lp2(pink(n, 1), 300);
+  add(a, lp2(Float32Array.from(buf(n), (v, i) => Math.sin(TAU * 58 * i / RATE) + 0.3 * Math.sin(TAU * 116 * i / RATE)), 200), 0, 0.02);  // the fridge, quiet
+  if (side === 0) for (let t = 0; t < n; t += 1) add(a, hp2(env(noiseBuf(0.008, 1), x => Math.exp(-x * 600)), 2500), t, 0.08);  // a clock
+  return a;
+}, 0.26);
+bed2('flat_bed', side => {
+  const n = LOOP + 2.5, a = lp2(brown(n, 1), 160); env(a, drift(0.03, 0.2));
+  if (side === 0) for (const t of [6.3, 6.8, 17.1]) add(a, room(metal(95, 0.6, 1), 0.5), t, 0.12);  // the radiator ticking as it warms
+  return a;
+}, 0.28);
+bed2('hum_bed', side => {
+  const n = LOOP + 2.5, a = Float32Array.from(buf(n), (v, i) => { const t = i / RATE; return Math.sin(TAU * 100 * t) * 0.5 + Math.sin(TAU * 200.4 * t) * 0.25 + Math.sin(TAU * 300 * t + side) * 0.1; });
+  env(a, drift(0.2, 0.1)); lp2(a, 700); return add(a, lp2(pink(n, 1), 600), 0, 0.3);
+}, 0.2);
 // ---- loops for things in the world (mono, played positionally)
-save('neon_buzz', loopable(add(hum(4, 100, 0.4), highpass(noiseBuf(4, 0.05), 3000)), 0.5), 0.35);
-save('tower_hum', loopable(env(hum(6, 60, 0.5), t => 0.8 + 0.2 * Math.sin(TAU * t / 3)), 0.5), 0.35);
+save('neon_buzz', loopable(env(add(lowpass(lowpass(hum(4, 100, 0.4), 900), 900), lowpass(highpass(noiseBuf(4, 0.02), 1500), 4000)), t => 0.8 + 0.2 * Math.sin(TAU * 0.7 * t)), 0.5), 0.18);
+save('tower_hum', loopable(env(lowpass(lowpass(hum(6, 60, 0.5), 400), 400), t => 0.8 + 0.2 * Math.sin(TAU * t / 3)), 0.5), 0.22);
 { const a = buf(4); for (let t = 0; t < 4; t += 0.5) add(a, room(add(tone(70, 0.25, 12), lowpass(env(noiseBuf(0.08, 1), x => Math.exp(-x * 40)), 600))), t, 0.6); save('machine_thump', loopable(a, 0.3), 0.5); }
 { seed = 70; const a = lowpass(noiseBuf(6, 0.05), 400); for (let k = 0; k < 10; k++) add(a, room(tone(1800 + rnd() * 1400, 0.5, 9)), rnd() * 5.5, 0.12); save('halyards', loopable(a, 0.5), 0.4); }
-save('screen_hum', loopable(add(hum(3, 120, 0.2), highpass(noiseBuf(3, 0.03), 5000)), 0.3), 0.25);
+save('screen_hum', loopable(add(lowpass(hum(3, 120, 0.2), 800), lowpass(highpass(noiseBuf(3, 0.015), 1500), 3500)), 0.3), 0.15);
 save('fridge_hum', loopable(add(hum(5, 50, 0.25), lowpass(noiseBuf(5, 0.05), 200)), 0.4), 0.3);
 { seed = 71; const a = lowpass(noiseBuf(8, 0.02), 300); add(a, env(bandpass(noiseBuf(2.5, 1), 1500, 6000), t => Math.sin(Math.PI * t / 2.5) * 0.5), 3); save('coffee_machine', loopable(a, 0.5), 0.35); }
 { seed = 72; const a = lowpass(noiseBuf(4, 1), 220); add(a, highpass(noiseBuf(4, 0.06), 2500)); for (let t = 0.3; t < 4; t += 0.62) add(a, lowpass(env(noiseBuf(0.05, 1), x => Math.exp(-x * 60)), 900), t, 0.4); save('tram_rumble', loopable(a, 0.4), 0.6); }

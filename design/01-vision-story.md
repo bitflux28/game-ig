@@ -456,3 +456,10 @@ Twelve roles from your brief. Each uses the field list from Section 6.
 - **Lisa Hart** (Lisa Varley), 28, the absent centre of the story. Appears in Act 3.
 - **Ari's mother, Kay Kemp**, 54. Phone calls, one visit, one ending detail.
 - Plus ambient regulars: the smoker on the third-floor entrance step, the delivery cyclist, the man who parks his bike in the wrong place every day, the grocery cashier on night shift.
+
+### Simplified main path (M13, 2026-12-18)
+The main path now follows one thread per chapter, and every step says why Ari cares.
+- **Chapter One (7 steps):** phone and keys, Edwin, Ellen's menu board, the message from Lisa's number, Mum, Mr Reed, the payphone, the voicemail. The other jobs, the rent, the fire report and the site camera are optional.
+- **Chapter Two (8 steps):** the "Pliers" message, Lena, Vera, Martha, Mr Reed's key, the roof photo, Daniel, the exchange, the choice. The night-visitor detective chain (Gary's torch, Ron's weighbridge, the garage barrier) is now the "Lead cable" side mission. Daniel no longer needs the barrier clue: the roof photo is enough.
+- **Side missions and jobs:** each one now has a line tying it to Lisa, the fire or Ari's family. Examples: the radio was Edwin's wife's, the Three Cats was Lisa's bar, and Sophie drove the last tram.
+- **The rent** is its own side mission ("The rent", from Paul).

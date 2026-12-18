@@ -35,23 +35,14 @@ func _f(flag: String) -> bool:
 
 func main_steps() -> Array:
 	return [
-		[func() -> bool: return GameState.has_item("phone") and GameState.has_item("keys"), "Find your phone and keys."],
-		[func() -> bool: return _f("met:Edwin"), "Edwin has work for you. Carr Radio, Ropewalk."],
-		[func() -> bool: return JobData.reached("menu_board", "paid"), "Fix Ellen's menu board at the Honey Café."],
-		[func() -> bool: return JobData.reached("buzz_me_in", "paid"), "Life goes on. Paul's building can't buzz anyone in. Check the job board on your computer."],
-		[func() -> bool: return _f("rent_paid"), "The rent is late. Pay Paul \u20ac120 (Ropewalk, outside number 14). Jobs pay."],
-		[func() -> bool: return JobData.reached("fifth_floor", "paid"), "The lift in Mum's block is broken again. Mrs Hale in Pihlaka wants it fixed (Line 4)."],
-		[func() -> bool: return _f("mum_told_phone"), "A text from Lisa's number. Ask Mum: she works with Lisa's mother. Block 12, fifth floor."],
-		[func() -> bool: return _f("reed_on_lisa"), "Mr Reed has Lisa's phone. Find him at the Pihlaka bus stop."],
-		[func() -> bool: return JobData.reached("closed_forever", "paid"), "Market Square. Dora at the Three Cats needs the big screen sorted out."],
-		[func() -> bool: return GameState.has_clue("vp0471_print"), "Someone asked for fire report VP-0471. Check the library print kiosk, Market Square."],
-		[func() -> bool: return _f("visited:telefonimagi"), "Go up to the old exchange on Telephone Hill."],
-		[func() -> bool: return _f("gary_on_fire"), "Ask Gary, the guard on the hill, about the night of the fire."],
-		[func() -> bool: return GameState.has_clue("battery_door"), "Someone goes into the exchange at night. The site camera might show who."],
-		[func() -> bool: return _f("called_lisa"), "Call Lisa's number from the payphone by the exchange."],
-		[func() -> bool: return _f("chapter1_done"), "Go home. Open the voicemail on your computer (Files, old)."],
+		[func() -> bool: return GameState.has_item("phone") and GameState.has_item("keys"), "Morning. Find your phone and keys."],
+		[func() -> bool: return _f("met:Edwin"), "You're nearly broke. Edwin at Carr Radio, next door, has work."],
+		[func() -> bool: return JobData.reached("menu_board", "paid"), "Fix Ellen's menu board at the Honey Café. Ropewalk."],
+		[func() -> bool: return _f("mum_told_phone"), "A message from Lisa's number. Lisa died eight years ago. Ask Mum: Pihlaka, block 12 (tram Line 4)."],
+		[func() -> bool: return _f("reed_on_lisa"), "Mr Reed, who taught you and Lisa, keeps her phone. Find him at the Pihlaka bus stop."],
+		[func() -> bool: return _f("called_lisa"), "Ring Lisa's number from the payphone on Telephone Hill, where you called the ambulance. (Bus 17.)"],
+		[func() -> bool: return _f("chapter1_done"), "Go home and play the voicemail. Computer: Files, old."],
 	]
-
 
 ## 1 until the voicemail, then 2, then 3 once Chapter Two is over.
 func chapter() -> int:
@@ -68,21 +59,15 @@ func chapter_name() -> String:
 ## first step not done, so doing things in another order never skips one.
 func chapter_two_steps() -> Array:
 	return [
-		[func() -> bool: return _f("ch2:who_pliers"), "Someone wrote to you as Lisa, and called you Pliers. Only Lisa did. Ask Lena on Market Square."],
-		[func() -> bool: return _f("ch2:vera_met"), "Vera Sloane is back, asking about the fire. Find her by the market stalls, Market Square."],
-		[func() -> bool: return _f("gary_mentioned_nights"), "Who goes into the exchange at night? Gary, the guard on Telephone Hill, writes down the torch."],
-		[func() -> bool: return GameState.has_clue("cable_seller"), "Whoever it is pulls out the old cable and sells it. Ron's weighbridge in Kolde logs every sale."],
-		[func() -> bool: return GameState.has_clue("daniel_nights"), "Cable sold at 3 a.m. by \"R.\". Which car leaves the Quay at night? The garage barrier keeps old logs."],
-		[func() -> bool: return _f("ch2:daniel_cornered"), "Daniel's car leaves the Quay at half two on those nights. Talk to him outside Harbour Tower."],
-		[func() -> bool: return _f("sophie_on_tram"), "Sophie drove the last Line 4 tram that night. Help her at the Kolde depot and she'll talk."],
-		[func() -> bool: return _f("ch2:martha_admits"), "The \"pliers\" message came at 23:14. Mr Reed is asleep by nine. Talk to Martha, Pihlaka."],
-		[func() -> bool: return _f("ch2:reed_key"), "Martha will let you talk to her father. Mr Reed waits at the Pihlaka bus stop."],
-		[func() -> bool: return _f("ch2:antenna_row"), "\"Where the antenna points.\" Look at the roof photo at home."],
-		[func() -> bool: return GameState.has_item("torch") or _f("ch2:log_found"), "There's no power in the exchange. Buy a proper torch from Georgie, Old PCs, Market Square (\u20ac35)."],
-		[func() -> bool: return _f("ch2:log_found"), "Go into the exchange with Mr Reed's key and the torch. The frame room, row 3."],
-		[func() -> bool: return _f("chapter2_done"), "You have the log. Decide what to do with it."],
+		[func() -> bool: return _f("ch2:who_pliers"), "A new message calls you Pliers. Only Lisa did. Ask her friend Lena, Market Square."],
+		[func() -> bool: return _f("ch2:vera_met"), "Vera Sloane is back, asking about the fire. Find her by the market stalls."],
+		[func() -> bool: return _f("ch2:martha_admits"), "It was sent near midnight. Mr Reed sleeps at nine. Ask his daughter Martha, Pihlaka pharmacy."],
+		[func() -> bool: return _f("ch2:reed_key"), "Martha wrote it to make you stop. Now go and see her father at the bus stop."],
+		[func() -> bool: return _f("ch2:antenna_row"), "You have Mr Reed's key. \"Where the antenna points.\" Look at the roof photo at home."],
+		[func() -> bool: return _f("ch2:daniel_cornered"), "Daniel goes into the exchange at night, looking for the same thing. Harbour Tower, the Quay."],
+		[func() -> bool: return _f("ch2:log_found"), "Go into the exchange with the key and a torch (Georgie, \u20ac35). Frame room, row 3."],
+		[func() -> bool: return _f("chapter2_done"), "The log says who went in and who came out. Decide what to do with it."],
 	]
-
 
 func main_objective() -> String:
 	if chapter() == 3:
@@ -118,32 +103,37 @@ func main_log() -> Array:
 ## id -> {title, giver, steps: [[done Callable, text]]}
 func sides() -> Dictionary:
 	return {
+		"rent": {"title": "The rent", "giver": "Paul, number 14", "steps": [
+			[func() -> bool: return JobData.reached("buzz_me_in", "paid"), "You owe Paul \u20ac120. His intercom is broken: fix it first (job board on your computer) and he'll give you time."],
+			[func() -> bool: return _f("rent_paid"), "Pay Paul the \u20ac120 (outside number 14) and keep the flat. Jobs pay."]]},
 		"valve": {"title": "The valve", "giver": "Edwin, Carr Radio", "steps": [
-			[func() -> bool: return GameState.has_item("valve"), "Edwin needs an EL84 valve for the old radio on his bench. Ron's scrap yard in Kolde might have one."],
+			[func() -> bool: return GameState.has_item("valve"), "The radio on Edwin's bench was his wife's. It needs an EL84 valve. Ron's scrap yard in Kolde might have one."],
 			[func() -> bool: return false, "Bring the valve to Edwin."]]},
 		"rocky": {"title": "Rocky", "giver": "Mrs Moss, Telephone Hill", "steps": [
 			[func() -> bool: return _f("rocky_found"), "Mrs Moss's dog Rocky ran off this morning. She thinks he went down towards the railyards in Kolde."],
 			[func() -> bool: return false, "Take Rocky back to Mrs Moss on Telephone Hill."]]},
 		"lena": {"title": "Winter session", "giver": "Lena, Market Square", "steps": [
-			[func() -> bool: return _f("lena_card_recovered"), "Lena's old memory card has a recording from the winter of the fire on it. Try to recover it on your computer at home."],
+			[func() -> bool: return _f("lena_card_recovered"), "Lena's old memory card has the last song she recorded with Lisa. Try to recover it on your computer at home."],
 			[func() -> bool: return false, "Take the recording back to Lena on Market Square."]]},
 		"cards": {"title": "Phone cards", "giver": "Georgie, Old PCs", "steps": [
-			[func() -> bool: return card_count() >= CARDS, "Georgie collects old telephone cards. They turn up all over the city. Found %d of %d." % [card_count(), CARDS]],
+			[func() -> bool: return card_count() >= CARDS, "Georgie collects the old phone cards the exchange used to sell. Each one is someone's call, years ago. Found %d of %d." % [card_count(), CARDS]],
 			[func() -> bool: return false, "Take the full set to Georgie."]]},
 		"quiz": {"title": "Quiz night", "giver": "Dora, the Three Cats", "steps": [
-			[func() -> bool: return false, "Dora's quiz is about the city. Look around, then answer her questions. (Statues, trams, lifts, that kind of thing.)"]]},
+			[func() -> bool: return false, "Lisa won Dora's quiz every week. Dora's still running it. Look around the city, then answer her questions."]]},
 		"cable": {"title": "Lead cable", "giver": "Ron, Kolde scrap yard", "steps": [
-			[func() -> bool: return GameState.has_clue("cable_seller"), "Someone sells Ron old lead-covered phone cable at three in the morning. The weighbridge keeps a log."],
+			[func() -> bool: return GameState.has_clue("cable_seller"), "Someone is stripping the phone cable out of the old exchange and selling it to Ron at night. The weighbridge keeps a log."],
 			[func() -> bool: return _f("gary_mentioned_nights"), "Where does old phone cable come from? Ask the guard on Telephone Hill who goes in there at night."],
 			[func() -> bool: return false, "Tell Ron what you found."]]},
 		"jar": {"title": "The jar", "giver": "Mum, Pihlaka", "steps": [
-			[func() -> bool: return false, "Mum wants her jar back. Take it to her in Pihlaka, block 12."]]},
+			[func() -> bool: return false, "Mum sent you home with soup. Take the jar back: it's an excuse to see her. Pihlaka, block 12."]]},
 		"tags": {"title": "Lisa's tags", "giver": "", "steps": [
 			[func() -> bool: return tag_count() >= TAGS, "Lisa used to paint a small L on walls all over the city. Some are still there. Found %d of %d." % [tag_count(), TAGS]]]},
 	}
 
 
 func side_state(id: String) -> String:
+	if id == "rent":
+		return "done" if _f("rent_paid") else ("active" if GameState.has_item("rent_letter") else "")
 	return str(GameState.get_flag("side:" + id, ""))
 
 

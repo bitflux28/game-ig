@@ -246,6 +246,33 @@ Frames are rendered frames; presses count physics ticks (60/s). At 300 fps, 600 
 
 ---
 
+## Development log: Milestone 13 (2026-12-18), a simpler story, side-on walkers, new ambience
+
+### A simpler story where each step matters (design/01, "Simplified main path")
+- **Chapter One** is now 7 steps on one thread: get up, work for Edwin, Lisa's number texts you, Mum, Mr Reed, the payphone, the voicemail. Each step says why Ari cares. The other jobs, the fire report and the site camera are still in the game, but optional.
+- **Chapter Two** is 8 steps: the "Pliers" message, Lena, Vera, Martha, Mr Reed's key, the roof photo, Daniel, the exchange, the choice.
+  - The night-visitor detective chain (Gary's torch, Ron's weighbridge, the garage barrier) is now only in the "Lead cable" side mission.
+  - Daniel can be confronted once Ari has seen the roof photo. His lines no longer quote dates or the "R." signature.
+- **New side mission, "The rent":** Paul, €120, after his intercom is fixed.
+- **Every job and side mission now has a line tying it to Lisa, the fire or Ari's family.** Examples: Edwin's radio was his wife's, the Three Cats was Lisa's bar, Sophie drove the last tram that night, Lisa always won Dora's quiz, and the jar is an excuse to see Mum.
+- The step texts are short enough to fit the story tab in two or three lines.
+
+### Pedestrians, redrawn side-on (tools/build_art.js, "pedestrians, redrawn side-on")
+- They walk across the screen, so they are now drawn in profile, with a two-frame walk: a passing pose, and a stride with legs apart, arms swinging and the body down a pixel.
+- The four walkers are a man under a red umbrella, a woman in a red coat with a shoulder bag, someone in a green parka with the hood up, and a worker in an orange hi-vis vest and beanie.
+
+### Ambience, second pass (tools/build_audio.js, "ambience, second pass")
+- **What was wrong:** the old beds were white noise through gentle one-pole filters. That gave hiss, an audible loop every 12 seconds, and fake "voices".
+- **What changed:** the new beds use steep two-pole filters and pink or brown noise, so they sound like air and water rather than static. The loops are 24 seconds long.
+  - **Rain:** a soft wash with no hiss above 3 kHz, quiet patter, fat drops off ledges, and a gutter.
+  - **Streets:** distant traffic, and cars that pass from one side to the other.
+  - **Market Square:** footsteps crossing the square, and a far-off bicycle bell.
+  - **Telephone Hill:** wind through a sweeping resonant filter, with the wires singing only in gusts.
+  - **Kolde:** a compressor, and wagons coupling in the distance.
+  - **The Quay:** waves against the quay and halyards against masts.
+  - **Café:** room tone, cups and the milk steamer.
+- The neon buzz, the radio-tower hum, the screen hum and the substation hum are filtered and quieter.
+
 ## Development log: Milestone 12 (2026-12-18), Chapter Two, longer chapters, property, a redrawn cast
 
 ### Chapter Two: "Where the Antenna Points" (design/01, "Chapter Two in the game")

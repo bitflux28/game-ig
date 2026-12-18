@@ -11,7 +11,7 @@ func run(_player: Player) -> void:
 	if GameState.get_flag("ch2:daniel_cornered"):
 		await TextBox.say(["Not here, boss. Not outside the office. You know where I'll be."], "Daniel")
 		return
-	if not GameState.has_clue("daniel_nights"):
+	if not GameState.get_flag("ch2:antenna_row") and not GameState.has_clue("daniel_nights"):
 		await TextBox.say([
 			"Kemp! No way. Kemp! Look at you, man. You look exactly the same. That's not a compliment.",
 			"I'd love to catch up, honestly, I would, but I've got a call in two minutes. Let's get a drink. I'll message you. I've got your number. Same number, right?",
@@ -20,16 +20,16 @@ func run(_player: Player) -> void:
 	GameState.set_flag("ch2:daniel_cornered")
 	await TextBox.say([
 		"Kemp. Twice in a week. People will talk.",
-		"(Ari says the dates. 14 November, 02:31. 16 December, 02:14. The barrier on the garage. Ron's scale at three. \"R.\")",
+		"(Ari says it plainly: I know you've been going into the exchange at night.)",
 		"(He laughs. Then he stops laughing.)",
 		"Okay. Okay. You always were good at this. Better than me. I just talked faster.",
 	], "Daniel")
 	await TextBox.say([
 		"Reed kept the door log. The real one, from before he changed it. He told me, at Christmas, two years ago, when I brought the envelope round. He didn't know who I was by then. He thought I was the gas man.",
-		"Since the sale went through I've been looking for it. Nights. I pull out cable so it looks like thieves. I sign it R. because, honestly, because I'm a coward and it was the first letter I thought of.",
+		"Since the sale went through I've been looking for it. Nights. I pull out some cable on the way so it looks like thieves.",
 		"If that log comes out, I'm finished. You know what's on it, boss. Ten forty, me, out the back. You think I don't know how that looks?",
 	], "Daniel")
-	var pick: int = await TextBox.choose(["Lisa went back in for you.", "Why sign it R.?", "What do you want?"], "", "Daniel", 2)
+	var pick: int = await TextBox.choose(["Lisa went back in for you.", "What's on the log?", "What do you want?"], "", "Daniel", 2)
 	match pick:
 		0:
 			await TextBox.say([
@@ -38,7 +38,7 @@ func run(_player: Player) -> void:
 				"I went back for her. I did. I got as far as the stairs and I couldn't see anything and I came out again. One minute. I've timed it in my head every night for eight years.",
 			], "Daniel")
 		1:
-			await TextBox.say(["Because he's got keys and nobody would believe him. That's the truth. I'm telling you the worst version so you can't find a worse one."], "Daniel")
+			await TextBox.say(["Who went in, who came out, and when. That's all. It's enough."], "Daniel")
 		_:
 			pass
 	await TextBox.say([

@@ -1600,6 +1600,76 @@ person('doglady_sheet', { height: 'short', hair: 'cap', coat: 'long', buttons: '
   colors: { skin: '#e0b8a0', hair: '#c8c4be', cap: '#6a3a4a', top: '#5a4a3a', legs: '#3a3a40', shoes: '#1d1b22' } });
 
 
+
+// ================================================================ pedestrians, redrawn side-on (they walk across the screen)
+// Facing right; the walker script flips them. Frame 0: the passing pose (legs
+// together, body up). Frame 1: the stride (legs apart, arms swinging, body down a pixel).
+function sideWalker(file, o) {
+  C = new Canvas(24, 24);
+  for (const f of [0, 1]) drawSide(f * 12, f, o);
+  C.save('characters/' + file + '.png');
+}
+function drawSide(ox, f, o) {
+  const p = (x, y, c) => { if (c) px(ox + x, y, c); };
+  const r = (x, y, w, h, c) => { for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) p(x + i, y + j, c); };
+  const k = o.colors, skin = k.skin, skinD = shade(skin, 0.8);
+  const dy = f, H = 3 + dy, T = 10 + dy, L = 17 + dy;
+  const top = k.top, topD = shade(top, 0.75), legs = k.legs, legsD = shade(legs, 0.72), sh = k.shoes || '#1a1a20';
+  for (let x = 2; x <= 9; x++) px(ox + x, 23, [0, 0, 0, x === 2 || x === 9 ? 40 : 80]);
+  // legs: back leg darker
+  if (f === 0) {
+    r(5, L, 1, 22 - L, legsD); r(6, L, 1, 22 - L, legs);
+    r(5, 22, 4, 1, sh);
+  } else {
+    for (const [x, y] of [[5, 0], [5, 1], [4, 2], [4, 3]]) p(x, L + y, legsD);
+    for (const [x, y] of [[6, 0], [6, 1], [7, 2], [7, 3]]) p(x, L + y, legs);
+    r(2, 22, 3, 1, sh); r(7, 22, 3, 1, sh);
+  }
+  // back arm, behind the body, on the stride
+  if (f === 1 && !o.umbrella) { p(3, T + 1, topD); p(3, T + 2, topD); p(2, T + 3, topD); p(2, T + 4, skinD); }
+  // torso (a long coat comes down over the top of the legs)
+  const len = o.coat ? 9 : 7;
+  r(4, T, 4, len, top);
+  p(4, T, topD); r(4, T + len - 1, 4, 1, topD);
+  if (o.coat && f === 1) { p(3, T + len - 2, top); p(8, T + len - 2, top); }
+  if (o.stripes) for (const y of [2, 5]) r(4, T + y, 4, 1, o.stripes);
+  if (o.vest) { r(4, T, 4, 6, o.vest); r(4, T + 2, 4, 1, '#e9e4d8'); r(4, T + 4, 4, 1, '#e9e4d8'); }
+  if (o.bag) { for (let j = 0; j < 5; j++) p(7 - j, T + j, o.strap || shade(o.bag, 0.7)); r(2, T + 5, 3, 3, o.bag); p(2, T + 5, shade(o.bag, 1.3)); }
+  // umbrella: shaft from the hand up to the canopy, drawn before the head so the head covers it
+  if (o.umbrella) {
+    const u = o.umbrella, uD = shade(u, 0.7), uL = shade(u, 1.3);
+    for (let y = 2; y < T + 2; y++) p(7, y, '#2a2420');
+    r(3, 0, 6, 1, u); r(1, 1, 10, 1, u); r(0, 2, 12, 1, uD);
+    p(3, 1, uL); p(4, 1, uL); p(5, 0, uL); p(0, 3, uD); p(11, 3, uD); p(4, 3, uD); p(8, 3, uD);
+  }
+  // neck and head
+  p(5, H + 6, skinD); p(6, H + 6, skinD);
+  r(5, H, 3, 1, skin); r(4, H + 1, 5, 4, skin); r(5, H + 5, 3, 1, skin);
+  p(9, H + 3, skin);                       // nose
+  p(7, H + 2, k.eye || '#1d1210');          // eye
+  p(8, H + 4, skinD);                       // mouth
+  p(5, H + 3, skinD);                       // ear
+  const hc = k.hair, hh = shade(hc, 1.3);
+  switch (o.hair) {
+    case 'short': r(4, H, 5, 1, hc); r(4, H + 1, 2, 1, hc); p(4, H + 2, hc); p(4, H + 3, hc); p(5, H, hh); p(6, H, hh); break;
+    case 'long': r(4, H - 1 < 0 ? 0 : H - 1, 4, 1, hc); r(4, H, 5, 1, hc); r(3, H + 1, 3, 1, hc); r(3, H + 2, 2, 6, hc); p(5, H + 2, hc); p(5, H, hh); p(6, H - 1, hh); break;
+    case 'hood': { const hd = k.hood || top; r(4, H - 1, 4, 1, hd); r(3, H, 5, 1, hd); r(3, H + 1, 3, 5, hd); p(8, H, hd); p(6, H + 1, hd); p(6, H + 5, hd); p(5, H + 6, hd); p(6, H + 6, hd); p(7, H + 1, shade(hd, 0.7)); p(4, H, shade(hd, 1.25)); break; }
+    case 'beanie': r(4, H - 1, 4, 1, k.cap); r(4, H, 5, 2, k.cap); p(4, H + 2, hc); p(4, H + 3, hc); r(4, H + 1, 5, 1, shade(k.cap, 0.75)); p(5, H - 1, shade(k.cap, 1.3)); break;
+  }
+  // front arm: hangs, swings forward on the stride, or holds the umbrella
+  if (o.umbrella) { p(6, T + 1, topD); p(7, T + 1, topD); p(7, T + 2, skin); }
+  else if (f === 0) { r(6, T + 1, 1, 4, topD); p(6, T + 5, skin); }
+  else { p(6, T + 1, topD); p(7, T + 2, topD); p(7, T + 3, topD); p(8, T + 4, skin); }
+}
+sideWalker('walker_umbrella', { hair: 'short', coat: true, umbrella: '#8a2a2a',
+  colors: { skin: '#d8a888', hair: '#3a2a20', top: '#2a3a5a', legs: '#1d2028', shoes: '#141418' } });
+sideWalker('walker_bag', { hair: 'long', coat: true, bag: '#d8cdb0', strap: '#8a7a5a',
+  colors: { skin: '#e8c0a8', hair: '#a8542a', top: '#9a2e2e', legs: '#2a2d33', shoes: '#2a2024' } });
+sideWalker('walker_hood', { hair: 'hood',
+  colors: { skin: '#b8876a', hair: '#1d1612', top: '#3f5a3a', hood: '#4a6a44', legs: '#2a3a5a', shoes: '#d8d2c4' } });
+sideWalker('walker_hivis', { hair: 'beanie', vest: '#e98a2a',
+  colors: { skin: '#8a5a3a', hair: '#1d1612', cap: '#2a2d33', top: '#2a3a5a', legs: '#2a3248', shoes: '#2a2420' } });
+
 // ================================================================ the game's icon: a handset inside a redial arrow, over the city at night
 {
   const N = 32;
