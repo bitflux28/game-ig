@@ -20,14 +20,36 @@ The user asked for hacking like Watch Dogs 2 and then for "real hacking, not min
 ## Hacking polish (after M5): see "hacking polish" log in game/README.md
 Partly verified. FIRST, rerun both regressions (tools/test/full_slice.json, buzz_me_in.json) and check the two untested items listed there (PC router_notes route, captures/m6_replay_end.png).
 
-## Next
-**The whole city:** a city map, then district by district (districts are in design/02). New districts mostly mean new Hackable devices (data in the scene), jobs (data/jobs) and people (Conversation scripts).
-Also open:
-- art quality pass on the rooms and characters
-- the Pagari stairwell
-- time-of-day lighting
-- save/load (M7)
-- a terminal on the PC desktop
+## What to do next, in order
+
+### 1. Verify the hacking polish (small, do first)
+Run from `game/`, with the `GODOT` env var set to the Godot console exe:
+- `node tools/test/run.js res://scenes/interiors/ari_apartment.tscn regress_slice "$(cat tools/test/full_slice.json)" --dry`. Expect it to end with €63.40 and `job:menu_board=paid`.
+- `node tools/test/run.js res://scenes/world/kaaru_street.tscn regress_buzz "$(cat tools/test/buzz_me_in.json)" --give=phone --dry`. Expect €48.40 and `job:buzz_me_in=paid`.
+- **PC route.** Steps: `["warp 100 70","i 1","w 10","p move_down","p move_down","p interact","w 10","p interact","w 10","p move_down","p move_down","p interact","w 20","i 5"]` in ari_apartment. Expect the clue `lumetra_default`. Two earlier tries ended in Messages, so check where the cursor really starts.
+- **Replay expiry.** Look at `captures/m6_replay_end.png`. The second `stream` should say "status: live".
+- If any of these fail, fix them before starting new work. Tell the user what failed.
+
+### 2. Hacking: still open, smaller
+- The camera replay and the login lockout run on real time (`Time.get_ticks_msec`), not game time. Decide whether they should follow game time.
+- 21 Ropewalk's intercom is WPA2 with no key anywhere. Either give Ari a way in (a key on a note, from a person) or leave it as the example of a well-secured device.
+- The tram display's debug login has no way in on purpose. Keep it that way, or add a later job.
+- A terminal on the PC desktop, the same Terminal class aimed at no device.
+- Each new device should teach one real idea, at the level of "how it works", never real product steps. Keep all vendors and addresses fictional.
+
+### 3. The whole city (the user asked for this earlier; it's the next milestone)
+A city map, then district by district (districts are in design/02). New districts mostly mean:
+- new Hackable devices (data in the scene, see "Devices and the phone terminal" in game/README.md)
+- jobs (data/jobs)
+- people (Conversation scripts)
+Plan it with the user before building. Suggest one new district plus a simple map screen first.
+
+### 4. Also open, later
+- art quality pass on the rooms and characters (the user has twice criticised the art quality)
+- the stairwell of Ari's building (Pavel currently stands on the street)
+- time-of-day lighting (it's always night now)
+- save/load (planned as M7)
+- known issues: Ülle has no collision; Esc during the Recovery puzzle resets the scramble; the tree covers Ari at the exchange door
 
 ## Working conventions that matter
 - All art comes from code: `game/tools/build_art.js` (Node). Edit the generator, not the PNGs. Run `node tools/build_art.js` from `game/`.
